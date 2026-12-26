@@ -22,3 +22,7 @@ venv/
 
 # Coverage
 coverage/
+
+# Playwright
+test-results/
+playwright-report/

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browser 3D Action Adventure</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: #101018;
+        color: #e8e8f0;
+        font-family: system-ui, sans-serif;
+        overflow: hidden;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+      /* The game canvas is CSS-upscaled to the window from a fixed internal
+         resolution (spec FR-005; research.md R9: pixel ratio capped at 1). */
+      #app canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        image-rendering: auto;
+      }
+      /* Hosts the unsupported-platform requirements message (plan.md Project
+         Structure). Content is injected via textContent only (ASVS 1.2.1/3.2.2). */
+      #message-container {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #101018;
+      }
+      #message-container.visible {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #message-container .message {
+        max-width: 32rem;
+        margin: 1rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+      #message-container .message h1 {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+      /* Loading indicator (contracts/platform-support.md §2) */
+      #loading-indicator {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        background: #101018;
+        color: #e8e8f0;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+      #loading-indicator.visible {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading-indicator"><p>Loading…</p></div>
+    <div id="message-container"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
