@@ -1,5 +1,18 @@
 # Browser 3D Action-Adventure Constitution
 
+<!--
+Sync Impact Report (temporary scratch material for human review — remove before commit)
+- Version change: 2.3.0 → 2.4.0 (MINOR)
+- Modified principles: II. Single Source of Truth (Reference, Don't Restate) —
+  point-in-time paragraph removed; now cross-references the new section
+- Added sections: Point-in-Time Records (split out from Principle II) —
+  append-only rule takes effect only at the record's governing milestone
+  (decision made, for assessments; code generated, for implementations);
+  pre-milestone documents are living working drafts
+- Removed sections: none
+- Follow-up TODOs: none
+-->
+
 ## Core Principles
 
 ### I. Spec-Driven Development
@@ -21,15 +34,8 @@ record the justification for the restatement (in the artifact or the
 feature's plan notes). Duplication found in review without a documented
 justification MUST be resolved by removing the copy and pointing to the
 source, never by syncing two copies.
-Point-in-time records — task lists, research documents, assessment and gate
-documents under `.specify/assessments/`, and completed specification
-checklists — are a justified exception: they snapshot decisions,
-validations, and versions as they stood at a moment in time and MUST NOT be
-rewritten to match later documents. Appending a dated
-amendment entry to a point-in-time record IS permitted when a later decision
-supersedes or corrects a reference in it; the original content MUST remain
-untouched, and the amendment MUST state what changed, when, and why, and
-point to the authoritative current source.
+Point-in-time records are a justified exception to this principle and are
+governed by the separate Point-in-Time Records section below.
 
 ### III. Test-First (NON-NEGOTIABLE)
 
@@ -72,6 +78,27 @@ tailoring document activate when their documented trigger occurs (for
 example: adding a backend, accounts, or browser-stored settings) and MUST be
 re-reviewed at that time.
 
+## Point-in-Time Records
+
+This section governs a different rule from Single Source of Truth: record
+lifecycle, not fact authorship. Point-in-time records — task lists, research
+documents, assessment and gate documents under `.specify/assessments/`, and
+completed specification checklists — snapshot decisions, validations, and
+versions as they stood at a moment in time, and MUST NOT be rewritten to
+match later documents once their governing milestone is reached. The
+append-only rule takes effect only at that milestone: for assessment and
+gate documents, when a decision has been made (the `/speckit-assess-decide`
+gate); for implementation artifacts (specs, plans, task lists, feature
+research documents, checklists), when code has been generated. Before the
+milestone the document is a living working draft: it MAY be edited,
+consolidated, or restructured, and SHOULD be kept clean — corrections are
+folded into the body rather than accumulated as amendment entries, so
+in-progress documents do not grow gigantic amendment logs. After the
+milestone, appending a dated amendment entry IS permitted when a later
+decision supersedes or corrects a reference in it; the original content
+MUST remain untouched, and the amendment MUST state what changed, when,
+and why, and point to the authoritative current source.
+
 ## Additional Constraints
 
 - Technology stack and tools are chosen per feature and recorded in the
@@ -109,9 +136,29 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 2.3.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 2.4.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
 
 **Amendment log**:
+
+- **2.4.0** (2026-12-26, MINOR — conditioning the append-only rule on the
+  record's governing milestone, and splitting point-in-time records into
+  their own section): the append-only rule now takes effect only after a
+  decision has been made (for assessments) or after code has been generated
+  (for implementations);
+  before that milestone, documents are living working drafts that MAY be
+  edited and consolidated and SHOULD be kept clean, with corrections folded
+  into the body instead of accumulated as amendment entries. Rationale: the
+  append-only rule as written forced owner-directed exceptions (e.g.
+  `ai-game-design-workstream` research.md amendment 12) and let gigantic
+  amendment logs accumulate in in-progress research documents, against the
+  constitution's clean-document intent; point-in-time protection is
+  retained where it matters — once the decision or implementation is
+  final. The point-in-time rule is additionally moved out of Principle II
+  into its own `Point-in-Time Records` section, since it governs record
+  lifecycle rather than fact authorship. Backward-compatible: records
+  compliant under 2.3.0 remain
+  compliant; the change relaxes rather than tightens (precedent: 2.1.0,
+  2.3.0).
 
 - **2.3.0** (2026-12-26, MINOR — expansion of Principle IV's explicit
   scope; removal of the mandatory provenance-recording gate):
