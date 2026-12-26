@@ -5,6 +5,11 @@ import {
   hideUnsupportedMessage,
   showLoadingIndicator,
   hideLoadingIndicator,
+  showConnectPrompt,
+  hideConnectPrompt,
+  showReconnectPrompt,
+  hideReconnectPrompt,
+  setupControllerPromptLifecycle,
 } from "../../src/ui/prompts";
 
 // Requirements-message rendering per contracts/platform-support.md §3 and
@@ -92,5 +97,75 @@ describe("loading indicator (contracts/platform-support.md §2)", () => {
     expect(indicator.classList.contains("visible")).toBe(true);
     hideLoadingIndicator(indicator);
     expect(indicator.classList.contains("visible")).toBe(false);
+  });
+});
+
+// Controller connect/reconnect prompts per contracts/input-mapping.md §1:
+// `gamepadconnected` hides the connect prompt; `gamepaddisconnected`
+// mid-encounter shows the reconnect prompt. Safe DOM rendering per plan.md
+// ASVS checkpoint 1.2.1/3.2.2.
+
+describe("connect/reconnect prompts (contracts/input-mapping.md §1)", () => {
+  let container: HTMLElement;
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+  });
+
+  it("shows a connect prompt when no controller is connected", () => {
+    showConnectPrompt(container);
+    expect(container.classList.contains("visible")).toBe(true);
+    expect(container.textContent).toContain("Xbox controller");
+  });
+
+  it("hides the connect prompt on the gamepadconnected event", () => {
+    showConnectPrompt(container);
+    setupControllerPromptLifecycle(container);
+    window.dispatchEvent(new Event("gamepadconnected"));
+    expect(container.classList.contains("visible")).toBe(false);
+  });
+
+  it("shows the reconnect prompt when the controller disconnects mid-encounter", () => {
+    setupControllerPromptLifecycle(container);
+    window.dispatchEvent(new Event("gamepaddisconnected"));
+    expect(container.classList.contains("visible")).toBe(true);
+    expect(container.textContent).toContain("reconnect");
+  });
+
+  it("hides the reconnect prompt when the controller reconnects", () => {
+    setupControllerPromptLifecycle(container);
+    window.dispatchEvent(new Event("gamepaddisconnected"));
+    window.dispatchEvent(new Event("gamepadconnected"));
+    expect(container.classList.contains("visible")).toBe(false);
+  });
+
+  it("hideConnectPrompt/hideReconnectPrompt hide the container directly", () => {
+    showConnectPrompt(container);
+    hideConnectPrompt(container);
+    expect(container.classList.contains("visible")).toBe(false);
+    showReconnectPrompt(container);
+    expect(container.classList.contains("visible")).toBe(true);
+    hideReconnectPrompt(container);
+    expect(container.classList.contains("visible")).toBe(false);
+  });
+
+  it("renders safely: textContent only, no HTML injection", () => {
+    showConnectPrompt(container);
+    showReconnectPrompt(container);
+    expect(container.querySelector("script")).toBeNull();
+    const paragraphs = container.querySelectorAll("p");
+    expect(paragraphs.length).toBeGreaterThan(0);
+    for (const p of Array.from(paragraphs)) {
+      // Safe rendering: element content is a single text node.
+      expect(p.childNodes.length).toBe(1);
+      expect(p.childNodes[0].nodeType).toBe(Node.TEXT_NODE);
+    }
+  });
+
+  it("replaces previous prompt content instead of stacking", () => {
+    showConnectPrompt(container);
+    showReconnectPrompt(container);
+    expect(container.querySelectorAll(".controller-prompt")).toHaveLength(1);
   });
 });
