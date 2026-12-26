@@ -109,7 +109,10 @@ async function bootstrap(): Promise<void> {
       antialias: "off", // spec FR-005
       rendererBackend: "WebGPU", // confirmed by the platform gate (no fallback)
       getRenderInfo: () => ({
-        drawCalls: game.renderer.info.render.calls,
+        // Per-frame counters (three.js Info: autoReset zeroes these at the
+        // start of each render() — `render.calls` is cumulative and must
+        // NOT be used here).
+        drawCalls: game.renderer.info.render.drawCalls,
         triangles: game.renderer.info.render.triangles,
       }),
     },
@@ -154,7 +157,6 @@ async function bootstrap(): Promise<void> {
         telemetryOverlay.toggle();
       }
       previousStickClicksPressed = stickClicksPressed;
-      telemetryOverlay.update();
 
       // World-axis-aligned movement (contracts/input-mapping.md §2). The
       // camera sits at +z looking toward the origin, so screen-forward is
@@ -179,6 +181,11 @@ async function bootstrap(): Promise<void> {
     },
     render: () => {
       game.render();
+      // Refresh the overlay AFTER rendering: three.js resets the per-frame
+      // draw-call/triangle counters on its internal animation-loop tick
+      // between our frames, so this is the only point where the current
+      // frame's values are still live (contracts/telemetry.md §2).
+      telemetryOverlay.update();
     },
   });
 

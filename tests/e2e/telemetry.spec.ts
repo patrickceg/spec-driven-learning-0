@@ -45,6 +45,17 @@ test("telemetry overlay toggles on and off without errors or console spam", asyn
   await expect(overlay).toContainText("1% low");
   await expect(overlay).toContainText("WebGPU");
 
+  // Per-frame draw calls and triangles must be live values, not cumulative
+  // or already-reset counters (regression: 2026-12-26 manual session showed
+  // "draw calls: 11064 / triangles: 0" — cumulative `render.calls` read
+  // instead of per-frame `render.drawCalls`, refreshed at a point where the
+  // renderer's internal reset had already zeroed the frame counters).
+  const overlayText = await overlay.textContent();
+  const drawStats = overlayText?.match(/draw calls: (\d+) \/ triangles: (\d+)/);
+  expect(drawStats, "overlay must show draw calls and triangles").not.toBeNull();
+  expect(Number(drawStats![1])).toBeGreaterThan(0);
+  expect(Number(drawStats![2])).toBeGreaterThan(0);
+
   // No per-frame console spam (§4): count ALL console messages over a
   // settling period with the overlay on — the loop must stay silent.
   let consoleMessageCount = 0;
