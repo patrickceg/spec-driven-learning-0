@@ -1,6 +1,6 @@
 # Contract: Platform Support Detection
 
-**Feature**: `001-3d-adv-game` | **Implements**: FR-001, FR-009; US1 scenarios 1–2 | **Module**: `src/platform/detect.ts`
+**Feature**: `001-3d-adv-game` | **Implements**: FR-001, FR-006; US1 scenarios 1–2 | **Module**: `src/platform/detect.ts`
 
 This is the user-facing contract for how the game decides whether the current browser/platform is supported, and what the player sees when it is not.
 
@@ -17,7 +17,7 @@ All three checks MUST pass for the game to initialize. There is **no silent WebG
 ## 2. Supported path (all checks pass)
 
 1. Show a loading indicator while assets load.
-2. Initialize renderer and game; transition `GameState: loading → playing` (data-model.md §6).
+2. Initialize renderer and game; transition `GameState: loading → playing` (data-model.md §4).
 3. Player reaches interactive gameplay with no install step (US1 scenario 1; SC-001).
 
 ## 3. Unsupported path (any check fails)

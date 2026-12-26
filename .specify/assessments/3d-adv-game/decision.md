@@ -30,3 +30,26 @@
 - **Carried-forward open questions**:
   - [RESOLVED 2026-12-26: AI-generated asset licensing — can AI-tooled assets be redistributed under Apache 2.0?] Yes, but tool-dependent. Open-source AI models (MIT/Apache 2.0) are fully compatible. Hosted tools vary — avoid Midjourney free tier and Bing Image Creator; Adobe Firefly and OpenAI (2026) permit commercial use. See research.md → "AI Asset Licensing".
   - Validate during specification: browser 3D combat feel and Intel Iris performance at the stated target (the slice's core test)
+
+---
+
+## Addendum 2026-12-26T04:51Z — Slice rescope: first slice reduced to launch + basic-attack encounter
+
+**Point-in-time record** (constitution Principle II justified exception — MUST NOT be rewritten to match later documents).
+
+**Decision**: The first slice (`specs/001-3d-adv-game`) is rescoped to two user stories only:
+
+1. **US1 — Launch**: open in Chromium on Linux with WebGPU, no install; clear requirements message on unsupported browser/platform.
+2. **US2 — Basic-attack encounter**: with an Xbox controller, move in a minimal placeholder arena, land basic attacks on one passive placeholder enemy, and defeat it with clear feedback.
+
+**Excluded from slice 1** (moved to a future slice, tentatively `specs/002-combat-system`, to be specified via `/speckit-specify` when combat design resumes):
+
+- The full controller-driven action combat system (former US2): dodge/flight positioning, just-attack chain windows, heavy/air attacks, camera control, enemy AI (chase/attack), player health and lose states.
+- The handcrafted 3D environment and 3DS/JRPG art direction (former US3, FR-002, FR-008).
+- The complete adventure loop — objective, win/lose states, restart (former US4, FR-007).
+- The effect-trait/combo system (former FR-005) — remains under the SUSPENDED trait-system assessment (`.specify/assessments/trait-system/`), which stays the design source for that layer; do not redesign from scratch, and do not use the invalid `ember`/`frost`/`gale` names.
+- Keyboard/mouse input fallback; pause on tab-focus loss; the combat-feel assessment (former SC-004) as a distinct gate.
+
+**Rationale**: the full combat system needs fresh design; keeping it in slice 1 coupled every artifact to suspended research and synced deferral banners (2026-12-26 `/speckit-analyze` finding C1, constitution Principle II). A minimal slice validates the stack (WebGPU/three.js on Linux Chromium), Xbox controller input, basic hit detection, and the performance baseline independently, per the spec template's independent-slice rule.
+
+**Traceability**: slice status is tracked in `specs/roadmap.md`. This addendum supersedes the earlier 2026-12-26 rescope note (trait system deferred, basic-attack-only combat within the full four-story slice) for slice-1 scope.

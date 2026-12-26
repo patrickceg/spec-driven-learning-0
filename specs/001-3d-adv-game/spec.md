@@ -1,14 +1,12 @@
-# Feature Specification: Browser-Based 3D Action Adventure — Vertical Slice
+# Feature Specification: Browser-Based 3D Action Adventure — Slice 1: Launch & Basic-Attack Encounter
 
 **Feature Branch**: `001-3d-adv-game`
 
 **Created**: 2026-12-26
 
-**Status**: Draft — rescoped 2026-12-26 (trait system deferred; see Rescope note below)
+**Status**: Draft — rescoped 2026-12-26 (slice 1 reduced to launch + basic-attack encounter; see Out of scope)
 
-**Rescope note (2026-12-26)**: The effect-trait/combo system (FR-005, US2 scenario 3, the Effect trait key entity) is **DEFERRED, not deleted**. The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** (see the suspension record in its `research.md` and the addendum in its `decision.md`): the owner accepted that the confirmed MVP (US1, Phases 1–3) does not depend on the trait system. This slice's combat is therefore completable with a **basic attack only** — the player can defeat enemies without any effect-trait/combo system. Traceability for the future re-attachment: the suspended assessment stands as the design source, and its recorded recommendation is **Option B — Primer & Compound States** (see `.specify/assessments/trait-system/decision.md`). Deferred items below are marked **[DEFERRED — trait-system]** and must be re-attached from that assessment, not redesigned from scratch, when the suspension is lifted.
-
-**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). The requirements below are the authoritative feature-level statement; the decision record is provenance (point-in-time, see constitution Single Source of Truth principle).
+**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). This slice's scope is defined by the 2026-12-26 rescope addendum in that decision record; slice tracking lives in [specs/roadmap.md](../../roadmap.md). The requirements below are the authoritative feature-level statement for slice 1.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -27,104 +25,77 @@ A player on a Linux PC opens the game in a Chromium-based browser and is playing
 
 ---
 
-### User Story 2 - Fight enemies with controller-driven action combat (Priority: P1)
+### User Story 2 - Defeat a placeholder enemy with the basic attack (Priority: P1)
 
-A player uses an Xbox controller to move the character through the environment, attack enemies with simple action combat — just-attack timing, positioning, and dodge/flight movement inspired by PSO2 pre-New Genesis — and defeat them. **Rescope (2026-12-26)**: this slice's combat is completable with a basic attack only; the combo system that rewards stacking different effect traits (from characters, weapons, or attack types) within a single combo is **[DEFERRED — trait-system]** (see the Rescope note above; future design source: the suspended trait-system assessment, Option B — Primer & Compound States).
+A player uses an Xbox controller to move a character in a minimal placeholder arena, attack one placeholder enemy with a single basic attack, and defeat it. Hits register and defeats present the feedback defined in [data-model.md §2](./data-model.md).
 
-**Why this priority**: Combat feel in a browser is the slice's core open risk (input latency, camera, hit feedback). The slice exists to prove controller-driven combat is playable; without it there is no game.
+**Why this priority**: This is the smallest combat interaction that proves the input → attack → hit → defeat path works in a browser on Linux — the foundation the full combat system (a later slice) will be designed on. It deliberately excludes the full action-combat moveset (see Out of scope).
 
-**Independent Test**: Can be fully tested by playing a combat encounter with an Xbox controller — moving, attacking with the basic attack, and defeating at least one enemy — and delivers the core "action adventure" experience.
-
-**Acceptance Scenarios**:
-
-1. **Given** the player is in the environment near an enemy, **When** the player moves and attacks using the Xbox controller, **Then** the character responds to input and hits register on the enemy.
-2. **Given** an enemy has taken enough damage, **When** the final hit lands, **Then** the enemy is defeated and the player receives clear feedback.
-3. **[DEFERRED — trait-system]** Given the player is engaging enemies, **When** attacks applying different effect traits are chained in a single combo, **Then** the effects stack or amplify beyond what repeating a single trait produces. — Deferred with FR-005; not part of this slice's acceptance. Re-attach from the suspended trait-system assessment (Option B — Primer & Compound States) when the trait system resumes.
-
----
-
-### User Story 3 - Explore one compact handcrafted 3D environment (Priority: P2)
-
-A player explores a single compact, handcrafted 3D environment — a fraction of an open world — presented in a 3DS/JRPG-style art direction (Xenoblade Chronicles I, Bravely Default inspiration).
-
-**Why this priority**: The environment is the slice's world and the vehicle for the art-direction learning goal, but it serves the combat and performance risks rather than standing alone as content volume.
-
-**Independent Test**: Can be tested by walking the environment's full bounds from the spawn point and confirming the space is navigable, bounded, and visually coherent; delivers the "short adventure in a real 3D world" experience.
+**Independent Test**: Can be fully tested with an Xbox controller — move near the placeholder enemy, attack with the basic attack, and defeat it — and delivers proof that controller-driven basic combat works end-to-end in the browser.
 
 **Acceptance Scenarios**:
 
-1. **Given** the player spawns in the environment, **When** the player traverses to its edges, **Then** the world bounds prevent leaving the designed space.
-2. **Given** the player is exploring, **When** moving through the environment, **Then** the 3DS/JRPG-style art direction is presented consistently.
-
----
-
-### User Story 4 - Complete a short, complete adventure loop (Priority: P2)
-
-A player can finish the slice in one sitting: start, pursue a simple objective, reach a win or lose state, and restart for another run — "a short, complete adventure," not an endless sandbox.
-
-**Why this priority**: A closed loop makes the slice demonstrable and testable end-to-end and bounds scope; it is what separates a vertical slice from a tech demo.
-
-**Independent Test**: Can be tested by playing from launch to a win or lose state and restarting; delivers a complete, self-contained experience.
-
-**Acceptance Scenarios**:
-
-1. **Given** the player is mid-adventure, **When** the objective is completed, **Then** a win state is presented.
-2. **Given** the player character's health reaches zero, **When** the character is defeated, **Then** a lose state is presented.
-3. **Given** a win or lose state is shown, **When** the player chooses to play again, **Then** the adventure restarts cleanly from the beginning.
+1. **Given** the player is in the arena near the placeholder enemy, **When** the player moves and presses the attack button on the Xbox controller, **Then** the character responds to input and hits register on the enemy with the hit-react feedback defined in [data-model.md §2](./data-model.md).
+2. **Given** the placeholder enemy has taken enough damage, **When** the final hit lands, **Then** the enemy is defeated, shows the defeat feedback defined in [data-model.md §2](./data-model.md), and stops acting.
 
 ---
 
 ### Edge Cases
 
 - What happens when the browser lacks WebGPU or is not Chromium on Linux? → A clear requirements message is shown (US1, scenario 2); other browsers and platforms are out of support scope.
-- How does the game handle a controller disconnecting mid-combat? → The game pauses or prompts to reconnect; keyboard/mouse fallback is available (see Assumptions).
-- What happens when the player's hardware cannot sustain the target frame rate? → The game remains playable at reduced smoothness; the target per FR-006/SC-002 applies to the stated baseline hardware, and lower-end results are recorded as evidence, not blockers.
-- What happens when the browser tab loses focus or is hidden mid-game? → The game pauses rather than continuing to run (see Assumptions).
-- What happens when an AI-toolled asset's license is incompatible? → The asset is not used (constitution Apache-2.0 Clean principle; sourcing rules in [research.md R8](./research.md)).
+- How does the game handle a controller disconnecting mid-encounter? → A reconnect prompt is shown; the encounter cannot continue without a controller (no keyboard/mouse fallback in this slice — see Out of scope).
+- What happens when no controller is connected? → A connect-controller prompt is shown; the game still reaches the playing state so the launch path (US1) is testable without a pad.
+- What happens when the player's hardware cannot sustain the target frame rate? → The game remains usable at reduced smoothness; the target per FR-005/SC-002 applies to the stated baseline hardware, and lower-end results are recorded as evidence, not blockers.
+- What happens when an AI-toolled asset's license is incompatible? → The asset is not used (constitution Apache-2.0 Clean principle; sourcing rules in [research.md](./research.md)).
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
 - **FR-001**: System MUST run in Chromium-based browsers on Linux using WebGPU, with no native installer required.
-- **FR-002**: System MUST present exactly one compact, handcrafted 3D environment with clear world bounds; no open-world streaming or additional towns.
-- **FR-003**: System MUST provide real-time single-player action combat: character movement (including dodge/flight positioning options inspired by PSO2 pre-New Genesis), attacking, enemy damage, and enemy defeat.
-- **FR-004**: System MUST support Xbox controller input for movement, camera, and combat actions.
-- **FR-005**: **[DEFERRED — trait-system]** System MUST include a combo system that encourages stacking effects applied by different traits of characters, weapons, or attack types: chaining attacks with distinct traits in one combo MUST produce a stacked or amplified effect beyond repeating a single trait. **Deferred (2026-12-26)**: not required for this slice — combat is completable with a basic attack only. The specific traits, effects, and stacking rules are game-design decisions whose future design source is the suspended trait-system assessment (`.specify/assessments/trait-system/`; recorded recommendation: Option B — Primer & Compound States). Re-attach from that assessment when the suspension is lifted; do not redesign from scratch.
-- **FR-006**: System MUST render at 720p resolution with anti-aliasing off, targeting 45 fps on Intel Iris-class integrated graphics.
-- **FR-007**: System MUST provide a complete adventure loop: start, objective, win state, lose state, and restart.
-- **FR-008**: System MUST present a 3DS/JRPG-style art direction (Xenoblade Chronicles I, Bravely Default inspiration).
-- **FR-009**: System MUST display a clear message when launched in an unsupported browser or platform (non-Chromium, non-Linux, or no WebGPU).
-- **FR-010**: The game MUST be single-player only; no multiplayer features of any kind.
-- **FR-011**: The game MUST contain no gacha, paid progression, cosmetics stores, or any other monetization.
-- **FR-012**: Licensing per the constitution's Apache-2.0 Clean principle (see `LICENSE` at the repository root); AI-toolled asset sourcing rules in [research.md R8](./research.md).
+- **FR-002**: System MUST provide a minimal placeholder arena — a bounded 3D space with a spawn point and exactly one placeholder enemy — for the encounter. The handcrafted environment is out of scope (see Out of scope).
+- **FR-003**: System MUST provide basic real-time combat: character movement, a single basic attack, hit detection, enemy damage, and enemy defeat with the feedback defined in [data-model.md §2](./data-model.md). The placeholder enemy MUST NOT attack the player (passive target); enemy AI is out of scope.
+- **FR-004**: System MUST support Xbox controller input for movement and the basic attack, and MUST show a reconnect prompt if the controller disconnects mid-encounter.
+- **FR-005**: System MUST render at 720p resolution with anti-aliasing off, targeting 45 fps on Intel Iris Xe integrated graphics. *(This requirement is the authoritative home for the reference-hardware target per constitution Principle II — all other artifacts reference FR-005 rather than naming the hardware.)*
+- **FR-006**: System MUST display a clear message when launched in an unsupported browser or platform (non-Chromium, non-Linux, or no WebGPU).
+- **FR-007**: The game MUST be single-player only; no multiplayer features of any kind.
+- **FR-008**: The game MUST contain no gacha, paid progression, cosmetics stores, or any other monetization.
+- **FR-009**: Licensing per the constitution's Apache-2.0 Clean principle (see `LICENSE` at the repository root); AI-toolled asset sourcing rules in [research.md](./research.md).
 
 ### Key Entities *(include if feature involves data)*
 
-- **Player character**: The player-controlled avatar; key attributes: position, health, movement state, attack state.
-- **Enemy**: Hostile entities in the environment; key attributes: health, behavior state, defeated condition; relationship: damaged by player attacks.
-- **Environment**: The single handcrafted 3D scene; key attributes: world bounds, spawn point, enemy placement.
-- **Effect trait**: **[DEFERRED — trait-system]** A distinct effect applied by an attack, sourced from a character, weapon, or attack type; key attributes: trait type, stack count; relationship: different traits chained in one combo produce stacked or amplified outcomes on enemies. Deferred with FR-005 (2026-12-26); future design source: the suspended trait-system assessment (Option B — Primer & Compound States).
+- **Player character**: The player-controlled avatar; key attributes: position, facing, movement state, attack state.
+- **Placeholder enemy**: A passive target in the arena; key attributes: position, health, behavior state (idle / hit-react / defeated).
+- **Arena**: The minimal bounded 3D space for the encounter; key attributes: bounds, spawn point, enemy placement.
+- **Game state**: The minimal run state; key attribute: state (loading / playing).
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: A player on Linux can open the game in a Chromium-based browser and reach interactive gameplay with no installation step.
-- **SC-002**: On Intel Iris-class integrated graphics, gameplay sustains 45 fps at 720p with anti-aliasing off during combat. **Rescope (2026-12-26)**: performance validation is measured on basic-attack combat and is **no longer gated on trait VFX** — the deferred trait system's apply/trigger/react VFX are out of this slice's performance scope and will be budgeted when the trait system resumes.
-- **SC-003**: A player using only an Xbox controller can move, attack, defeat enemies, and complete the full adventure loop (start → win/lose → restart) in a single sitting.
-- **SC-004**: The builder assesses controller-driven combat feel (input responsiveness, camera, hit feedback) as playable **with the basic attack**, resolving the slice's core open risk. Trait/combo depth is explicitly out of this assessment while FR-005 is deferred.
-- **SC-005**: The released slice satisfies the constitution's Apache-2.0 Clean principle and FR-011 (zero monetization), verified at release.
+- **SC-002**: On the reference hardware defined in FR-005, the encounter sustains 45 fps at 720p with anti-aliasing off.
+- **SC-003**: A player using only an Xbox controller can move, land basic attacks, and defeat the placeholder enemy.
+- **SC-004**: The released slice satisfies the constitution's Apache-2.0 Clean principle and FR-008 (zero monetization), verified at release.
 
 ## Assumptions
 
-- Keyboard/mouse input is provided as a fallback when no controller is connected; the Xbox controller is the primary targeted input device.
-- The game pauses when the browser tab loses focus or becomes hidden.
-- Chromium-on-Linux with WebGPU is the only supported platform (FR-001, FR-009); other browsers, operating systems, and native ports are out of scope.
-- Single-player only (FR-010), with no intent of ever adding multiplayer.
-- The full open-world ambition (3+ towns, world streaming, large content volume) is deferred beyond this slice and is not part of this specification.
+- The Xbox controller is the only input device in this slice; keyboard/mouse fallback arrives with the combat-system slice (see Out of scope).
+- The placeholder arena and enemy use simple placeholder geometry and materials; art direction arrives with the environment slice.
+- The placeholder enemy is passive (does not attack back); player health and lose states arrive with the combat-system slice.
+- Chromium-on-Linux with WebGPU is the only supported platform (FR-001, FR-006); other browsers, operating systems, and native ports are out of scope.
+- Single-player only (FR-007), with no intent of ever adding multiplayer; no monetization (FR-008).
+- Specific tuning (enemy HP, damage numbers, arena size, deadzone) is left to implementation; this spec defines capabilities, not content volume.
+- AI-toolled asset sourcing follows [research.md](./research.md) and the constitution's Apache-2.0 Clean principle.
 - This is a solo learning project with no timeline and no formal adoption/engagement targets; success is technical validation plus builder learning.
-- AI-toolled asset sourcing follows [research.md R8](./research.md) (resolved 2026-12-26) and the constitution's Apache-2.0 Clean principle.
-- Specific combat tuning (damage numbers, enemy counts, objective details) is left to game design in the planning phase; this spec defines capabilities, not content volume. **Rescope (2026-12-26)**: enemy HP/damage tuning must assume **basic-attack-only output** so the slice is winnable without the deferred trait system.
-- **[DEFERRED — trait-system]** The combo system's detailed rules (which traits exist, stacking math, presentation) are deferred with FR-005; future design source: the suspended trait-system assessment (`.specify/assessments/trait-system/`, Option B — Primer & Compound States).
-- **[DEFERRED — trait-system]** The combo system's trait set was deliberately kept small (two or three distinct traits) — enough to prove the stacking concept without growing the combat design surface. This assumption is deferred with FR-005 and revisited when the trait system resumes.
+
+## Out of scope (moved to a future slice — tentatively `specs/002-combat-system`)
+
+The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md); slice tracking lives in [specs/roadmap.md](../../roadmap.md). This slice MUST NOT include:
+
+- The full action-combat moveset: dodge/flight positioning, just-attack chain windows, heavy/air attacks, camera control.
+- Enemy AI (chase/attack behavior), player health, and lose states.
+- The handcrafted 3D environment and 3DS/JRPG-style art direction.
+- The adventure loop: objective, win state, lose state, restart.
+- The effect-trait/combo system (while suspended, its design source is `.specify/assessments/trait-system/`).
+- Keyboard/mouse input fallback; pause on tab-focus loss.
