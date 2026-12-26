@@ -21,8 +21,9 @@ record the justification for the restatement (in the artifact or the
 feature's plan notes). Duplication found in review without a documented
 justification MUST be resolved by removing the copy and pointing to the
 source, never by syncing two copies.
-Point-in-time records are a justified exception to this principle and are
-governed by the separate Point-in-Time Records section below.
+Assessment and gate records under `.specify/assessments/` are a justified
+exception to this principle and are governed by the separate Point-in-Time
+Records section below.
 
 ### III. Test-First (NON-NEGOTIABLE)
 
@@ -67,24 +68,25 @@ re-reviewed at that time.
 
 ## Point-in-Time Records
 
-This section governs a different rule from Single Source of Truth: record
-lifecycle, not fact authorship. Point-in-time records — task lists, research
-documents, assessment and gate documents under `.specify/assessments/`, and
-completed specification checklists — snapshot decisions, validations, and
-versions as they stood at a moment in time, and MUST NOT be rewritten to
-match later documents once their governing milestone is reached. The
-append-only rule takes effect only at that milestone: for assessment and
-gate documents, when a decision has been made (the `/speckit-assess-decide`
-gate); for implementation artifacts (specs, plans, task lists, feature
-research documents, checklists), when code has been generated. Before the
-milestone the document is a living working draft: it MAY be edited,
-consolidated, or restructured, and SHOULD be kept clean — corrections are
-folded into the body rather than accumulated as amendment entries, so
-in-progress documents do not grow gigantic amendment logs. After the
-milestone, appending a dated amendment entry IS permitted when a later
-decision supersedes or corrects a reference in it; the original content
-MUST remain untouched, and the amendment MUST state what changed, when,
-and why, and point to the authoritative current source.
+This section governs record lifecycle for assessment and gate documents, not
+fact authorship. Assessment and gate documents under
+`.specify/assessments/` (intake, research, problem, concept, and decision
+records) snapshot decisions, validations, and evidence as they stood at a
+moment in time, and MUST NOT be rewritten to match later documents once
+their governing milestone — the `/speckit-assess-decide` gate decision — has
+been reached. Before that milestone the document is a living working draft:
+it MAY be edited, consolidated, or restructured. After the milestone,
+appending a dated amendment entry IS permitted when a later decision
+supersedes or corrects a reference in it; the original content MUST remain
+untouched, and the amendment MUST state what changed, when, and why, and
+point to the authoritative current source.
+
+Spec Kit implementation artifacts — specs, plans, task lists, feature
+research documents, and checklists under `specs/` — are NOT point-in-time
+records. Per Spec Kit's living-document model they MAY be edited at any
+time and SHOULD be kept synchronized with the implementation: when intended
+behavior changes, the spec is updated first and the derived artifacts
+(plan, tasks) are revised from it.
 
 ## Additional Constraints
 
@@ -123,9 +125,25 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 2.4.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 2.5.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
 
 **Amendment log**:
+
+- **2.5.0** (2026-12-26, MINOR — narrowing of Point-in-Time Records to
+  assessment and gate documents): specs, plans, task lists, feature
+  research documents, and checklists are removed from point-in-time
+  protection and are living documents per Spec Kit's model — editable at
+  any time, with the spec updated first when intended behavior changes and
+  derived artifacts revised from it. Rationale: freezing implementation
+  artifacts at code generation conflicted with Spec Kit's definition of
+  these artifacts as living sources of truth, and forced stale status
+  markers (e.g. spec.md `Status: Draft` headers remaining after
+  implementation completed) that could not be corrected in place.
+  Assessment and gate documents under `.specify/assessments/` remain
+  point-in-time records frozen at the decide gate, preserving the decision
+  audit trail. Backward-compatible: records compliant under 2.4.0 remain
+  compliant; the change relaxes rather than tightens (precedent: 2.1.0,
+  2.3.0, 2.4.0).
 
 - **2.4.0** (2026-12-26, MINOR — conditioning the append-only rule on the
   record's governing milestone, and splitting point-in-time records into
