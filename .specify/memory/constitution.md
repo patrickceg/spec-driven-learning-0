@@ -12,18 +12,20 @@ the spec, plan, and tasks documents are the source of truth for scope.
 
 ### II. Single Source of Truth (Reference, Don't Restate)
 
-Every fact, requirement, or decision MUST have exactly one authoritative
-home: this constitution, a feature's spec or plan, or a referenced external
-standard document. When producing or editing an artifact, content MUST be
-referenced from its authoritative home, not copied. Before any restatement
-is edited into an artifact, it MUST be verified against the authoritative
-source and the reason for the restatement recorded (in the artifact or the
-feature's plan notes). Duplication found in review MUST be resolved by
-removing the copy and pointing to the source, never by syncing two copies.
-Point-in-time records — assessment and gate documents under
-`.specify/assessments/`, and completed specification checklists — are a
-justified exception: they snapshot decisions and validations at a moment in
-time and MUST NOT be rewritten to match later documents. Appending a dated
+Every fact, requirement, or decision SHOULD have exactly one authoritative
+source: this constitution, a feature's spec or plan, or a referenced
+external standard document. When producing or editing an artifact, content
+SHOULD be referenced from its authoritative source, not copied. Any
+restatement MUST be verified against the authoritative source and MUST
+record the justification for the restatement (in the artifact or the
+feature's plan notes). Duplication found in review without a documented
+justification MUST be resolved by removing the copy and pointing to the
+source, never by syncing two copies.
+Point-in-time records — task lists, research documents, assessment and gate
+documents under `.specify/assessments/`, and completed specification
+checklists — are a justified exception: they snapshot decisions,
+validations, and versions as they stood at a moment in time and MUST NOT be
+rewritten to match later documents. Appending a dated
 amendment entry to a point-in-time record IS permitted when a later decision
 supersedes or corrects a reference in it; the original content MUST remain
 untouched, and the amendment MUST state what changed, when, and why, and
@@ -68,12 +70,7 @@ re-reviewed at that time.
 
 - Technology stack and tools are chosen per feature and recorded in the
   plan's Technical Context; this constitution constrains outcomes and
-  process, not specific tools. The **current versions** of adopted tools
-  are authored in `README.md` at the repository root (authoritative home
-  for tooling versions); feature documents reference it rather than
-  restating versions. Point-in-time records (`tasks.md`, assessments under
-  `.specify/assessments/`, completed checklists) may snapshot versions as
-  they stood when written. Architecture constraints (for example,
+  process, not specific tools. Architecture constraints (for example,
   frontend-only) are owned by each feature's plan.
 
 ## Development Workflow
@@ -106,10 +103,41 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 2.2.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
 
 **Amendment log**:
 
+- **2.2.0** (2026-12-26, MINOR — expansion of Principle II's point-in-time
+  exception): task lists and research documents are added to the
+  point-in-time records exception, which now also covers snapshotted
+  versions, not only decisions and validations. Rationale: research
+  documents, like task lists, record decisions and tool versions as they
+  stood when written; treating them as point-in-time records permits dated
+  amendment entries (per 1.1.0) instead of rewriting history — e.g. when an
+  authoritative home referenced by a research document is later removed
+  (001 research.md R1, 2026-12-26).
+- **2.1.0** (2026-12-26, MINOR — softening of Principle II): the
+  single-authoritative-source requirement is relaxed from MUST to SHOULD;
+  restatements are permitted when verified against the authoritative
+  source and accompanied by a documented justification (recorded in the
+  artifact or the feature's plan notes); only unjustified duplication
+  MUST be removed in review. Rationale: the absolute MUST forced facts
+  into homes that could not hold them and made ecosystem-native homes
+  (package-manager manifests and lock files) non-compliant by
+  construction (feature 002 retrospective, 2026-12-26). Backward-
+  compatible: artifacts compliant under earlier versions remain
+  compliant; the change relaxes rather than tightens.
+- **2.0.0** (2026-12-26, MAJOR — removal of the tooling-versions clause
+  from Additional Constraints): the clause governing where the current
+  versions of adopted tools are authored (introduced in 1.0.1) is deleted
+  entirely; the constitution no longer prescribes any home for tool
+  versions. Rationale: the clause was an overreach — it forced npm
+  package versions to be hand-copied into a prose document, duplicating
+  the package manager's own manifest and lock file and breaking the
+  ecosystem's tooling-based version workflow (feature 002 retrospective,
+  2026-12-26). Per Governance, runtime development guidance (including
+  version-authorship conventions) lives in each feature's plan and tasks
+  documents, not in this constitution.
 - **1.1.0** (2026-12-26, MINOR — new permission clause in Principle II):
   appending a dated amendment entry to a point-in-time record is now
   explicitly permitted (original content untouched; amendment states what

@@ -128,3 +128,21 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 | Performance Goals | Per spec FR-005/SC-002; strategy in R9 |
 | Constraints | Constitution Apache-2.0 Clean principle; spec FR-007/FR-008; input per R5; sourcing per R7 |
 | Scale/Scope | 1 minimal placeholder arena, 1 passive placeholder enemy, basic attack only (spec FR-002/FR-003) |
+
+---
+
+## Amendment log
+
+- **2026-12-26** — What changed: R1's pointer to "README.md §3
+  (authoritative home for tooling versions)" is superseded; that home was
+  removed (constitution 2.0.0 deleted the tooling-versions clause, and the
+  README section was deleted the same day). Why: constitution 2.0.0–2.2.0
+  removed the file-specific version-home clause and added research
+  documents to Principle II's point-in-time exception, so this entry
+  records the version facts as they stood at writing time. Snapshot: the
+  three.js requirement was the **r18x line** (R1 decision above), with
+  `WebGPURenderer` production-readiness data points of ~r171 through r186+
+  (R1 rationale); no exact pin existed at writing time — the README row's
+  "exact pin recorded in this row" claim was never true in any revision.
+  Authoritative current source for the exact pin when chosen: tasks.md
+  T002, authored in `package.json` + lock file.

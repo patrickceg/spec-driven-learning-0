@@ -74,3 +74,24 @@ number is assigned by `/speckit-specify` at spec creation).
 
 **Procedure note**: appended under the append-only amendment permission added
 to constitution Principle II in version 1.1.0 (2026-12-26).
+
+---
+
+## Amendment 2026-12-26 — One-shot install script design artifacts retired (append-only; original content above unchanged)
+
+**What changed**: The `specs/002-one-shot-install/` reference above is
+superseded — that directory and all nine of the feature's design artifacts
+were deleted on 2026-12-26.
+
+**When/why**: Constitution 2.0.0–2.2.0 (2026-12-26) removed the
+tooling-versions clause and softened Principle II, invalidating the feature's
+design, which depended on README.md as the constitutionally designated
+version home. The one-shot install script will be re-specified via
+`/speckit-specify`, which assigns its directory number at spec creation.
+
+**Authoritative current source**: `specs/roadmap.md` numbering note and
+`.specify/memory/constitution.md` (version 2.2.0).
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26); original content
+above unchanged.

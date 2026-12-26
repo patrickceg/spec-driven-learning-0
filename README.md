@@ -9,21 +9,6 @@ and `docs/security/asvs-l1.md`.
 **Status: nothing is installed yet.** This list is the input for a follow-up
 session that will research the best way to install each item.
 
-## Authoritative source for tooling versions
-
-Per the constitution's Single Source of Truth principle (Principle II,
-`.specify/memory/constitution.md`), **this README is the authoritative home
-for the current version of all tooling** — Node.js, npm packages, browsers,
-browser flags, and hardware targets. Agents MUST look up current tool
-versions here, not in feature documents; feature documents reference this
-file instead of restating versions.
-
-- When a tool version changes (e.g. the three.js pin is chosen at T002, or
-  Node.js is upgraded), update this file in the same change.
-- Exception: point-in-time records — `tasks.md`, assessment records under
-  `.specify/assessments/`, and completed checklists — may snapshot tool
-  versions as they stood when written; they are not synced to this file.
-
 ---
 
 ## 1. Runtime & package manager
@@ -44,7 +29,7 @@ file instead of restating versions.
 
 | Library | Requirement | Needed by |
 |---------|-------------|-----------|
-| three.js | r18x line (decision: research.md R1); **exact pin recorded in this row and in `package.json` at T002** — this README is the authoritative home for the current pin; uses `WebGPURenderer` + TSL node materials; MIT license | T002, T016, T018, T028 |
+| three.js | r18x line (decision: research.md R1); exact pin authored in `package.json` + lock file at T002 — referenced from here, not restated; uses `WebGPURenderer` + TSL node materials; MIT license | T002, T016, T018, T028 |
 
 Browser-native APIs used **without any npm dependency** (no install needed,
 but require a supporting browser): WebGPU (`navigator.gpu`), W3C Gamepad API,
@@ -88,31 +73,26 @@ Listed for completeness; out of scope for the next stages:
 - Publicly trusted TLS certificate (e.g. Let's Encrypt)
 - External TLS scan (e.g. SSL Labs) — asvs-l1.md §7
 
-## 8. Install-script test tooling (specs/002-one-shot-install)
+## 8. Install-script test tooling
 
 One-time **manual** installs — deliberately **not** installed by `install.sh`:
 the feature's tests must run (test-first, constitution Principle III) before
 the script exists, so the script cannot be what installs its own test tools
-(chicken-and-egg in task ordering; decision recorded in
-`specs/002-one-shot-install/research.md` R6 and `plan.md`).
+(chicken-and-egg in task ordering).
 
 | Tool | Requirement | Needed by |
 |------|-------------|-----------|
-| shellcheck | Lint test over `install.sh` + `scripts/lib/*.sh` (002 research R6) | 002 test tasks; 002 quickstart §0 |
-| bats-core | Unit-test runner for the 002 bats tests, installers mocked (002 research R6) | 002 test tasks; 002 quickstart §0 |
+| shellcheck | Lint test over `install.sh` + `scripts/lib/*.sh` | install-script test tasks |
+| bats-core | Unit-test runner for the install-script bats tests, installers mocked | install-script test tasks |
 
 - shellcheck: `sudo apt install shellcheck`
 - bats-core (user-local, no sudo): `git clone https://github.com/bats-core/bats-core.git ~/.bats-core && ~/.bats-core/install.sh ~/.local`
 
-Version pins for both tools are recorded in this section when adopted — this
-README is the authoritative home per constitution Principle II. When the 002
-install-manifest block is created (002 implementation, research R2), both items
-are `installable: false` → classification `manual-only`: the script reports
-them as remaining manual work (spec FR-009), it does not install them.
+Version pins for both tools are recorded in this section when adopted.
 
 Presence and correct configuration of both tools are assumed
-developer-verified and are not covered by project tests (documented exception:
-`specs/002-one-shot-install/plan.md`, Constitution Check §III).
+developer-verified and are not covered by project tests (documented exception
+in the install-script feature's plan).
 
 ---
 
@@ -123,6 +103,6 @@ developer-verified and are not covered by project tests (documented exception:
 | Node.js / npm | ❌ Not installed in current environment |
 | npm dependencies (three.js, TypeScript, Vite, Vitest, Playwright) | ❌ No `package.json` yet (created at T002) |
 | Playwright Chromium + GPU flags / xvfb | ❌ Not installed |
-| 002 test tooling (shellcheck, bats-core) | ➖ Manual one-time install — see §8 |
+| Install-script test tooling (shellcheck, bats-core) | ➖ Manual one-time install — see §8 |
 | Browsers / controller / reference hardware | ➖ Physical/manual items — availability depends on the validation machine |
 | git | ✅ Repository already initialized |
