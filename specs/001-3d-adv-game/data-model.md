@@ -1,0 +1,138 @@
+# Data Model: Browser-Based 3D Action Adventure — Vertical Slice
+
+**Feature**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Phase**: 1 (Design & Contracts)
+
+Entities are extracted from the spec's *Key Entities* and requirements. All game logic entities are plain TypeScript modules (no DOM/GPU dependency) so they are unit-testable with Vitest. Numeric values marked *(tunable)* are initial defaults from research.md R6/R10, subject to playtest tuning during implementation.
+
+---
+
+## 1. PlayerCharacter
+
+The player-controlled avatar (spec: Key Entities).
+
+| Field | Type | Notes / validation |
+|---|---|---|
+| `id` | `string` | Constant (`"player"`); single-player only (FR-010) |
+| `position` | `Vec3` | Must stay inside `Environment.bounds` (clamped every frame) |
+| `facing` | `number` (radians) | Driven by movement/camera input |
+| `health` | `{ current: number; max: number }` | `0 ≤ current ≤ max`; `current = 0` → defeated → lose state (US4) |
+| `movementState` | `enum` | `idle \| moving \| dodging \| airborne` (dodge/flight positioning, FR-003) |
+| `attackState` | `enum` | `none \| windup \| active \| recovery` |
+| `invulnerable` | `boolean` | True during dodge i-frames *(tunable window)* |
+| `combo` | `Combo` | Reference to the active combo tracker (§5) |
+
+**State transitions**:
+- `idle ↔ moving` — on movement input magnitude past deadzone.
+- `moving/idle → dodging` — on dodge input; grants i-frames; returns to `idle`/`moving` after dodge duration.
+- `any → attackState: windup → active → recovery → none` — on attack input; a further attack input buffered during `active`/`recovery` within the chain window starts the next combo step (just-attack timing, research.md R6).
+- `health.current = 0` → `defeated` → game transitions to **lose** state (FR-007).
+
+## 2. Enemy
+
+Hostile entities in the environment (spec: Key Entities).
+
+| Field | Type | Notes / validation |
+|---|---|---|
+| `id` | `string` | Unique per placement |
+| `position` | `Vec3` | Must stay inside `Environment.bounds` |
+| `health` | `{ current: number; max: number }` | `0 ≤ current ≤ max` |
+| `behaviorState` | `enum` | `idle \| patrol \| chase \| attack \| stagger \| defeated` |
+| `traitStatuses` | `TraitStatus[]` | Active effects applied by player attacks (§4); each has `traitId`, `stacks`, `remainingDuration` |
+| `aggroRange` | `number` *(tunable)* | Distance at which `idle/patrol → chase` |
+| `attackRange` | `number` *(tunable)* | Distance at which `chase → attack` |
+
+**State transitions**:
+- `idle ↔ patrol` — default behavior loop.
+- `idle/patrol → chase` — player within `aggroRange`.
+- `chase → attack` — player within `attackRange`; `attack → chase` after attack recovery.
+- `any → stagger` — on taking a hit *(tunable stagger threshold)*; interrupts current action.
+- `health.current = 0` → `defeated` — plays defeat feedback, stops acting, counts toward objective progress (US2 scenario 2).
+
+**Relationship**: damaged by player attacks (spec); damaged *more* when distinct traits are chained (§5 stacking rules, FR-005).
+
+## 3. Environment
+
+The single handcrafted 3D scene (spec: Key Entities; FR-002).
+
+| Field | Type | Notes / validation |
+|---|---|---|
+| `bounds` | `{ min: Vec3; max: Vec3 }` | World bounds; player and enemies clamped inside (US3 scenario 1) |
+| `spawnPoint` | `Vec3` | Must be inside `bounds` |
+| `enemyPlacements` | `{ enemyId: string; position: Vec3 }[]` | Each position inside `bounds`; small count *(tunable)* |
+| `objectiveZone` | `{ center: Vec3; radius: number } \| null` | Optional objective trigger area; objective definition is a game-design detail deferred to implementation |
+| `artDirection` | — | 3DS/JRPG stylized look via TSL toon materials (FR-008); not a data field — enforced in `render/materials.ts` |
+
+**Validation rules**: spawn point and all placements inside bounds; exactly one environment per run (FR-002 — no streaming, no additional towns).
+
+## 4. EffectTrait
+
+A distinct effect applied by an attack, sourced from a character, weapon, or attack type (spec: Key Entities; FR-005).
+
+| Field | Type | Notes / validation |
+|---|---|---|
+| `id` | `string` | `ember \| frost \| gale` (slice set — 3 traits, per spec assumption) |
+| `displayName` | `string` | UI/HUD label |
+| `sourceType` | `enum` | `character \| weapon \| attackType` |
+| `baseEffect` | `enum` | `burn (DoT) \| slow \| launch` |
+| `basePotency` | `number` *(tunable)* | Effect strength before stacking multipliers |
+| `color` / `vfx` | — | Presentation hint for hit feedback and HUD |
+
+**Constraints**: the slice ships exactly 2–3 distinct traits (spec assumption: small trait set); every `traitId` referenced by attacks or combo records must exist in this table (referential integrity, unit-tested).
+
+**TraitStatus** (applied to an Enemy): `{ traitId: string; stacks: number; remainingDuration: number }` — `stacks ≥ 1`; duration refreshed on reapplication.
+
+## 5. Combo
+
+Tracks the player's chained attacks and computes trait stacking outcomes (FR-005; rules proposed in research.md R6).
+
+| Field | Type | Notes / validation |
+|---|---|---|
+| `traitSequence` | `string[]` (traitIds) | Ordered traits of hits in the current combo; each entry must reference a valid `EffectTrait.id` |
+| `distinctTraits` | `number` | Derived: count of unique traitIds in `traitSequence` |
+| `windowRemaining` | `number` (seconds) | Combo window timer; reset on each hit; combo ends at 0 *(tunable window)* |
+| `hitCount` | `number` | Total hits in the current combo |
+| `amplification` | `number` | Derived: `1 + 0.25 × (distinctTraits − 1)` *(tunable)* — applies to all trait effect potency |
+
+**Stacking rules** (pure functions in `src/game/combo.ts`, unit-tested):
+1. **Distinct-trait amplification**: potency multiplier = `1 + 0.25 × (distinctTraits − 1)` — chaining different traits amplifies beyond any single-trait repeat (FR-005 MUST).
+2. **Same-trait diminishing returns**: the *n*-th stack of one trait has potency `base × 0.5^(n−1)` *(tunable)* — repeating a single trait never matches chaining distinct traits.
+3. **Resonance bonus**: at 3 distinct traits in one combo, a one-time bonus burst effect triggers per combo *(tunable; may be cut if tuning shows it overcomplicates the slice)*.
+4. Combo resets (all fields cleared) when `windowRemaining` reaches 0 or on player defeat/restart.
+
+## 6. GameState (adventure loop)
+
+The complete-loop state machine (FR-007; US4).
+
+| Field | Type | Notes |
+|---|---|---|
+| `state` | `enum` | `loading \| playing \| paused \| win \| lose` |
+| `objective` | `{ description: string; isComplete: boolean }` | Objective content is a game-design detail deferred to implementation; `isComplete` derived from enemy defeats / objective zone |
+| `runStats` | `{ elapsedTime: number; enemiesDefeated: number; maxCombo: number }` | Reset on restart; surfaced on win/lose screens |
+
+**State transitions**:
+- `loading → playing` — assets loaded, spawn placed, after platform gate passes (contracts/platform-support.md).
+- `playing → paused` — tab hidden/lost focus (spec assumption), controller disconnect (spec edge case → reconnect prompt), or pause input.
+- `paused → playing` — focus regained / controller reconnected / unpause input.
+- `playing → win` — `objective.isComplete` (US4 scenario 1).
+- `playing → lose` — player `health.current = 0` (US4 scenario 2).
+- `win/lose → playing` — restart input: full in-memory reset of PlayerCharacter, all Enemies, Combo, Environment placements, and `runStats` (US4 scenario 3). No persistence involved (research.md R9).
+
+---
+
+## Entity relationship summary
+
+```text
+Environment 1 ── * Enemy (placements, bounds containment)
+PlayerCharacter 1 ── 1 Combo (active tracker)
+PlayerCharacter * ── * Enemy (damages; hit detection in combat.ts)
+EffectTrait 1 ── * TraitStatus ── * Enemy (applied effects)
+EffectTrait * ── * Combo (traitSequence references)
+GameState 1 ── 1 PlayerCharacter, * Enemy, 1 Environment (owns the run; reset on restart)
+```
+
+## Out of scope (deliberately)
+
+- Save/persistence entities — no storage (research.md R9).
+- Multiplayer session entities — single-player only, ever (FR-010).
+- Inventory/loot/gacha entities — no monetization or progression systems (FR-011).
+- Multiple environments / streaming — one handcrafted scene (FR-002).
