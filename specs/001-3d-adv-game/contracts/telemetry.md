@@ -2,7 +2,7 @@
 
 **Feature**: `001-3d-adv-game` | **Implements**: SC-002 measurement; spec edge case (below-target hardware results recorded as evidence) | **Module**: `src/ui/telemetry.ts`
 
-This contract defines how frame-rate evidence is produced, displayed, and recorded, so the 720p / 45 fps / AA-off target on Intel Iris-class graphics (SC-002) can be validated and reported consistently.
+This contract defines how frame-rate evidence is produced, displayed, and recorded, so the SC-002 target (values owned by spec FR-006/SC-002) can be validated and reported consistently.
 
 ## 1. Sampling
 
@@ -41,7 +41,7 @@ Notes: (free text)
 ```
 
 Contract points:
-- Results below 45 fps on the reference hardware are **evidence, not blockers** (spec edge case) — record them honestly in the session note.
+- Results below the SC-002 target on the reference hardware are **evidence, not blockers** (spec edge case) — record them honestly in the session note.
 - The overlay and sampling code must not alter game behavior; it is observational only.
 - Evidence records are committed under `docs/performance/` (created at implementation time) so SC-002 validation is auditable.
 

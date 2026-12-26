@@ -105,7 +105,7 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 - **Models**: glTF 2.0 binary (`.glb`), low-poly, handcrafted or AI-toolled from permissive sources.
 - **Materials**: TSL toon/node materials (stylized 3DS/JRPG look); small textures (PNG/JPEG, ≤512²) — no heavy PBR texture sets.
 - **Audio**: WebAudio API; ogg/mp3 assets.
-- **Licensing gate**: every asset (including AI-toolled) must be redistributable under Apache 2.0. Per the resolved assessment research (2026-12-26): prefer local open-source models (MIT/Apache-2.0, e.g. TRELLIS.2, Hunyuan3D); hosted tools evaluated individually (Adobe Firefly / OpenAI acceptable as of 2026; **avoid Midjourney free tier and Bing Image Creator**); human curation/modification of AI outputs recommended; disclose AI assistance in project docs.
+- **Licensing gate**: every asset (including AI-toolled) must satisfy the constitution's Apache-2.0 Clean principle (see `LICENSE` at repo root). Sourcing specifics (authoritative for asset provenance): per the resolved assessment research (2026-12-26), prefer local open-source models (MIT/Apache-2.0, e.g. TRELLIS.2, Hunyuan3D); hosted tools evaluated individually (Adobe Firefly / OpenAI acceptable as of 2026; **avoid Midjourney free tier and Bing Image Creator**); human curation/modification of AI outputs recommended; disclose AI assistance in project docs.
 
 **Rationale**: Low-poly + toon shading + small textures is both the target art direction (FR-008) and the performance strategy for Intel Iris integrated graphics (SC-002): few draw calls, cheap fragment cost, no shadow-map expense (use blob shadows if needed).
 
@@ -122,7 +122,7 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 **Alternatives considered**:
 - **IndexedDB save system**: rejected — out of scope for a vertical slice.
 
-## R10. Performance strategy for the Intel Iris target (SC-002: 720p / 45 fps / AA off)
+## R10. Performance strategy for the reference hardware target (SC-002)
 
 **Decision**:
 - Fixed internal render resolution 1280×720, CSS-upscaled to the window; `antialias: false`; pixel ratio capped at 1.
@@ -149,5 +149,5 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 | Target Platform | Chromium on Linux, WebGPU only, explicit detection gate (R7) |
 | Project Type | Frontend-only web game (static site) |
 | Performance Goals | 720p, 45 fps, AA off on Intel Iris Xe (R10) |
-| Constraints | Apache 2.0 all code+assets; single-player; no monetization; Xbox controller primary (R5, R8) |
+| Constraints | Constitution Apache-2.0 Clean principle; spec FR-010/FR-011; input primary per R5; sourcing per R8 |
 | Scale/Scope | 1 compact environment, 3 traits, small enemy count, one-sitting loop (R6) |

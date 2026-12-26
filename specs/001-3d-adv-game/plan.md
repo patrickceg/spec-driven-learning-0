@@ -6,7 +6,7 @@
 
 ## Summary
 
-Build a small, self-contained, single-player browser 3D action-adventure vertical slice: one compact handcrafted environment, real-time controller-driven action combat with a trait-stacking combo system, and a complete start → win/lose → restart loop. Technical approach (resolved in [research.md](./research.md)): a frontend-only TypeScript web game built with Vite and three.js `WebGPURenderer` (TSL node materials, toon/stylized art direction), gated by an explicit Chromium-on-Linux + WebGPU detection step that shows a clear requirements message on unsupported platforms. Target: 720p, 45 fps, anti-aliasing off on Intel Iris-class integrated graphics; Xbox controller via the W3C Gamepad API (standard mapping, radial deadzone) with keyboard/mouse fallback. All code and assets redistributable under Apache 2.0.
+Implement the vertical slice specified in [spec.md](./spec.md) (US1–US4, FR-001–FR-012, SC-001–SC-005). Technical approach resolved in [research.md](./research.md) (decisions R1–R10). Requirement values are owned by the spec, project-wide rules by the constitution, and architecture constraints by this plan's Technical Context — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them.
 
 ## Technical Context
 
@@ -14,31 +14,46 @@ Build a small, self-contained, single-player browser 3D action-adventure vertica
 
 **Primary Dependencies**: three.js (pinned r18x) with `WebGPURenderer` + TSL node materials; Vite (dev server/build); Vitest (unit tests); Playwright (Chromium e2e); W3C Gamepad API and WebAudio API (browser-native, no dependency)
 
-**Storage**: N/A — no game-state persistence; one-sitting loop with in-memory restart. Optional `localStorage` settings (deadzone, volume) deferred until requested.
+**Storage**: Per research.md R9 — no game-state persistence; optional `localStorage` settings deferred until requested.
 
-**Testing**: Vitest for pure logic (combo/trait stacking math, damage, state machines, input mapping/deadzone); Playwright Chromium e2e with GPU flags (`--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist`) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the real Intel Iris target — see [quickstart.md](./quickstart.md).
+**Testing**: Vitest for pure logic (combo/trait stacking math, damage, state machines, input mapping/deadzone); Playwright Chromium e2e with GPU flags (`--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist`) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the real Intel Iris target — see [quickstart.md](./quickstart.md). Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
 
-**Target Platform**: Chromium-based browser on Linux with WebGPU — the only supported platform; explicit detection gate at bootstrap shows a clear requirements message otherwise (FR-001, FR-009).
+**Target Platform**: Per spec FR-001/FR-009; detection approach in research.md R7 and [contracts/platform-support.md](./contracts/platform-support.md).
 
-**Project Type**: Frontend-only web game (static site; no backend)
+**Project Type**: Frontend-only web game (static site; no backend) — authoritative home for this architecture constraint.
 
-**Performance Goals**: 720p (1280×720 internal, CSS-upscaled), 45 fps sustained during combat, anti-aliasing off, pixel ratio capped at 1, on Intel Iris Xe-class integrated graphics (SC-002)
+**Performance Goals**: Per spec FR-006/SC-002; strategy and parameters in research.md R10.
 
-**Constraints**: Apache 2.0 redistribution for all code and assets incl. AI-toolled assets (FR-012; sourcing rules in research.md R8); single-player only, no multiplayer ever (FR-010); zero monetization/gacha (FR-011); no silent WebGL fallback — unsupported platforms get a message, not a degraded game; scope bounded to one environment, 3 effect traits, small enemy count.
+**Constraints**: Project-wide rules per the constitution (Apache-2.0 Clean principle, see `LICENSE` at repo root); feature-level requirements per spec FR-010–FR-012; asset sourcing rules in research.md R8; scope bounds per spec FR-002/FR-005 and spec assumptions.
 
-**Scale/Scope**: One compact handcrafted environment with world bounds; 2–3 distinct effect traits; a small number of enemies; one objective; complete loop playable in a single sitting. Solo learning project — no timeline, no adoption targets.
+**Scale/Scope**: Per spec FR-002, FR-005 and spec assumptions; trait definitions and tunables in research.md R6 and [data-model.md](./data-model.md). Solo learning project — no timeline, no adoption targets (spec assumptions).
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Pre-Phase-0 evaluation (2026-12-26)**:
+**Re-evaluation (2026-12-25, against constitution v1.0.0)** — supersedes the earlier vacuous pass recorded when the constitution was still a template:
 
-⚠️ **The project constitution is unratified** — `.specify/memory/constitution.md` still contains only template placeholders (`[PRINCIPLE_1_NAME]`, etc.). This was already acknowledged in the gate decision (`.specify/assessments/3d-adv-game/decision.md`, strategic-fit criterion). Consequently **no formal principle gates exist to evaluate**, and there are no violations to justify. Result: **PASS (vacuous) — no ratified gates in force.**
+- **I. Spec-Driven Development**: spec, plan, research, data-model, contracts, quickstart exist; tasks.md pending Phase 2. Compliant so far.
+- **II. Single Source of Truth**: this plan previously restated spec values in Summary/Technical Context; reference-ized in this revision. Assessment documents under `.specify/assessments/` are the principle's justified point-in-time exception. Compliant after this revision.
+- **III. Test-First**: tooling named here, but test-first task ordering MUST be encoded in tasks.md. Open action for `/speckit-tasks`.
+- **IV. Apache-2.0 Clean**: asset-sourcing gate in research.md R8; release verification in quickstart.md §6. Compliant.
+- **V. Simplicity (YAGNI)**: scope bounded per spec; no complexity violations to justify. Compliant.
+- **VI. Web Security Standard**: ASVS checkpoint was missing — added below. Fixed in this revision.
 
-**Action required (non-blocking)**: Run `/speckit-constitution` to ratify project principles, then re-run this check before or during implementation. Candidate principles suggested by this plan, if the project wants them: test-first for pure game logic (combo math, state machines); Apache-2.0-clean asset gate for every contribution; performance budget as a gate (720p/45fps on the reference hardware); simplicity/YAGNI (vertical-slice scope bounds).
+**Result**: PASS after the fixes in this revision. Open action: tasks.md must encode test-first ordering (Principle III).
 
-**Post-Phase-1 re-evaluation**: see bottom of this file — unchanged (constitution still unratified; no new gates introduced by the design).
+### ASVS L1 Checkpoint (required by constitution Principle VI)
+
+Applicable development-time requirements per [docs/security/asvs-l1.md](../../../docs/security/asvs-l1.md) §3.1, verified during implementation of this feature:
+
+- 1.2.1 / 3.2.2 — safe DOM rendering (`textContent`, no HTML concatenation) for UI/overlay text
+- 1.2.2 / 1.2.3 — no dynamic URL or code construction from untrusted input
+- 1.3.2 — no `eval`/`new Function` in game code
+- 2.1.1 / 2.2.1 — input contracts documented (contracts/input-mapping.md); input validated against mapping tables
+- 15.1.1 / 15.2.1 — dependency scanning and remediation per asvs-l1.md §6
+
+Deployment-time requirements (asvs-l1.md §3.2) and the full pre-release checklist (§7) run before any public release, not per feature.
 
 ## Project Structure
 
@@ -75,7 +90,7 @@ src/
 │   ├── keyboard.ts      # Keyboard/mouse fallback
 │   └── mapping.ts       # Action ↔ button/axis mapping tables (contracts/input-mapping.md)
 ├── render/
-│   ├── renderer.ts      # three.js WebGPURenderer setup: 720p internal, AA off, pixel ratio 1
+│   ├── renderer.ts      # three.js WebGPURenderer setup per research.md R10
 │   └── materials.ts     # TSL toon/node materials (3DS/JRPG stylized look)
 ├── game/
 │   ├── player.ts        # Player entity + movement/attack state machines
@@ -101,7 +116,7 @@ assets/                  # .glb models, textures, audio — every file Apache-2.
 
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
-No violations — the constitution is unratified (template only), so no gates are in force. Nothing to track. (See Constitution Check above for the recommended `/speckit-constitution` follow-up.)
+No unjustified violations — see the Constitution Check re-evaluation above (2026-12-25). The one gap found (missing ASVS checkpoint, Principle VI) was fixed by adding the checkpoint section rather than justified.
 
 ---
 
@@ -109,4 +124,4 @@ No violations — the constitution is unratified (template only), so no gates ar
 
 Design artifacts generated: [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/) (platform-support, input-mapping, telemetry), [quickstart.md](./quickstart.md).
 
-Re-evaluation result: **unchanged — PASS (vacuous)**. The constitution remains unratified; the Phase 1 design introduces no structure that would violate the candidate principles listed above (pure-logic modules are unit-testable; asset gate and performance budget are encoded as contracts and quickstart validation steps). Re-run this check after `/speckit-constitution` is executed.
+Historical note: this re-check originally passed vacuously because the constitution was still a template. The authoritative re-evaluation against constitution v1.0.0 is the Constitution Check section above (2026-12-25 revision), which supersedes this note.

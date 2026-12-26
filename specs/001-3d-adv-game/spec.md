@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — Approved concept (gate verdict: **go**, 2026-12-26): Option A, a small, self-contained, single-player browser 3D action-adventure vertical slice — one compact handcrafted environment, simple action combat, Xbox controller support, targeting Chromium on Linux with WebGPU at 720p / 45 fps with anti-aliasing off on Intel Iris integrated graphics, released free and open-source under Apache 2.0. The full open-world ambition (3+ towns) is deferred beyond the slice.
+**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). The requirements below are the authoritative feature-level statement; the decision record is provenance (point-in-time, see constitution Single Source of Truth principle).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -76,9 +76,9 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 
 - What happens when the browser lacks WebGPU or is not Chromium on Linux? → A clear requirements message is shown (US1, scenario 2); other browsers and platforms are out of support scope.
 - How does the game handle a controller disconnecting mid-combat? → The game pauses or prompts to reconnect; keyboard/mouse fallback is available (see Assumptions).
-- What happens when the player's hardware cannot sustain the target frame rate? → The game remains playable at reduced smoothness; the 720p / 45 fps target applies to the stated Intel Iris baseline, and lower-end results are recorded as evidence, not blockers.
+- What happens when the player's hardware cannot sustain the target frame rate? → The game remains playable at reduced smoothness; the target per FR-006/SC-002 applies to the stated baseline hardware, and lower-end results are recorded as evidence, not blockers.
 - What happens when the browser tab loses focus or is hidden mid-game? → The game pauses rather than continuing to run (see Assumptions).
-- What happens when an AI-toolled asset's license is incompatible with Apache 2.0? → The asset is not used; only assets redistributable under Apache 2.0 are included (per resolved research, 2026-12-26).
+- What happens when an AI-toolled asset's license is incompatible? → The asset is not used (constitution Apache-2.0 Clean principle; sourcing rules in [research.md R8](./research.md)).
 
 ## Requirements *(mandatory)*
 
@@ -95,7 +95,7 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 - **FR-009**: System MUST display a clear message when launched in an unsupported browser or platform (non-Chromium, non-Linux, or no WebGPU).
 - **FR-010**: The game MUST be single-player only; no multiplayer features of any kind.
 - **FR-011**: The game MUST contain no gacha, paid progression, cosmetics stores, or any other monetization.
-- **FR-012**: All distributed code and assets MUST be redistributable under the Apache 2.0 license; AI-toolled assets MUST come from models/tools whose licenses permit this.
+- **FR-012**: Licensing per the constitution's Apache-2.0 Clean principle (see `LICENSE` at the repository root); AI-toolled asset sourcing rules in [research.md R8](./research.md).
 
 ### Key Entities *(include if feature involves data)*
 
@@ -112,16 +112,16 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 - **SC-002**: On Intel Iris-class integrated graphics, gameplay sustains 45 fps at 720p with anti-aliasing off during combat.
 - **SC-003**: A player using only an Xbox controller can move, attack, defeat enemies, and complete the full adventure loop (start → win/lose → restart) in a single sitting.
 - **SC-004**: The builder assesses controller-driven combat feel (input responsiveness, camera, hit feedback) as playable, resolving the slice's core open risk.
-- **SC-005**: The released slice is free and open-source under Apache 2.0 with zero gacha, paid progression, or other monetization, verified at release.
+- **SC-005**: The released slice satisfies the constitution's Apache-2.0 Clean principle and FR-011 (zero monetization), verified at release.
 
 ## Assumptions
 
 - Keyboard/mouse input is provided as a fallback when no controller is connected; the Xbox controller is the primary targeted input device.
 - The game pauses when the browser tab loses focus or becomes hidden.
-- Chromium-on-Linux with WebGPU is the only supported platform; Firefox, other browsers, other operating systems, and native ports are out of scope.
-- Single-player only, with no intent of ever adding multiplayer.
+- Chromium-on-Linux with WebGPU is the only supported platform (FR-001, FR-009); other browsers, operating systems, and native ports are out of scope.
+- Single-player only (FR-010), with no intent of ever adding multiplayer.
 - The full open-world ambition (3+ towns, world streaming, large content volume) is deferred beyond this slice and is not part of this specification.
 - This is a solo learning project with no timeline and no formal adoption/engagement targets; success is technical validation plus builder learning.
-- AI-toolled assets are sourced only from models/tools with licenses compatible with Apache 2.0 redistribution (research resolved 2026-12-26: open-source models with permissive licenses are compatible; hosted tools must be evaluated individually — avoid Midjourney free tier and Bing Image Creator).
+- AI-toolled asset sourcing follows [research.md R8](./research.md) (resolved 2026-12-26) and the constitution's Apache-2.0 Clean principle.
 - Specific combat tuning (damage numbers, enemy counts, objective details) and the combo system's detailed rules (which traits exist, stacking math, presentation) are left to game design in the planning phase; this spec defines capabilities, not content volume.
 - The combo system's trait set is deliberately kept small in this slice (two or three distinct traits) — enough to prove the stacking concept without growing the combat design surface, which is already the slice's core risk (SC-004).

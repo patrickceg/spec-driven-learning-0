@@ -57,7 +57,7 @@ Run each scenario manually in Chromium on Linux unless marked automated.
 
 ## 5. Performance validation (SC-002)
 
-Target: **45 fps sustained at 720p, AA off, during combat, on Intel Iris-class integrated graphics.**
+Target values are owned by spec FR-006/SC-002 (see [spec.md](./spec.md)); the procedure below validates them.
 
 1. Run on the reference hardware (Iris Xe-class iGPU), Chromium on Linux; note any browser flags used.
 2. Enter a combat encounter; toggle the telemetry overlay (F3, or LS+RS click) — see contracts/telemetry.md §2.
@@ -67,8 +67,8 @@ Target: **45 fps sustained at 720p, AA off, during combat, on Intel Iris-class i
 
 ## 6. Release checklist (SC-005)
 
-- [ ] `LICENSE` is Apache 2.0; every file in `assets/` verified redistributable under Apache 2.0 (sourcing rules: research.md R8 — no Midjourney free tier / Bing Image Creator outputs; disclose AI assistance).
-- [ ] No gacha, paid progression, cosmetics store, or any monetization present (FR-011).
+- [ ] Licensing per the constitution's Apache-2.0 Clean principle: `LICENSE` at repo root is Apache 2.0; every file in `assets/` verified per the sourcing rules in research.md R8 (incl. AI-assistance disclosure).
+- [ ] No monetization present (FR-011).
 - [ ] Single-player only; no multiplayer code paths (FR-010).
 - [ ] Performance evidence record from §5 committed.
 - [ ] V1–V11 all pass on the reference setup.
