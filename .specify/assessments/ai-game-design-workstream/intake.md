@@ -68,6 +68,30 @@ Context: given in response to the research finding "No observed market demand fo
 
 This refines the target user segment for the workstream: well-meaning beginner developers who use AI tools and want design assistance to reach a decent quality bar — not spammers/bad actors (who the author accepts will persist regardless). The author also supplied the contents of the Valve Next Fest announcement page (follow-up clarification 9's URL) directly in conversation, with the instruction that it should NOT be placed verbatim in the repository; a paraphrased summary and its evidence-quality implications are recorded in `research.md` amendment 4.
 
+**Follow-up clarification 11 (2026-12-26, quoted):**
+
+> "risk accepted. I will check licensing for any solution we try, and if incompatible, its outputs can go in the new encumbered folder (or be outright rejected and we do another study)"
+
+Context: given in response to the research gap "Primary-source verification of concept-art toolchain licensing — which specific tool (if any) produces visual outputs verifiably redistributable under Apache-2.0". The author accepts the licensing risk as a per-solution check rather than a pre-resolved constraint: licensing will be verified for each toolchain when tried; incompatible outputs go to the gitignored `license-encumbered/` folder (kept out of the repository per constitution Principle IV), or the solution is rejected outright and another study is done. Recorded in `research.md` amendment 6.
+
+**Follow-up clarification 12 (2026-12-26, quoted):**
+
+> "AI seeing recorded video is likely too expensive in tokens anyway, so the idea may need to include a debug hook in the game for the AI to find objective items like average time per encounter or even try the game headless in a debug mode."
+
+Context: given in response to the research gap "Whether the AI combat-design agent can observe the actual running slice (e.g. browser automation, screenshots, play logs) or assesses text-only". The author indicates the observation channel should be structured/objective rather than video: in-game debug hooks exposing objective metrics (e.g. average time per encounter) and possibly a headless debug mode the AI can drive. Internal prior art noted: slice 1 already ships unit-tested telemetry math and an F3 telemetry overlay (`README.md`). Recorded in `research.md` amendment 7.
+
+**Follow-up clarification 13 (2026-12-26, quoted):**
+
+> "generation. As mentioned before, if generated concept art is encumbered, it can go in the encumbered folder or otherwise not be checked in (but the prompts to generate the images could be checked in assuming I made them or they otherwise were processed through a non-encumbered tool)"
+
+Context: answers the research gap "Whether 'concept art' means generation of new images, or curation/annotation of existing license-clean references". Concept art means **generation of new images**. Licensing workflow per clarification 11: encumbered generated images go to the gitignored `license-encumbered/` folder or are not checked in; the **generation prompts** may be checked in provided the author made them or they were processed through a non-encumbered tool. Recorded in `research.md` amendment 8.
+
+**Follow-up clarification 14 (2026-12-26, quoted):**
+
+> "Risk accepted for visual handoff being a problem for someone who doesn't have access to the encumbered artifacts."
+
+Context: given in response to the amendment-8 tension (visual handoff requirement vs. encumbered images staying out of the repository). The author accepts the risk that consumers of the repository (anyone without access to the local `license-encumbered/` folder) may be unable to see the visual artifacts behind a design handoff. Recorded in `research.md` amendment 9.
+
 ## First-Glance Unknowns
 
 - ~~What does "AI-driven workstream" concretely mean here~~ — **deferred to research (2026-12-26)**: implementation-agnostic; any AI-assist mechanism is acceptable as long as it matches the project's constitution (e.g. licensing). One candidate approach seen in podcasts: an "AI game design studio" with many role-specialized agents (map design agent, writer agent, etc.). Mechanism selection is a research-stage question, not an intake blocker.
