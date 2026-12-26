@@ -1,0 +1,34 @@
+.specify/assessments/3d-adv-game/intake.md
+
+- [NEEDS CLARIFICATION: Single-player or multiplayer? Scope of "open world" (size, content volume)?]
+A:
+* Single player with NO intent of ever adding multiplayer.
+* Open world: Contains multiple (3+) towns and openly explorable areas outside towns for puzzles and combat actions.
+
+- [NEEDS CLARIFICATION: What does "free" mean — fully free, free with cosmetics, open source?]
+A: Fully open-source and free - this is a learning project. If others want to play, they can download the source and run it themselves under the repo's apache license.
+
+- [NEEDS CLARIFICATION: Target frame rate / resolution on "basic Intel Iris graphics"?]
+A: 720p, 45 fps with no anti-aliasing on
+
+- [NEEDS CLARIFICATION: Browser technology expectations (WebGL vs WebGPU) and which browsers must be supported?]
+A: This only needs to support Chromium based browsers on Linux. Anything else is incidental and won't be tested for or supported.
+
+- [NEEDS CLARIFICATION: Is Linux support (the original pain point) an explicit requirement, and does the browser target cover it implicitly?]
+A: Yes
+
+- [NEEDS CLARIFICATION: Art style and asset sourcing (original assets, asset store, procedurally generated)?]
+A: Art style would be simlar to 3D adventure Nintendo 3DS games or JRPGs. Inspiration: the first Xenoblade Chronicles, Bravely Default
+I have no assets yet and plan to have AI tooling try to build them for me.
+
+- [NEEDS CLARIFICATION: Who would build this — solo project, team, timeline, budget?]
+A: Solo project, no timeline, $CAD 100 per month not including AI token fees
+
+- [NEEDS CLARIFICATION: Is this a learning project (repo name suggests spec-driven learning) or a serious product attempt?]
+A: Learning project
+
+- [NEEDS CLARIFICATION: Combat design references beyond Genshin Impact — any other games that inspire the action combat?]
+A: Phantasy Star Online 2 (before New Genesis).
+   - Genshin Impact's combat design: Specifically its elemental gauge and aura system, where the idea was to combo different element attacks to gain bonuses or higher damage
+   - Inspiration from Phantasy Star Online 2 is the just-attack system that gave a bonus if the player was not button-mashing, and combat that regularly allows characters to fly for short durations (like the Gunner and twin daggers Fighter), as well as rewarding positioning.
+        - Note: Do not look at Phantasy Star Online 2's combat from Chapter 6, where the timings of the combat got too fast for some playstyles.
