@@ -5,14 +5,10 @@
 // research.md R9), CSS-upscaled to the window (index.html styles).
 
 import {
-  BoxGeometry,
-  Mesh,
-  MeshBasicNodeMaterial,
   PerspectiveCamera,
   Scene,
   Vector3,
   WebGPURenderer,
-  type Color,
 } from "three/webgpu";
 
 /** Fixed internal render resolution — 720p (spec FR-005). */
@@ -23,8 +19,6 @@ export interface GameRenderer {
   readonly renderer: WebGPURenderer;
   readonly scene: Scene;
   readonly camera: PerspectiveCamera;
-  /** The placeholder object rendered on the launch path (US1 scene proof). */
-  readonly placeholder: Mesh;
   /** Render one frame. */
   render(): void;
   dispose(): void;
@@ -51,22 +45,17 @@ export async function createRenderer(canvasHost: HTMLElement): Promise<GameRende
   scene.background = null;
 
   const camera = new PerspectiveCamera(60, RENDER_WIDTH / RENDER_HEIGHT, 0.1, 100);
-  camera.position.set(0, 2, 5);
+  // Framing for the 20×20 placeholder arena (data-model.md §3): an elevated
+  // third-person angle that keeps the spawn point and the enemy placement
+  // in view. Encounter meshes (floor, player, enemy) are added to the scene
+  // by the bootstrap (src/main.ts, T035 wiring).
+  camera.position.set(0, 12, 14);
   camera.lookAt(new Vector3(0, 0, 0));
-
-  // Placeholder geometry generated in code — no art assets (research.md R7).
-  // TSL node material per research.md R1 (custom GLSL is unsupported in
-  // WebGPURenderer).
-  const material = new MeshBasicNodeMaterial();
-  material.color.set(0x6688cc) as unknown as Color;
-  const placeholder = new Mesh(new BoxGeometry(1, 1, 1), material);
-  scene.add(placeholder);
 
   return {
     renderer,
     scene,
     camera,
-    placeholder,
     render() {
       renderer.render(scene, camera);
     },

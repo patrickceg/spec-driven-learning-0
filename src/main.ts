@@ -4,14 +4,36 @@
 // contracts/platform-support.md §2). On detection failure: requirements
 // message instead of the game, failure logged to console (§3); no renderer
 // is created and the game loop never starts.
+//
+// US2 encounter wiring (T035): gamepad input is sampled once per frame
+// before the update step (contracts/input-mapping.md §4), then
+// input → player → combat → enemy → events:
+//   player.update clamps inside Arena.bounds (data-model.md §1);
+//   combat.resolveActiveHit evaluates the hit during attackState: active
+//     and publishes hitLanded / enemyDefeated via the event bus
+//     (data-model.md §1–2);
+//   enemy.update runs the passive defeat-display timer (data-model.md §2).
 
+import {
+  BoxGeometry,
+  Mesh,
+  MeshBasicNodeMaterial,
+  type Color,
+} from "three/webgpu";
 import { createEventBus } from "./core/events";
 import { createGameLoop, type FrameInput } from "./core/loop";
 import { createGameState } from "./core/state";
+import { createCombat } from "./game/combat";
+import { createEnemy } from "./game/enemy";
+import { createPlayer } from "./game/player";
+import { createGamepadInput } from "./input/gamepad";
 import { getBrowserEnvironment, runPlatformGate } from "./platform/detect";
-import { createRenderer } from "./render/renderer";
+import { createRenderer, type GameRenderer } from "./render/renderer";
+import { createDefaultArena } from "./world/arena";
 import {
   hideLoadingIndicator,
+  setupControllerPromptLifecycle,
+  showConnectPrompt,
   showLoadingIndicator,
   showUnsupportedMessage,
 } from "./ui/prompts";
@@ -19,15 +41,24 @@ import {
 const messageContainer = document.querySelector<HTMLElement>("#message-container");
 const loadingIndicator = document.querySelector<HTMLElement>("#loading-indicator");
 const canvasHost = document.querySelector<HTMLElement>("#app");
+const controllerPrompt = document.querySelector<HTMLElement>("#controller-prompt");
 
-// No controller in this part of the slice: the launch path (US1) must be
-// testable without a pad (spec edge case). Gamepad wiring arrives with US2.
-function sampleInput(): FrameInput {
-  return { moveX: 0, moveY: 0, attackPressed: false };
+/** Placeholder geometry generated in code — no art assets (research.md R7). */
+function createPlaceholderBox(
+  width: number,
+  height: number,
+  depth: number,
+  color: number,
+): Mesh {
+  // TSL node material per research.md R1 (custom GLSL is unsupported in
+  // WebGPURenderer).
+  const material = new MeshBasicNodeMaterial();
+  material.color.set(color) as unknown as Color;
+  return new Mesh(new BoxGeometry(width, height, depth), material);
 }
 
 async function bootstrap(): Promise<void> {
-  if (!messageContainer || !canvasHost || !loadingIndicator) {
+  if (!messageContainer || !canvasHost || !loadingIndicator || !controllerPrompt) {
     throw new Error("Bootstrap failed: required DOM containers are missing");
   }
 
@@ -48,24 +79,70 @@ async function bootstrap(): Promise<void> {
   showLoadingIndicator(loadingIndicator);
 
   const gameState = createGameState();
-  const eventBus = createEventBus(); // hit landed / enemy defeated (US2 wiring)
+  const eventBus = createEventBus(); // hitLanded / enemyDefeated (data-model.md §2)
 
-  let placeholderRotation = 0;
-  const game = await createRenderer(canvasHost);
+  // 3. Encounter scene: arena, player, and placeholder enemy
+  //    (data-model.md §1–3; spec FR-002/FR-003).
+  const arena = createDefaultArena();
+  const player = createPlayer(arena.spawnPoint);
+  const enemy = createEnemy(arena.enemyPlacement.enemyId, arena.enemyPlacement.position);
+  const combat = createCombat();
+  const gamepad = createGamepadInput();
 
-  // 3. Game loop: input sampled once per frame, then update, then render
+  const game: GameRenderer = await createRenderer(canvasHost);
+
+  // Arena floor sized from the bounds default (data-model.md §3).
+  const arenaWidth = arena.bounds.max.x - arena.bounds.min.x;
+  const arenaDepth = arena.bounds.max.z - arena.bounds.min.z;
+  const floor = createPlaceholderBox(arenaWidth, 0.2, arenaDepth, 0x2a3a4a);
+  floor.position.set(
+    (arena.bounds.min.x + arena.bounds.max.x) / 2,
+    -0.1,
+    (arena.bounds.min.z + arena.bounds.max.z) / 2,
+  );
+  game.scene.add(floor);
+
+  const playerMesh = createPlaceholderBox(0.6, 1.2, 0.6, 0x66cc88);
+  game.scene.add(playerMesh);
+
+  const enemyMesh = createPlaceholderBox(0.8, 1.4, 0.8, 0xcc5555);
+  game.scene.add(enemyMesh);
+
+  // 4. Game loop: input sampled once per frame, then update, then render
   //    (contracts/input-mapping.md §4).
   const loop = createGameLoop({
-    sampleInput,
-    update: (_input: FrameInput, deltaMs: number) => {
-      placeholderRotation += (deltaMs / 1000) * 0.5;
-      game.placeholder.rotation.y = placeholderRotation;
-      game.placeholder.rotation.x = placeholderRotation * 0.3;
+    sampleInput: (): FrameInput => gamepad.poll(),
+    update: (input: FrameInput, deltaMs: number) => {
+      // Stick up (axes[1] = −1) must mean forward (+z): negate moveY
+      // (contracts/input-mapping.md §2 — world-axis aligned movement).
+      player.update({ moveX: input.moveX, moveY: -input.moveY }, deltaMs, arena.bounds);
+      if (input.attackPressed) {
+        player.startAttack(); // no-op while an attack is in progress
+      }
+      // Hit evaluated during attackState: active (data-model.md §1);
+      // publishes hitLanded / enemyDefeated (data-model.md §2).
+      combat.resolveActiveHit(player, enemy, eventBus);
+      enemy.update(deltaMs);
+
+      // Sync the placeholder meshes with the entities.
+      playerMesh.position.set(player.position.x, 0.6, player.position.z);
+      playerMesh.rotation.y = player.facing;
+      enemyMesh.position.set(enemy.position.x, 0.7, enemy.position.z);
+      // Visibly removed after the defeat display (data-model.md §2).
+      enemyMesh.visible = !enemy.removed;
     },
     render: () => {
       game.render();
     },
   });
+
+  // 5. Controller prompts (contracts/input-mapping.md §1): the game reaches
+  //    `playing` with no pad; `gamepadconnected`/`gamepaddisconnected` drive
+  //    the connect/reconnect prompts.
+  setupControllerPromptLifecycle(controllerPrompt);
+  if (!gamepad.hasController()) {
+    showConnectPrompt(controllerPrompt);
+  }
 
   // Initial scene ready → GameState transition loading → playing
   // (data-model.md §4; the only transition in this slice).
@@ -73,11 +150,17 @@ async function bootstrap(): Promise<void> {
   gameState.transitionToPlaying();
   hideLoadingIndicator(loadingIndicator);
 
-  // Test hook so e2e can observe the minimal run state (data-model.md §4).
+  // Test hooks so e2e can observe the run state and the encounter scene.
   (window as unknown as { __gameState?: { state: string } }).__gameState = gameState;
-
-  // Keep references reachable for the US2 encounter wiring (T035).
   (window as unknown as { __eventBus?: unknown }).__eventBus = eventBus;
+  (window as unknown as { __encounter?: unknown }).__encounter = {
+    get enemyVisible(): boolean {
+      return enemyMesh.visible;
+    },
+    get playerVisible(): boolean {
+      return playerMesh.visible;
+    },
+  };
 }
 
 bootstrap().catch((error: unknown) => {
