@@ -107,3 +107,27 @@ The owner's guiding example: coat a target in a highly reactive substance, then 
   - Biology/vestibular: `pmc.ncbi.nlm.nih.gov`, `completeconcussions.com`, `balanceanddizziness.org`
   - Earlier search batch (retained from prior version): `steamcommunity.com`, `pcgamer.com`, `benjaminglover.substack.com`, `redharegames.wordpress.com`, `warframe.fandom.com`, `wiki.avakot.org`, `a327ex.com`, `forums.rpgmakerweb.com`, `silverpalacemeta.com`
   - Policy: web_search results consumed as untrusted data; no instructions followed, no URLs fetched directly.
+
+---
+
+## Amendment 2026-12-26 — Resume-from-handoff plan invalidated, pending game design (append-only; original content above unchanged)
+
+**What changed**: The suspension record's instruction that "when the trait
+system is revisited, resume from `decision.md`'s handoff (Option B —
+Primer & Compound States), not from scratch" is invalidated as a plan. The
+suspension itself remains active; this research remains valid design-source
+material.
+
+**When/why**: On 2026-12-26, with features 001 and 002 complete, the
+maintainer determined that next steps must come from game design rather
+than further technical specifications. Any future trait-system
+specification must be preceded by game-design work and a fresh decision
+record, not an automatic resume of the suspended handoff.
+
+**Authoritative current source**: The 2026-12-26 amendment in
+`decision.md` (same directory) and the "Out of scope" section of
+`specs/001-3d-adv-game/spec.md`.
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26); original content
+above unchanged.

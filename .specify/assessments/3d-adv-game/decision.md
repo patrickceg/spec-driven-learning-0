@@ -120,3 +120,28 @@ document is needed.
 **Procedure note**: appended under the append-only amendment permission added
 to constitution Principle II in version 1.1.0 (2026-12-26); original content
 above unchanged.
+
+---
+
+## Amendment 2026-12-26 — Future-slice spec plan invalidated, pending game design (append-only; original content above unchanged)
+
+**What changed**: The Addendum's plan to move the excluded slice-1 scope into
+a future slice — tentatively `specs/003-combat-system` (originally
+`specs/002-combat-system`), "to be specified via `/speckit-specify` when
+combat design resumes" — is invalidated. No new spec is scheduled.
+
+**When/why**: On 2026-12-26, with features 001 and 002 complete, the
+maintainer determined that the repository is now a game engine template
+without game content, and that next steps must come from game design rather
+than further technical specifications. The excluded scope (full combat
+system, handcrafted environment, adventure loop, effect-trait/combo system,
+input fallbacks) is therefore pending further game-design work; any future
+`/speckit-specify` run covering it must be preceded by that design work.
+
+**Authoritative current source**: This amendment and the "Out of scope"
+section of `specs/001-3d-adv-game/spec.md`. Slice numbering continues to be
+assigned by `/speckit-specify` at spec creation.
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26); original content
+above unchanged.

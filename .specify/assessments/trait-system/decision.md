@@ -36,3 +36,27 @@
 ## Addendum (2026-12-26) — Verdict on hold: assessment suspended
 
 Immediately after this decision was recorded, the owner accepted the argument that the parent slice's confirmed MVP (US1, Phases 1–3) does not depend on the trait system, and chose to defer the trait system rather than hand it to `/speckit-specify`. The **`go` verdict above is therefore on hold**: it stands as the audit record of what the evidence supports, but the handoff must not be executed while the suspension is active (see the suspension record in `research.md`). The parent feature `specs/001-3d-adv-game` will be rescoped so the first slice's combat is completable with a basic attack only. When the trait system is revisited, resume from the handoff below (Option B — Primer & Compound States is still the recommended option), re-validate the assumptions against the then-current codebase, and lift the suspension in `research.md` and here in the same commit.
+
+---
+
+## Amendment 2026-12-26 — Handoff to `/speckit-specify` invalidated, pending game design (append-only; original content above unchanged)
+
+**What changed**: The suspended handoff above — including the instruction to
+"resume from the handoff below (Option B — Primer & Compound States)" when
+the trait system is revisited — is invalidated as a plan. No trait-system
+spec is scheduled, and the `go` verdict remains on hold.
+
+**When/why**: On 2026-12-26, with features 001 and 002 complete, the
+maintainer determined that next steps for the project must come from game
+design rather than further technical specifications. The trait system
+remains deferred; the assessment artifacts (intake, research, problem,
+concept, decision) stand as design-source material, but any future
+specification of the trait system must be preceded by game-design work and
+a fresh decision — not an automatic resume of this handoff.
+
+**Authoritative current source**: This amendment and the "Out of scope"
+section of `specs/001-3d-adv-game/spec.md`.
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26); original content
+above unchanged.

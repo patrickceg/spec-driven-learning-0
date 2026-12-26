@@ -89,9 +89,9 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 - AI-toolled asset sourcing follows [research.md](./research.md) and the constitution's Apache-2.0 Clean principle.
 - This is a solo learning project with no timeline and no formal adoption/engagement targets; success is technical validation plus builder learning.
 
-## Out of scope (moved to a future slice — tentatively `specs/003-combat-system`)
+## Out of scope (pending game design — no future slice scheduled)
 
-The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md). This slice MUST NOT include:
+The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md), as superseded by its 2026-12-26 amendment invalidating the future-slice plan: the excluded scope below was tentatively planned as a future slice (`specs/003-combat-system`) to be specified via `/speckit-specify`, but that plan is invalidated — with features 001 and 002 complete, the repository is an engine template without game content, and any new spec is pending further game-design work, not scheduled. This slice MUST NOT include:
 
 - The full action-combat moveset: dodge/flight positioning, just-attack chain windows, heavy/air attacks, camera control.
 - Enemy AI (chase/attack behavior), player health, and lose states.
