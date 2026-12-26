@@ -23,7 +23,11 @@ removing the copy and pointing to the source, never by syncing two copies.
 Point-in-time records — assessment and gate documents under
 `.specify/assessments/`, and completed specification checklists — are a
 justified exception: they snapshot decisions and validations at a moment in
-time and MUST NOT be rewritten to match later documents.
+time and MUST NOT be rewritten to match later documents. Appending a dated
+amendment entry to a point-in-time record IS permitted when a later decision
+supersedes or corrects a reference in it; the original content MUST remain
+untouched, and the amendment MUST state what changed, when, and why, and
+point to the authoritative current source.
 
 ### III. Test-First (NON-NEGOTIABLE)
 
@@ -102,10 +106,19 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 1.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
 
 **Amendment log**:
 
+- **1.1.0** (2026-12-26, MINOR — new permission clause in Principle II):
+  appending a dated amendment entry to a point-in-time record is now
+  explicitly permitted (original content untouched; amendment states what
+  changed, when, why, and the authoritative current source). Rationale:
+  feature-numbering conflicts (e.g. `002` reassigned from a planned slice to
+  `specs/002-one-shot-install`) created stale references in assessment
+  records that could not be corrected without either rewriting history or
+  leaving confusing markers; append-only amendments resolve the conflict
+  while preserving the snapshot.
 - **1.0.1** (2026-12-26, PATCH — clarification): designated `README.md` at
   the repository root as the authoritative home for current tooling
   versions (Additional Constraints). Rationale: single lookup point for

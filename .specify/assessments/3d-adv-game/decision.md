@@ -53,3 +53,24 @@
 **Rationale**: the full combat system needs fresh design; keeping it in slice 1 coupled every artifact to suspended research and synced deferral banners (2026-12-26 `/speckit-analyze` finding C1, constitution Principle II). A minimal slice validates the stack (WebGPU/three.js on Linux Chromium), Xbox controller input, basic hit detection, and the performance baseline independently, per the spec template's independent-slice rule.
 
 **Traceability**: slice status is tracked in `specs/roadmap.md`. This addendum supersedes the earlier 2026-12-26 rescope note (trait system deferred, basic-attack-only combat within the full four-story slice) for slice-1 scope.
+
+---
+
+## Amendment 2026-12-26 — Combat-slice tentative path renumbered (append-only; original content above unchanged)
+
+**What changed**: The tentative future-slice path referenced above as
+`specs/002-combat-system` is now `specs/003-combat-system`.
+
+**When/why**: On 2026-12-26 the sequential feature number `002` was assigned
+by `/speckit-specify` to the one-shot install script
+(`specs/002-one-shot-install/`), a project-tooling feature, creating a
+numbering conflict with this record's tentative combat-slice label. The
+combat slice was renumbered to `003` in the living documents
+(`specs/roadmap.md`, `specs/001-3d-adv-game/spec.md`).
+
+**Authoritative current source**: `specs/roadmap.md` (which also notes that
+roadmap slice numbers are planning labels and the authoritative directory
+number is assigned by `/speckit-specify` at spec creation).
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26).

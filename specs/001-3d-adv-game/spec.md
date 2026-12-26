@@ -89,7 +89,7 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 - AI-toolled asset sourcing follows [research.md](./research.md) and the constitution's Apache-2.0 Clean principle.
 - This is a solo learning project with no timeline and no formal adoption/engagement targets; success is technical validation plus builder learning.
 
-## Out of scope (moved to a future slice — tentatively `specs/002-combat-system`)
+## Out of scope (moved to a future slice — tentatively `specs/003-combat-system`)
 
 The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md); slice tracking lives in [specs/roadmap.md](../../roadmap.md). This slice MUST NOT include:
 
