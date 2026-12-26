@@ -47,3 +47,27 @@ static audit and scans on the final slice-1 code:
 
 Deployment-time items (asvs-l1.md §3.2) and the §7 pre-release checklist run
 before public release, not per feature.
+
+## 2026-12-26 — SC-002 performance session + release checklist (tasks T041, T043)
+
+**T041 — SC-002 performance validation: PASS.** On the reference hardware
+(spec FR-005: Dell Latitude 7430, i7-1265U, Intel Iris Xe), Chromium
+159.0.8154.112 (snap, no flags), Kubuntu 26.04 LTS: avg 60.0 fps, 1% low
+58.1 fps over >120 s of active encounter play at 1280×720 / AA off —
+target 45 fps comfortably met (vsync-capped at 60 Hz). Full evidence
+record per contracts/telemetry.md §3 committed at
+`docs/performance/2026-12-26-sc002-iris-xe.md`.
+
+**T043 — release checklist per quickstart.md §6 (SC-004): PASS.**
+
+| Item | Result | Evidence |
+|------|--------|----------|
+| Apache-2.0 Clean licensing | ✅ PASS | `LICENSE` at repo root is Apache 2.0; `assets/` is empty — all placeholder geometry is generated in code (research.md R7), so the asset sourcing gate has nothing to review and no AI-assistance disclosure is required |
+| No monetization (FR-008) | ✅ PASS | No gacha/purchase/payment/store/subscription code paths (grep audit of `src/` + `index.html`) |
+| Single-player only (FR-007) | ✅ PASS | No multiplayer/socket/session code paths (grep audit of `src/`) |
+| Performance evidence committed | ✅ PASS | `docs/performance/2026-12-26-sc002-iris-xe.md` |
+| V1–V5 all pass | ✅ PASS | 2026-12-26 manual session (see above in this log) |
+
+Deployment-time ASVS items (asvs-l1.md §3.2) and the §7 pre-release
+checklist run before any public release on a self-hosted server, per that
+document's scope — not part of this feature's completion.
