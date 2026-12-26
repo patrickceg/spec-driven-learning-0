@@ -56,43 +56,43 @@ Context: given in response to the research finding "The underlying problem (solo
 
 > "this would be incorrect. You have to 'read between the lines' in gaming news to see that something like this is a problem. https://store.steampowered.com/news/group/4145017/view/696530069632320391 'An update on February 2027 Next Fest' - 'We're canceling this edition to give us time to make improvements for future Next Fest'. The previous next fest was flooded with low quality AI generated games, and while bad actors making spam will always exist, the games could have been made slightly better if there was a game design quality gate."
 
-Context: given in response to the research finding "No observed market demand for this specific mechanism was found". The author cites Valve's cancellation of the February 2027 Steam Next Fest (user-provided URL, host store.steampowered.com — not fetched per URL Trust Policy, host not on allowlist) as industry signal that low-quality AI-generated games are a real market problem that a game design quality gate could partially address. Corroboration via web search recorded in `research.md` amendment 3.
+Context: given in response to the research finding "No observed market demand for this specific mechanism was found". The author cites Valve's cancellation of the February 2027 Steam Next Fest (user-provided URL, host store.steampowered.com — not fetched per URL Trust Policy, host not on allowlist) as industry signal that low-quality AI-generated games are a real market problem that a game design quality gate could partially address. Corroboration via web search recorded in `research.md` (Market & Context).
 
 **Follow-up clarification 10 (2026-12-26, quoted):**
 
 > "We don't care about the bad actors, but there are beginners who would want their game to be decent and have AI assist them, rather than be considered 'slop'."
 
-This refines the target user segment for the workstream: well-meaning beginner developers who use AI tools and want design assistance to reach a decent quality bar — not spammers/bad actors (who the author accepts will persist regardless). The author also supplied the contents of the Valve Next Fest announcement page (follow-up clarification 9's URL) directly in conversation, with the instruction that it should NOT be placed verbatim in the repository; a paraphrased summary and its evidence-quality implications are recorded in `research.md` amendment 4.
+This refines the target user segment for the workstream: well-meaning beginner developers who use AI tools and want design assistance to reach a decent quality bar — not spammers/bad actors (who the author accepts will persist regardless). The author also supplied the contents of the Valve Next Fest announcement page (follow-up clarification 9's URL) directly in conversation, with the instruction that it should NOT be placed verbatim in the repository; a paraphrased summary and its evidence-quality implications are recorded in `research.md` (Market & Context).
 
 **Follow-up clarification 11 (2026-12-26, quoted):**
 
 > "risk accepted. I will check licensing for any solution we try, and if incompatible, its outputs can go in the new encumbered folder (or be outright rejected and we do another study)"
 
-Context: given in response to the research gap "Primary-source verification of concept-art toolchain licensing — which specific tool (if any) produces visual outputs verifiably redistributable under Apache-2.0". The author accepts the licensing risk as a per-solution check rather than a pre-resolved constraint: licensing will be verified for each toolchain when tried; incompatible outputs go to the gitignored `license-encumbered/` folder (kept out of the repository per constitution Principle IV), or the solution is rejected outright and another study is done. Recorded in `research.md` amendment 6.
+Context: given in response to the research gap "Primary-source verification of concept-art toolchain licensing — which specific tool (if any) produces visual outputs verifiably redistributable under Apache-2.0". The author accepts the licensing risk as a per-solution check rather than a pre-resolved constraint: licensing will be verified for each toolchain when tried; incompatible outputs go to the gitignored `license-encumbered/` folder (kept out of the repository per constitution Principle IV), or the solution is rejected outright and another study is done. Recorded in `research.md` (Data & Constraints, licensing workflow ruling).
 
 **Follow-up clarification 12 (2026-12-26, quoted):**
 
 > "AI seeing recorded video is likely too expensive in tokens anyway, so the idea may need to include a debug hook in the game for the AI to find objective items like average time per encounter or even try the game headless in a debug mode."
 
-Context: given in response to the research gap "Whether the AI combat-design agent can observe the actual running slice (e.g. browser automation, screenshots, play logs) or assesses text-only". The author indicates the observation channel should be structured/objective rather than video: in-game debug hooks exposing objective metrics (e.g. average time per encounter) and possibly a headless debug mode the AI can drive. Internal prior art noted: slice 1 already ships unit-tested telemetry math and an F3 telemetry overlay (`README.md`). Recorded in `research.md` amendment 7.
+Context: given in response to the research gap "Whether the AI combat-design agent can observe the actual running slice (e.g. browser automation, screenshots, play logs) or assesses text-only". The author indicates the observation channel should be structured/objective rather than video: in-game debug hooks exposing objective metrics (e.g. average time per encounter) and possibly a headless debug mode the AI can drive. Internal prior art noted: slice 1 already ships unit-tested telemetry math and an F3 telemetry overlay (`README.md`). Recorded in `research.md` (Data & Constraints, observation channel direction).
 
 **Follow-up clarification 13 (2026-12-26, quoted):**
 
 > "generation. As mentioned before, if generated concept art is encumbered, it can go in the encumbered folder or otherwise not be checked in (but the prompts to generate the images could be checked in assuming I made them or they otherwise were processed through a non-encumbered tool)"
 
-Context: answers the research gap "Whether 'concept art' means generation of new images, or curation/annotation of existing license-clean references". Concept art means **generation of new images**. Licensing workflow per clarification 11: encumbered generated images go to the gitignored `license-encumbered/` folder or are not checked in; the **generation prompts** may be checked in provided the author made them or they were processed through a non-encumbered tool. Recorded in `research.md` amendment 8.
+Context: answers the research gap "Whether 'concept art' means generation of new images, or curation/annotation of existing license-clean references". Concept art means **generation of new images**. Licensing workflow per clarification 11: encumbered generated images go to the gitignored `license-encumbered/` folder or are not checked in; the **generation prompts** may be checked in provided the author made them or they were processed through a non-encumbered tool. Recorded in `research.md` (Data & Constraints, licensing workflow ruling).
 
 **Follow-up clarification 14 (2026-12-26, quoted):**
 
 > "Risk accepted for visual handoff being a problem for someone who doesn't have access to the encumbered artifacts."
 
-Context: given in response to the amendment-8 tension (visual handoff requirement vs. encumbered images staying out of the repository). The author accepts the risk that consumers of the repository (anyone without access to the local `license-encumbered/` folder) may be unable to see the visual artifacts behind a design handoff. Recorded in `research.md` amendment 9.
+Context: given in response to the visual-handoff tension (visual format requirement vs. encumbered images staying out of the repository). The author accepts the risk that consumers of the repository (anyone without access to the local `license-encumbered/` folder) may be unable to see the visual artifacts behind a design handoff. Recorded in `research.md` (Data & Constraints, handoff constraint).
 
 **Follow-up clarification 15 (2026-12-26, quoted):**
 
 > "1. Extend the research to look at objective metrics a combat design agent could use. 2. Delete the 75/25 item because looking at it now, it doesn't provide value. Propose some possibilities to replace the validation checks of the AI game design. 3. Artifact handoff is allowed to fail completely if there is a license issue"
 
-Owner directives recorded 2026-12-26: (1) research extended with an objective-metrics catalog (`research.md` amendment 10); (2) the 75/25 success-weighting item deleted from this file (former clarification 6 block and the First-Glance Unknowns success-criteria line — numbering gap at 6 is intentional) and from `research.md` (see amendment 11 for the full deletion record; prior versions recoverable in git history, commits 6a83097 and 2a794a9), with replacement validation-check possibilities proposed in amendment 11; (3) artifact handoff to the spec kit is allowed to fail completely when a license issue blocks it — an accepted outcome, not a defect.
+Owner directives recorded 2026-12-26: (1) research extended with an objective-metrics catalog (`research.md`, objective metrics catalog); (2) the 75/25 success-weighting item deleted from this file (former clarification 6 block and the First-Glance Unknowns success-criteria line — numbering gap at 6 is intentional) and from `research.md` (prior versions recoverable in git history, commits 6a83097 and 2a794a9), with replacement validation-check possibilities proposed in `research.md` (candidate validation checks); (3) artifact handoff to the spec kit is allowed to fail completely when a license issue blocks it — an accepted outcome, not a defect.
 
 ## First-Glance Unknowns
 

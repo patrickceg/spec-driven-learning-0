@@ -1,18 +1,5 @@
 # Browser 3D Action-Adventure Constitution
 
-<!--
-Sync Impact Report (temporary scratch material for human review — remove before commit)
-- Version change: 2.3.0 → 2.4.0 (MINOR)
-- Modified principles: II. Single Source of Truth (Reference, Don't Restate) —
-  point-in-time paragraph removed; now cross-references the new section
-- Added sections: Point-in-Time Records (split out from Principle II) —
-  append-only rule takes effect only at the record's governing milestone
-  (decision made, for assessments; code generated, for implementations);
-  pre-milestone documents are living working drafts
-- Removed sections: none
-- Follow-up TODOs: none
--->
-
 ## Core Principles
 
 ### I. Spec-Driven Development
