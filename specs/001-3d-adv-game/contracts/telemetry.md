@@ -32,7 +32,7 @@ Date:
 Hardware: (CPU / GPU — must match the reference hardware per spec FR-005)
 OS / kernel:
 Browser + version: (must be Chromium on Linux)
-Browser flags used: (e.g. --enable-vulkan / ANGLE-Vulkan, or "none")
+Browser flags used: (list per [README.md](../../../../README.md) §5, or "none")
 Scene: (e.g. "basic-attack encounter with the placeholder enemy")
 Duration sampled:
 Avg fps / 1% low fps:

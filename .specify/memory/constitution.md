@@ -64,7 +64,12 @@ re-reviewed at that time.
 
 - Technology stack and tools are chosen per feature and recorded in the
   plan's Technical Context; this constitution constrains outcomes and
-  process, not specific tools. Architecture constraints (for example,
+  process, not specific tools. The **current versions** of adopted tools
+  are authored in `README.md` at the repository root (authoritative home
+  for tooling versions); feature documents reference it rather than
+  restating versions. Point-in-time records (`tasks.md`, assessments under
+  `.specify/assessments/`, completed checklists) may snapshot versions as
+  they stood when written. Architecture constraints (for example,
   frontend-only) are owned by each feature's plan.
 
 ## Development Workflow
@@ -97,4 +102,13 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-25
+**Version**: 1.0.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+
+**Amendment log**:
+
+- **1.0.1** (2026-12-26, PATCH — clarification): designated `README.md` at
+  the repository root as the authoritative home for current tooling
+  versions (Additional Constraints). Rationale: single lookup point for
+  agents per Principle II; eliminates version drift across long-lived
+  documents. Point-in-time records (`tasks.md`, assessments, completed
+  checklists) are excepted and may snapshot versions as written.

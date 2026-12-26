@@ -9,13 +9,9 @@ This guide defines the runnable validation scenarios that prove the slice works 
 ## 1. Prerequisites
 
 - **Hardware**: Linux PC; for performance validation (SC-002), the reference hardware defined in spec FR-005.
-- **Browser**: a Chromium-based browser (Chromium, Chrome, Edge) with WebGPU available. On some Linux setups Chromium defaults to conservative rendering — if WebGPU is unavailable or slow, launch with Vulkan flags, e.g.:
-  ```bash
-  chromium --enable-vulkan --default-angle-vulkan --vulkan-from-angle
-  ```
-  Record any flags used in the performance evidence record (contracts/telemetry.md §3).
+- **Browser**: a Chromium-based browser (Chromium, Chrome, Edge) with WebGPU available. On some Linux setups Chromium defaults to conservative rendering — if WebGPU is unavailable or slow, launch with the Vulkan flags listed in [README.md](../../../README.md) §5. Record any flags used in the performance evidence record (contracts/telemetry.md §3).
 - **Controller**: Xbox controller (the only input device in this slice — contracts/input-mapping.md).
-- **Tooling**: Node.js 20+ and npm.
+- **Tooling**: Node.js and npm — current versions per [README.md](../../../README.md) §1 (authoritative home for tooling versions).
 
 ## 2. Setup and run
 

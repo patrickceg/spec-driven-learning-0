@@ -8,7 +8,7 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 ## R1. Rendering technology / engine
 
-**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. The exact pinned version is selected and recorded in `package.json` at project setup (tasks.md T002) — this document owns the line choice, the task owns the exact pin. Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
+**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. This document owns the line choice; the **current pinned version is authored in [README.md](../../../README.md) §3** (authoritative home for tooling versions; recorded in `package.json` at project setup, tasks.md T002). Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
 
 **Rationale**:
 - As of late 2026, `WebGPURenderer` is production-ready (since ~r171, refined through r186+); WebGPU is baseline across major browsers.
@@ -45,7 +45,7 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 **Decision**: Two layers —
 1. **Vitest** for unit tests of pure game logic: hit detection, damage, state-machine transitions, input mapping/deadzone functions, telemetry sampling math. No browser needed; runs in CI anywhere.
-2. **Playwright** (Chromium channel) for end-to-end smoke tests: page load, unsupported-platform message (FR-006), reach interactive gameplay state. Launched with GPU flags: `--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist` (headless WebGPU on Linux may also need `xvfb`).
+2. **Playwright** (Chromium channel) for end-to-end smoke tests: page load, unsupported-platform message (FR-006), reach interactive gameplay state. Launched with the GPU flags listed in [README.md](../../../README.md) §4 (this decision, R4, owns the flag choice; the README owns the current operational list; headless WebGPU on Linux may also need `xvfb`, see README §4).
 
 **Rationale**: The combat math and state machines are pure logic and cheap to test thoroughly. Full frame-rate validation (SC-002) **cannot** be automated meaningfully in headless CI — it must be measured on the reference hardware defined in spec FR-005 (see quickstart.md); CI e2e proves launch/flow, hardware sessions prove performance.
 
@@ -105,7 +105,7 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 - Fixed internal render resolution and antialiasing per spec FR-005 (authoritative home for these values); CSS-upscaled to the window; pixel ratio capped at 1.
 - Low-poly placeholder geometry, merged/instanced where trivial; no real-time shadow maps.
 - On-screen frame-time telemetry (see contracts/telemetry.md) to record evidence on the target hardware.
-- Environment note: Chromium on Linux may default to conservative/software rendering; users may need Vulkan flags (`--enable-vulkan`, ANGLE-Vulkan) for full acceleration on the reference hardware (spec FR-005). Document in quickstart; scope and failure handling per the spec's frame-rate edge case (spec.md Edge Cases).
+- Environment note: Chromium on Linux may default to conservative/software rendering; users may need the Vulkan flags listed in [README.md](../../../README.md) §5 for full acceleration on the reference hardware (spec FR-005). Document in quickstart; scope and failure handling per the spec's frame-rate edge case (spec.md Edge Cases).
 
 **Rationale**: Every choice targets the fragment/draw-call budget of the reference hardware defined in spec FR-005; scope and failure handling for below-target results are owned by the spec's frame-rate edge case (spec.md Edge Cases).
 

@@ -26,7 +26,9 @@ source per the constitution's Single Source of Truth principle:
 - Frontend-only static web game, **no backend, no API** — source: plan.md
   `Project Type` (authoritative home; a backend is considered possible
   later — see section 4). Stack (TypeScript, three.js `WebGPURenderer`,
-  Vite) — source: plan.md Technical Context / research.md R1–R3.
+  Vite) — source: plan.md Technical Context / research.md R1–R3; current
+  versions per `README.md` at the repository root (authoritative home for
+  tooling versions).
 - All third-party libraries **bundled at build time via Vite/npm**; no
   runtime CDN loads — source: research.md R3 (no-build/CDN alternative
   rejected).

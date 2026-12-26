@@ -4,17 +4,17 @@
 
 ## Summary
 
-Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, and architecture constraints by this plan's Technical Context — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md`; this plan does not restate it.
+Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md`; this plan does not restate it.
 
 ## Technical Context
 
-**Language/Version**: TypeScript (strict mode), ES2022 target; Node.js 20+ for tooling
+**Language/Version**: TypeScript (strict mode) and Node.js — tool choices recorded here; current versions per [README.md](../../../README.md) §1–2 (authoritative home for tooling versions)
 
-**Primary Dependencies**: three.js (r18x line; exact pinned version selected and recorded in `package.json` at project setup per research.md R1) with `WebGPURenderer` + TSL node materials; Vite (dev server/build); Vitest (unit tests); Playwright (Chromium e2e); W3C Gamepad API and WebAudio API (browser-native, no dependency)
+**Primary Dependencies**: three.js with `WebGPURenderer` + TSL node materials (line choice per research.md R1; current pinned version per [README.md](../../../README.md) §3); Vite (dev server/build); Vitest (unit tests); Playwright (Chromium e2e) — current versions of all npm tools per [README.md](../../../README.md); W3C Gamepad API and WebAudio API (browser-native, no dependency)
 
 **Storage**: Per research.md R8 — no game-state persistence; optional `localStorage` settings deferred until requested.
 
-**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with GPU flags (`--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist`) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
+**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with the GPU flags listed in [README.md](../../../README.md) §4 (flag choice decided in research.md R4) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
 
 **Target Platform**: Per spec FR-001/FR-006; detection approach in research.md R6 and [contracts/platform-support.md](./contracts/platform-support.md).
 
