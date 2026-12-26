@@ -159,7 +159,7 @@ describe("connect/reconnect prompts (contracts/input-mapping.md §1)", () => {
     for (const p of Array.from(paragraphs)) {
       // Safe rendering: element content is a single text node.
       expect(p.childNodes.length).toBe(1);
-      expect(p.childNodes[0].nodeType).toBe(Node.TEXT_NODE);
+      expect(p.childNodes[0]?.nodeType).toBe(Node.TEXT_NODE);
     }
   });
 

@@ -92,8 +92,10 @@ describe("gamepad polling (contracts/input-mapping.md §1)", () => {
   });
 
   it("reads attack from the mapped basic-attack button (A, button 0)", () => {
-    const pad = fakeGamepad();
-    pad.buttons[0].pressed = true;
+    const pressedButtons = Array.from({ length: 17 }, (_unused, i) =>
+      i === 0 ? { pressed: true, value: 1, touched: false } : { pressed: false, value: 0, touched: false },
+    );
+    const pad = fakeGamepad({ buttons: pressedButtons });
     const input = createGamepadInput({ getGamepads: () => [pad] });
     expect(input.poll().attackPressed).toBe(true);
   });

@@ -21,7 +21,7 @@ The player-controlled avatar (spec: Key Entities).
 **State transitions**:
 
 - `idle ↔ moving` — on movement input magnitude past deadzone (contracts/input-mapping.md §2).
-- `none → windup → active → recovery → none` — on attack input; a hit is evaluated during `active`, applying the damage-per-hit default *(tunable; an initial default must be recorded in this section during implementation)*. No chain window in this slice (chaining arrives with the combat-system slice).
+- `none → windup → active → recovery → none` — on attack input; a hit is evaluated during `active`, applying the damage-per-hit default *(tunable; initial default recorded during implementation: **25** — four hits defeat the default 100-health enemy; see `PLAYER_DAMAGE_PER_HIT` in `src/game/player.ts`)*. No chain window in this slice (chaining arrives with the combat-system slice).
 
 ## 2. Enemy (placeholder)
 
@@ -31,13 +31,13 @@ A passive target in the arena (spec: Key Entities; FR-003 — MUST NOT attack th
 |---|---|---|
 | `id` | `string` | Unique per placement |
 | `position` | `Vec3` | Must stay inside `Arena.bounds` |
-| `health` | `{ current: number; max: number }` | `0 ≤ current ≤ max`; `current = 0` → `defeated`; `max` *(tunable; an initial default must be recorded in this section during implementation)* |
+| `health` | `{ current: number; max: number }` | `0 ≤ current ≤ max`; `current = 0` → `defeated`; `max` *(tunable; initial default recorded during implementation: **100** — see `ENEMY_MAX_HEALTH_DEFAULT` in `src/game/enemy.ts`)* |
 | `behaviorState` | `enum` | `idle \| defeated` |
 
 **State transitions**:
 
 - `idle` — default; the placeholder enemy never chases or attacks (passive target, FR-003).
-- `health.current = 0` → `defeated` — stops acting and is removed from the arena after a brief defeat display *(tunable duration; an initial default must be recorded in this section during implementation)* (US2 scenario 2).
+- `health.current = 0` → `defeated` — stops acting and is removed from the arena after a brief defeat display *(tunable duration; initial default recorded during implementation: **500 ms** — see `ENEMY_DEFEAT_DISPLAY_MS` in `src/game/enemy.ts`)* (US2 scenario 2).
 
 **Feedback definition** (authoritative home for the "clear feedback" required by spec US2/FR-003, per constitution Principle II): a landed hit MUST apply damage — reduce `health.current` by the damage-per-hit default; a defeat MUST produce the `defeated` transition — the enemy stops acting and is visibly removed from the arena. These observable state changes are this slice's complete hit/defeat feedback; VFX polish arrives with later slices.
 
@@ -47,7 +47,7 @@ The minimal bounded 3D space for the encounter (spec: Key Entities; FR-002). Pla
 
 | Field | Type | Notes / validation |
 |---|---|---|
-| `bounds` | `{ min: Vec3; max: Vec3 }` | Arena bounds; player and enemy clamped inside; dimensions *(tunable; an initial default must be recorded in this section during implementation)* |
+| `bounds` | `{ min: Vec3; max: Vec3 }` | Arena bounds; player and enemy clamped inside; dimensions *(tunable; initial default recorded during implementation: **20 × 20 ground plane** — `min (−10, 0, −10)`, `max (10, 0, 10)`; see `ARENA_BOUNDS_DEFAULT` in `src/world/arena.ts`)* |
 | `spawnPoint` | `Vec3` | Must be inside `bounds` |
 | `enemyPlacement` | `{ enemyId: string; position: Vec3 }` | Position must be inside `bounds`; exactly one placement (FR-002) |
 

@@ -47,3 +47,65 @@ export function showLoadingIndicator(indicator: HTMLElement): void {
 export function hideLoadingIndicator(indicator: HTMLElement): void {
   indicator.classList.remove("visible");
 }
+
+// Controller connect/reconnect prompts (contracts/input-mapping.md §1):
+// no controller → connect prompt (game still reaches `playing`); disconnect
+// mid-encounter → reconnect prompt. Safe DOM rendering per plan.md ASVS
+// checkpoint 1.2.1/3.2.2: textContent only — no HTML concatenation.
+
+const CONNECT_PROMPT_TEXT =
+  "No controller connected. Connect an Xbox controller and press any button to play.";
+const RECONNECT_PROMPT_TEXT =
+  "Controller disconnected — reconnect your Xbox controller to continue the encounter.";
+
+function renderControllerPrompt(container: HTMLElement, text: string): void {
+  // Replace any previous prompt instead of stacking duplicates.
+  container.replaceChildren();
+
+  const prompt = document.createElement("div");
+  prompt.className = "controller-prompt";
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = text;
+
+  prompt.appendChild(paragraph);
+  container.appendChild(prompt);
+  container.classList.add("visible");
+}
+
+/** Show the connect-controller prompt (no pad connected; contracts §1). */
+export function showConnectPrompt(container: HTMLElement): void {
+  renderControllerPrompt(container, CONNECT_PROMPT_TEXT);
+}
+
+/** Hide the connect-controller prompt (e.g. pad connected; contracts §1). */
+export function hideConnectPrompt(container: HTMLElement): void {
+  container.classList.remove("visible");
+}
+
+/** Show the reconnect prompt (pad disconnected mid-encounter; contracts §1). */
+export function showReconnectPrompt(container: HTMLElement): void {
+  renderControllerPrompt(container, RECONNECT_PROMPT_TEXT);
+}
+
+/** Hide the reconnect prompt (pad reconnected; contracts §1). */
+export function hideReconnectPrompt(container: HTMLElement): void {
+  container.classList.remove("visible");
+}
+
+/**
+ * Wire the prompt lifecycle to the browser's gamepad hot-plug events
+ * (contracts/input-mapping.md §1): `gamepadconnected` hides both prompts
+ * (input becomes active / resumes automatically); `gamepaddisconnected`
+ * shows the reconnect prompt — the encounter cannot continue without a
+ * controller.
+ */
+export function setupControllerPromptLifecycle(container: HTMLElement): void {
+  window.addEventListener("gamepadconnected", () => {
+    hideConnectPrompt(container);
+    hideReconnectPrompt(container);
+  });
+  window.addEventListener("gamepaddisconnected", () => {
+    showReconnectPrompt(container);
+  });
+}
