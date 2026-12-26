@@ -116,7 +116,7 @@ function fakeGamepad(pressedButtons: number[]): Gamepad {
       touched: false,
     })),
     timestamp: 0,
-  } as Gamepad;
+  } as unknown as Gamepad;
 }
 
 describe("debug overlay (contracts/telemetry.md §2)", () => {

@@ -60,6 +60,12 @@ export interface GamepadInput {
   poll(): GamepadFrameInput;
   /** Whether a standard-mapping pad is currently present. */
   hasController(): boolean;
+  /**
+   * Whether BOTH stick clicks (W3C standard buttons 10 = L3 and 11 = R3)
+   * are pressed together — the gamepad side of the telemetry overlay
+   * toggle (contracts/telemetry.md §2). Debug-only; not a game action.
+   */
+  areBothStickClicksPressed(): boolean;
   /** Remove the hot-plug event listeners. */
   dispose(): void;
 }
@@ -105,6 +111,15 @@ export function createGamepadInput(options: GamepadInputOptions = {}): GamepadIn
     },
     hasController() {
       return findStandardPad(readGamepads()) !== undefined;
+    },
+    areBothStickClicksPressed() {
+      // W3C standard mapping: button 10 = left stick click (L3),
+      // button 11 = right stick click (R3).
+      const pad = findStandardPad(readGamepads());
+      if (!pad) {
+        return false;
+      }
+      return (pad.buttons[10]?.pressed ?? false) && (pad.buttons[11]?.pressed ?? false);
     },
     dispose() {
       if (typeof window !== "undefined") {

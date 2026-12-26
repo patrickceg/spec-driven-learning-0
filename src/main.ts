@@ -28,8 +28,9 @@ import { createEnemy } from "./game/enemy";
 import { createPlayer } from "./game/player";
 import { createGamepadInput } from "./input/gamepad";
 import { getBrowserEnvironment, runPlatformGate } from "./platform/detect";
-import { createRenderer, type GameRenderer } from "./render/renderer";
+import { createRenderer, type GameRenderer, RENDER_HEIGHT, RENDER_WIDTH } from "./render/renderer";
 import { createDefaultArena } from "./world/arena";
+import { createTelemetry, createTelemetryOverlay } from "./ui/telemetry";
 import {
   hideLoadingIndicator,
   setupControllerPromptLifecycle,
@@ -88,8 +89,31 @@ async function bootstrap(): Promise<void> {
   const enemy = createEnemy(arena.enemyPlacement.enemyId, arena.enemyPlacement.position);
   const combat = createCombat();
   const gamepad = createGamepadInput();
+  let lastSampledFrameTime: number | undefined;
+  let previousStickClicksPressed = false;
 
   const game: GameRenderer = await createRenderer(canvasHost);
+
+  // 3b. Telemetry (observational only — must not alter game behavior;
+  //     contracts/telemetry.md §1–§2). Sampling runs only while playing.
+  const telemetry = createTelemetry();
+  const telemetryOverlay = createTelemetryOverlay(
+    document.querySelector<HTMLElement>("#telemetry-overlay") ??
+      (() => {
+        throw new Error("Bootstrap failed: #telemetry-overlay is missing");
+      })(),
+    telemetry,
+    {
+      renderWidth: RENDER_WIDTH,
+      renderHeight: RENDER_HEIGHT,
+      antialias: "off", // spec FR-005
+      rendererBackend: "WebGPU", // confirmed by the platform gate (no fallback)
+      getRenderInfo: () => ({
+        drawCalls: game.renderer.info.render.calls,
+        triangles: game.renderer.info.render.triangles,
+      }),
+    },
+  );
 
   // Arena floor sized from the bounds default (data-model.md §3).
   const arenaWidth = arena.bounds.max.x - arena.bounds.min.x;
@@ -113,6 +137,25 @@ async function bootstrap(): Promise<void> {
   const loop = createGameLoop({
     sampleInput: (): FrameInput => gamepad.poll(),
     update: (input: FrameInput, deltaMs: number) => {
+      // Telemetry: sample the true frame interval (performance.now()
+      // deltas per contracts/telemetry.md §1), only while playing.
+      if (gameState.state === "playing") {
+        const now = performance.now();
+        if (lastSampledFrameTime !== undefined) {
+          telemetry.recordFrame(now - lastSampledFrameTime);
+        }
+        lastSampledFrameTime = now;
+      }
+
+      // Overlay toggle, gamepad side: LS+RS click together (edge-detected;
+      // contracts/telemetry.md §2). The F3 side lives in the overlay itself.
+      const stickClicksPressed = gamepad.areBothStickClicksPressed();
+      if (stickClicksPressed && !previousStickClicksPressed) {
+        telemetryOverlay.toggle();
+      }
+      previousStickClicksPressed = stickClicksPressed;
+      telemetryOverlay.update();
+
       // World-axis-aligned movement (contracts/input-mapping.md §2). The
       // camera sits at +z looking toward the origin, so screen-forward is
       // −z: stick up (axes[1] = −1) must DECREASE z — pass the axis through
