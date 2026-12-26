@@ -12,6 +12,11 @@ dist/
 build/
 *.log
 .env*
+*.tsbuildinfo
+
+# Tool caches
+.vite/
+.vitest/
 
 # Python
 __pycache__/
@@ -26,3 +31,5 @@ coverage/
 # Playwright
 test-results/
 playwright-report/
+blob-report/
+.playwright/
