@@ -30,3 +30,20 @@ WebGPU-disabled case (tests/e2e/unsupported-platform.spec.ts).
 
 Re-verified after the fix: V3 movement direction and attacks, V5 prompt
 behavior.
+
+## 2026-12-26 — ASVS L1 development-time verification (task T042)
+
+Per plan.md ASVS checkpoint and `docs/security/asvs-l1.md` §3.1; results of
+static audit and scans on the final slice-1 code:
+
+| ID | Requirement | Result | Evidence |
+|----|-------------|--------|----------|
+| 1.2.1 / 3.2.2 | Safe DOM rendering | ✅ PASS | All UI text (requirements message, controller prompts, telemetry overlay) via `textContent`/`createElement`; zero uses of `innerHTML`/`insertAdjacentHTML`/`document.write` in `src/` (grep audit) |
+| 1.2.2 / 1.2.3 | No dynamic URL/code construction | ✅ PASS | No `window.open`/`fetch`/URL construction from input anywhere in `src/` (grep audit) |
+| 1.3.2 | No `eval`/`new Function` | ✅ PASS | Zero occurrences in `src/` (grep audit) |
+| 2.1.1 | Input validation documented | ✅ PASS | `specs/001-3d-adv-game/contracts/input-mapping.md` (actions, indices, deadzone) |
+| 2.2.1 | Input validated against mapping tables | ✅ PASS | `tests/unit/input-mapping.test.ts` (binding coverage, no orphans, range checks); gamepad layer reads only mapped indices — unknown buttons/axes ignored |
+| 15.1.1 / 15.2.1 | Dependency scanning + remediation | ✅ PASS | `npm audit`: 0 vulnerabilities (full and `--omit=dev`, 2026-12-26); policy and timeframes in `docs/security/asvs-l1.md` §6 |
+
+Deployment-time items (asvs-l1.md §3.2) and the §7 pre-release checklist run
+before public release, not per feature.

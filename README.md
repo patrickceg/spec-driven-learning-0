@@ -5,8 +5,34 @@ upcoming implementation stages of `specs/001-3d-adv-game` (slice 1: launch +
 basic-attack encounter), compiled from `plan.md`, `research.md`, `contracts/`,
 `quickstart.md`, `.specify/memory/constitution.md`, and `docs/security/asvs-l1.md`.
 
-**Status: nothing is installed yet.** This list is the input for a follow-up
-session that will research the best way to install each item.
+**Status: slice 1 is implemented and playable** — the install workflow below
+was completed for the current implementation.
+
+---
+
+## Run & Validate (slice 1)
+
+The full validation procedure and its scenarios are owned by
+[`specs/001-3d-adv-game/quickstart.md`](specs/001-3d-adv-game/quickstart.md)
+(§2 run, §3 automated tests, §4 scenarios V1–V5, §5 performance); the
+commands are restated here for convenience.
+
+```bash
+npm install        # install dependencies (three.js, vite, vitest, playwright)
+npm run dev        # start the Vite dev server; open the printed URL in Chromium on Linux
+npm run build      # production static build (typecheck + vite build; output: dist/)
+npm run preview    # serve the production build locally
+
+npm run typecheck   # tsc --noEmit
+npm run test:unit   # Vitest: combat math, state machines, deadzone/mapping, telemetry
+npm run test:e2e    # Playwright (Chromium + GPU flags): launch, unsupported message, encounter, overlay
+```
+
+Play notes for manual validation (quickstart §4 scenarios V3–V5): connect an
+Xbox controller and press any button on it — Chromium only exposes a gamepad
+after that first press. Toggle the telemetry overlay with **F3** or
+**LS+RS clicked together** while playing. If WebGPU is unavailable or slow,
+launch Chromium with the Vulkan flags in section 5 below.
 
 ---
 
