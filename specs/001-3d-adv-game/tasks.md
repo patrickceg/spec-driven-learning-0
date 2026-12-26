@@ -205,3 +205,14 @@ Solo learning project (spec.md assumptions) — parallel opportunities are liste
 - Commit after each task or logical group
 - Stop at any checkpoint to validate the story independently
 - Avoid: vague tasks, same-file conflicts, cross-story dependencies that break independence
+
+---
+
+## Amendment Log
+
+> This task list is a point-in-time record (constitution Principle II, v2.2.0 exception). Per the amendment rules, the original content above remains untouched; each entry below states what changed, when, why, and points to the authoritative current source.
+
+- **2026-12-26 — remediation of `/speckit-analyze` findings C1, E1, E2** (from the 2026-12-26 cross-artifact analysis of this slice):
+  - **C1 (Test-First ordering)**: T038 (`tests/e2e/telemetry.spec.ts`, overlay-toggle e2e) was written after, and depends on, T037 (`src/ui/telemetry.ts`) — only T036 (sampling-math unit tests) was written test-first for that module. What changed: this ordering gap is now a documented Test-First exception per constitution Principle III. Why: exceptions require a documented justification in the feature's plan. Authoritative home for the exception record: [plan.md](./plan.md) → Testing section (updated 2026-12-26).
+  - **E1 (constrained-field citation)**: T031's `data-model.md §1` citation omitted `PlayerCharacter.id` (constant `"player"`, FR-007 tie). What changed: record here that T031 implements `PlayerCharacter.id` per [data-model.md](./data-model.md) §1. Why: the analyze coverage pass requires an explicit `Entity.field` citation for every constrained field. Canonical definition unchanged: [data-model.md](./data-model.md) §1; implemented in `src/game/player.ts` (`id = "player"`).
+  - **E2 (constrained-field citation)**: T032's `data-model.md §2` citation omitted `Enemy.id` (unique per placement). What changed: record here that T032 implements `Enemy.id` per [data-model.md](./data-model.md) §2. Why: same as E1. Canonical definition unchanged: [data-model.md](./data-model.md) §2; implemented in `src/game/enemy.ts`.

@@ -14,7 +14,7 @@ Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-0
 
 **Storage**: Per research.md R8 — no game-state persistence; optional `localStorage` settings deferred until requested.
 
-**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with the GPU flags listed in [README.md](../../../README.md) §4 (flag choice decided in research.md R4) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
+**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with the GPU flags listed in [README.md](../../../README.md) §4 (flag choice decided in research.md R4) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. A second documented exception (recorded 2026-12-26 after the `/speckit-analyze` finding C1): the telemetry overlay-toggle e2e test (`tests/e2e/telemetry.spec.ts`, task T038) was written after the overlay implementation (`src/ui/telemetry.ts`, task T037); only the sampling-math unit tests (task T036) were written test-first for that module. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
 
 **Target Platform**: Per spec FR-001/FR-006; detection approach in research.md R6 and [contracts/platform-support.md](./contracts/platform-support.md).
 
@@ -30,7 +30,7 @@ Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-0
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Re-evaluation (2026-12-26, against constitution v1.0.0, post-rescope)** — supersedes all earlier passes:
+**Re-evaluation (2026-12-26, against constitution v2.2.0, post-rescope)** — supersedes all earlier passes. *(Version citation corrected 2026-12-26 per `/speckit-analyze` finding I1: it was originally recorded as v1.0.0, but the re-evaluation's reasoning — including the Principle II point-in-time exception and SHOULD relaxation — tracks constitution v2.2.0; the conclusions are unchanged and hold under v2.2.0.)*:
 
 - **I. Spec-Driven Development**: spec, plan, research, data-model, contracts, quickstart exist for the rescoped slice; tasks.md regenerated for slice 1. Compliant.
 - **II. Single Source of Truth**: the 2026-12-26 rescope is recorded exactly once (point-in-time addendum in `.specify/assessments/3d-adv-game/decision.md`, the constitution's justified exception) and referenced — not restated — from spec.md and this plan. This plan references authoritative homes rather than restating values. Compliant.
