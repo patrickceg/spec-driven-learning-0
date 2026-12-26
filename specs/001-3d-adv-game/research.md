@@ -8,7 +8,7 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 ## R1. Rendering technology / engine
 
-**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. This document owns the line choice; the **current pinned version is authored in [README.md](../../../README.md) §3** (authoritative home for tooling versions; recorded in `package.json` at project setup, tasks.md T002). Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
+**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. This document owns the line choice; the **current pinned version is authored in [README.md](../../../README.md) §3** (authoritative home for tooling versions; recorded in `package.json` + lock file at project setup). Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
 
 **Rationale**:
 - As of late 2026, `WebGPURenderer` is production-ready (since ~r171, refined through r186+); WebGPU is baseline across major browsers.
@@ -144,5 +144,5 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
   `WebGPURenderer` production-readiness data points of ~r171 through r186+
   (R1 rationale); no exact pin existed at writing time — the README row's
   "exact pin recorded in this row" claim was never true in any revision.
-  Authoritative current source for the exact pin when chosen: tasks.md
-  T002, authored in `package.json` + lock file.
+  Authoritative current source for the exact pin when chosen: `package.json`
+  + lock file, recorded at project setup.
