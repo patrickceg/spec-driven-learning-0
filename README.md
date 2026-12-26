@@ -1,8 +1,8 @@
 # Browser 3D Action-Adventure — Tools & Dependency Inventory
 
-Inventory of every tool, library, and piece of hardware required by the
-upcoming implementation stages of `specs/001-3d-adv-game` (slice 1: launch +
-basic-attack encounter), compiled from `plan.md`, `research.md`, `contracts/`,
+Inventory of every tool, library, and piece of hardware required by
+`specs/001-3d-adv-game` (slice 1: launch + basic-attack encounter, implemented
+2026-12-26), compiled from `plan.md`, `research.md`, `contracts/`,
 `quickstart.md`, `.specify/memory/constitution.md`, and `docs/security/asvs-l1.md`.
 
 **Status: slice 1 is implemented and playable** — the install workflow below
@@ -150,7 +150,7 @@ WebAudio API, User-Agent Client Hints (`navigator.userAgentData`).
 | Tool | Requirement | Purpose |
 |------|-------------|-----------|
 | `npm audit` | Dependency vulnerability scanning, run on every push and weekly (asvs-l1.md §6) | Keep the dependency tree free of known vulnerabilities |
-| Dependabot | Dependency alerts (GitHub), same policy as `npm audit` | Automated alerts for vulnerable dependencies |
+| Dependabot | Dependency alerts (GitHub), same policy as `npm audit` — **not yet configured** (no `.github/dependabot.yml` exists) | Automated alerts for vulnerable dependencies, once configured |
 | Static type check | `tsc` clean — constitution Development Workflow quality gate | Constitution quality gate before merge: clean static type check |
 | Linter with a no-`eval` rule | ASVS 1.3.2 requires "lint + review"; **specific linter not yet chosen/pinned in plan.md** | Enforce ASVS 1.3.2 (no `eval`/`new Function`) via lint + review |
 | git | Commits after each logical unit of work | All stages (repo already initialized) |
@@ -171,7 +171,7 @@ Listed for completeness; out of scope for the next stages:
 |----------|--------|
 | One-shot install script (`install.sh`) | ✅ Implemented — run `./install.sh` from repo root |
 | Node.js / npm | 📦 Installed by `install.sh` (user-mode, nodejs.org tarball) |
-| npm dependencies (three.js, TypeScript, Vite, Vitest, Playwright) | ❌ No `package.json` yet (created during project setup) |
+| npm dependencies (three.js, TypeScript, Vite, Vitest, Playwright) | ✅ Present — `package.json` + lock file at repo root (created during project setup; exact pins authored there) |
 | Vulkan/WebGPU stack + xvfb | 📦 Installed by `install.sh` (apt) |
 | Chromium validation browser | 📦 Installed by `install.sh` (snap) |
 | Playwright Chromium browser | 📦 Installed by `install.sh` (via pinned local Playwright) |
@@ -181,11 +181,15 @@ Listed for completeness; out of scope for the next stages:
 
 ---
 
-## Post-implementation update plan (pending)
+## Post-implementation update plan (completed 2026-12-26, except as noted)
 
-Once the slice-1 implementation is complete, update this inventory so each
+The slice-1 implementation is complete; this inventory was updated so each
 dependency links to its authoritative location instead of a prose
-description:
+description. Done: the status line and Install status table reflect the
+implemented state, and npm dependencies reference `package.json` + lock file.
+Still future work, applicable only if/when adopted: Dependabot
+(`.github/dependabot.yml`) and a pinned linter with a no-`eval` rule.
+Original plan, for record:
 
 - **npm dependencies** (three.js, TypeScript, Vite, Vitest, Playwright): link
   to `package.json` + lock file — the authoritative source for exact pins.

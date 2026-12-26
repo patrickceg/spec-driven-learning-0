@@ -18,7 +18,8 @@ This feature has no runtime data model (no database, no persisted state). It def
 | `research.md` | Prior art, evidence base, constraints, evidence-against, suspension record |
 | `problem.md` | Problem statement, goals, non-goals, success metrics, cost of inaction |
 | `concept.md` | Design options (A–D), recommendation (Option B), trade-offs, assumptions |
-| `decision.md` | Go verdict (on hold), scorecard, handoff, suspension addendum |
+| `decision.md` | **Kill verdict (2026-12-26)**, scorecard, revisit condition — the current decision record |
+| `decision.old.md` | Superseded go verdict (on hold), scorecard, handoff, suspension addendum — retained for audit |
 
 **Key attributes the skill extracts**:
 - Trait identities and their causal grounding (from concept.md Option B)

@@ -166,7 +166,9 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
   **Authoritative current sources**: spec.md FR-010 (requirement) and this
   amendment (method); plan.md Technical Context and data-model.md updated to
   reference this amendment. Original R1 text above is untouched per
-  constitution Principle II (point-in-time records).
+  constitution Principle II (point-in-time records; *superseded rule — per
+  constitution v2.5.0, research documents under `specs/` are living
+  documents and MAY be edited directly*).
 - **2026-12-26** — **What changed**: mentions of README.md §1–§8 as the
   authoritative home of the dependency inventory are removed from this
   feature's artifacts (this document's header, plan.md, data-model.md,
@@ -192,8 +194,9 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
   being excessive. **Why**: fewer files and nesting levels for a small
   install script; no behavior change. **Authoritative current source**:
   plan.md Project Structure / Structure Decision. Original R5/R7 text above
-  is untouched per constitution Principle II (point-in-time records); their
-  `scripts/lib/` paths are historical.
+  is untouched per constitution Principle II (point-in-time records;
+  *superseded rule — per constitution v2.5.0 this is a living document,
+  editable directly*); their `scripts/lib/` paths are historical.
 - **2026-12-26** — **What changed**: this document's header path is updated
   from `scripts/lib/installers/*.sh` to `scripts/installers/*.sh` to match
   the third amendment above (YAGNI trim dropped the `scripts/lib/` nesting).

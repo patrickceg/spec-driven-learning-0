@@ -97,5 +97,5 @@ The authoritative record of this rescope is the 2026-12-26 addendum in [.specify
 - Enemy AI (chase/attack behavior), player health, and lose states.
 - The handcrafted 3D environment and 3DS/JRPG-style art direction.
 - The adventure loop: objective, win state, lose state, restart.
-- The effect-trait/combo system (while suspended, its design source is `.specify/assessments/trait-system/`).
+- The effect-trait/combo system (killed 2026-12-26 per `.specify/assessments/trait-system/decision.md`; design source retained at `.specify/assessments/trait-system/` — any future work starts from game design and a fresh decision record, not from this spec).
 - Keyboard/mouse input fallback; pause on tab-focus loss.

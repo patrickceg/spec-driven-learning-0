@@ -2,6 +2,8 @@
 
 **Branch**: `003-trait-system-judge` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
+> **Current status (2026-12-26)**: Implementation complete — the skill (`.vibe/skills/speckit-assess-trait-system/SKILL.md`) was delivered and used; it returned an ABSTAIN verdict and the trait-system assessment was closed with a kill decision (`.specify/assessments/trait-system/decision.md`). See [spec.md](./spec.md) Status and [tasks.md](./tasks.md). The constitution-check evaluations below are dated historical records (run against constitution v2.4.0); per constitution v2.5.0 these artifacts are living documents, and forward-looking statements inside them (e.g. "Tasks will follow via `/speckit-tasks`", "spec.md exists (Draft…)") are superseded. Note: the trait-system design is now killed, not merely suspended — the skill remains as a delivered artifact but its assessment target is closed.
+
 ## Summary
 
 Create a single Vibe skill (`.vibe/skills/speckit-assess-trait-system/SKILL.md`) that reads the suspended trait-system design documents (`.specify/assessments/trait-system/`) and renders a structured keep/kill verdict grounded in design-time objective metrics. The skill applies only design-time-computable metrics from the objective metrics catalog (combat math + framework checklists); it abstains explicitly when no listed metric applies. Text-only: no code, no debug hooks, no headless mode, no telemetry, no multi-agent orchestration, no visual generation (FR-006 permits but does not require visuals; this plan chooses text-only per YAGNI). The verdict is written as a markdown document to `.specify/assessments/trait-system/judge-verdict.md`.

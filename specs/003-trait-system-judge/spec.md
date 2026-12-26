@@ -14,7 +14,7 @@
 
 The repository author wants an independent AI assessment of the suspended trait-system design (`.specify/assessments/trait-system/`) to produce a keep/kill verdict. The author does not trust their own judgment as the sole quality gate and wants to observe whether an AI can make a design judgment at all (learning project). The AI reads the trait-system design documents and renders a verdict grounded in design-time objective metrics.
 
-**Why this priority**: This is the entire value of the feature. The trait-system suspension blocks 9 trait-dependent tasks plus T019 on `001-3d-adv-game`'s critical path. A verdict — either keep or kill — is the current test of the workstream and unblocks (or definitively closes) that critical path.
+**Why this priority**: This was the entire value of the feature at specification time. The trait-system suspension then blocked 9 trait-dependent tasks plus T019 on `001-3d-adv-game`'s critical path, and a verdict — either keep or kill — was the current test of the workstream. **Outcome (2026-12-26)**: the judge returned ABSTAIN on every metric category and the trait-system assessment was closed with a kill decision (`.specify/assessments/trait-system/decision.md`); feature 001 was rescoped and completed without traits, so no trait-dependent tasks remain.
 
 **Independent Test**: Can be fully tested by invoking the assessment skill on the trait-system design documents and verifying that a structured keep/kill verdict is produced, stating which metrics were applied.
 
@@ -73,7 +73,7 @@ The trait-system design documents may not contain enough structured detail for d
 
 ### Measurable Outcomes
 
-- **SC-001**: A keep/kill verdict on the suspended trait system is produced (baseline: suspended, no verdict exists). This unblocks or definitively closes the 9 trait-dependent tasks plus T019 on `001-3d-adv-game`'s critical path.
+- **SC-001** (met 2026-12-26): A keep/kill verdict on the suspended trait system is produced (baseline: suspended, no verdict exists). Outcome: the judge produced an explicit ABSTAIN verdict (`.specify/assessments/trait-system/judge-verdict.md`) and the assessment was closed with a kill decision; the 9 trait-dependent tasks plus T019 referenced at specification time no longer exist — feature 001 shipped without traits and all its tasks are complete.
 - **SC-002**: The verdict states which metrics were applied and what each found, or abstains explicitly if no listed metric applies (baseline: no assessment mechanism exists).
 - **SC-003**: The verdict is grounded in cited design-time metrics from the objective metrics catalog — not open-ended opinion (baseline: author judgment is the sole quality gate).
 - **SC-004**: The assessment produces its verdict within a small appetite (days of effort), respecting constitution Principle V (YAGNI) (baseline: n/a — process constraint).

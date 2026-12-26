@@ -139,7 +139,9 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
   README section was deleted the same day). Why: constitution 2.0.0–2.2.0
   removed the file-specific version-home clause and added research
   documents to Principle II's point-in-time exception, so this entry
-  records the version facts as they stood at writing time. Snapshot: the
+  records the version facts as they stood at writing time. *(Superseded
+  rule: per constitution v2.5.0, research documents under `specs/` are
+  living documents and MAY be edited directly.)* Snapshot: the
   three.js requirement was the **r18x line** (R1 decision above), with
   `WebGPURenderer` production-readiness data points of ~r171 through r186+
   (R1 rationale); no exact pin existed at writing time — the README row's

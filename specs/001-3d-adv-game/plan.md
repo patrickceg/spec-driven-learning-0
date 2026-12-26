@@ -2,13 +2,15 @@
 
 **Branch**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
+> **Current status (2026-12-26)**: Implementation complete — all 44 tasks done; see [spec.md](./spec.md) Status and [tasks.md](./tasks.md). The constitution-check evaluations below are dated historical records (run against constitution v2.2.0); per constitution v2.5.0 these artifacts are living documents, and forward-looking statements inside them (e.g. "Open action for `/speckit-tasks`") are superseded.
+
 ## Summary
 
-Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md`; this plan does not restate it.
+Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) with exact pins in `package.json` + lock file — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md`; this plan does not restate it.
 
 ## Technical Context
 
-**Language/Version**: TypeScript (strict mode) and Node.js — tool choices recorded here; current versions per [README.md](../../../README.md) §1–2 (authoritative home for tooling versions)
+**Language/Version**: TypeScript (strict mode) and Node.js — tool choices recorded here; current versions per [README.md](../../../README.md) §1–2, exact pins in `package.json` + lock file
 
 **Primary Dependencies**: three.js with `WebGPURenderer` + TSL node materials (line choice per research.md R1; current pinned version per [README.md](../../../README.md) §3); Vite (dev server/build); Vitest (unit tests); Playwright (Chromium e2e) — current versions of all npm tools per [README.md](../../../README.md); W3C Gamepad API and WebAudio API (browser-native, no dependency)
 

@@ -1,6 +1,7 @@
 # Manual Validation Log — 001-3d-adv-game
 
-Point-in-time records of the quickstart.md §4 validation scenarios (V1–V5).
+Validation records of the quickstart.md §4 validation scenarios (V1–V5).
+New entries MAY be appended as further validation sessions occur.
 The release checklist (quickstart.md §6, task T043) verifies against these
 entries.
 
