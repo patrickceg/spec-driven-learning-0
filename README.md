@@ -110,6 +110,10 @@ install-manifest block is created (002 implementation, research R2), both items
 are `installable: false` → classification `manual-only`: the script reports
 them as remaining manual work (spec FR-009), it does not install them.
 
+Presence and correct configuration of both tools are assumed
+developer-verified and are not covered by project tests (documented exception:
+`specs/002-one-shot-install/plan.md`, Constitution Check §III).
+
 ---
 
 ## Install status

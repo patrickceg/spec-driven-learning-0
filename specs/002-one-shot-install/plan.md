@@ -47,7 +47,9 @@ installers, written before the implementation they verify (research R6;
 constitution Principle III). Both tools are one-time **manual** installs
 recorded in [README.md](../../../README.md) §8 — the script MUST NOT install
 its own test tools, or test-first task ordering deadlocks (chicken-and-egg;
-see Complexity Tracking). Full fresh-machine validation (spec SC-001/SC-003)
+see Complexity Tracking). Presence or correct configuration of these tools is
+assumed developer-verified and is explicitly **not tested** (documented
+exception, see Constitution Check §III). Full fresh-machine validation (spec SC-001/SC-003)
 is manual per [quickstart.md](./quickstart.md) — documented Principle III
 exception, see Constitution Check §III and Complexity Tracking.
 
@@ -93,11 +95,18 @@ project (spec assumptions).
   (research R6), with both tools manually installed per
   [README.md](../../../README.md) §8 so test tasks can execute before the
   script exists; task ordering in tasks.md MUST encode test-first (every
-  implementation task preceded by its failing-test task). One documented exception: full fresh-machine validation
-  (spec SC-001/SC-003) cannot be automated from inside the machine being
-  provisioned and is manual per quickstart.md — justification recorded here and
-  in Complexity Tracking, mirroring the accepted exception precedent in
-  `specs/001-3d-adv-game/plan.md`. Compliant with documented exception.
+  implementation task preceded by its failing-test task). Documented
+  exceptions: (1) full fresh-machine validation (spec SC-001/SC-003) cannot be
+  automated from inside the machine being provisioned and is manual per
+  quickstart.md, mirroring the accepted exception precedent in
+  `specs/001-3d-adv-game/plan.md`; (2) presence or misconfiguration of the
+  manual test tools (shellcheck, bats-core) is **not tested** — the developer
+  has verified installation per [README.md](../../../README.md) §8, and testing
+  not-installed/misconfigured bash tooling is low-value depth excluded per
+  Principle V (YAGNI); if a tool is absent, the quickstart §0 gate fails with
+  the tool's own error message, with no custom handling or tests. Justification
+  for both is recorded here and in Complexity Tracking. Compliant with
+  documented exceptions.
 - **IV. Apache-2.0 Clean**: all delivered code is original Bash/bats,
   redistributable under Apache-2.0 (see `LICENSE`); no third-party assets are
   committed — installed tools (fnm, Playwright browsers) enter the user's
@@ -110,8 +119,9 @@ project (spec assumptions).
   rejected (research R7). Compliant.
 - **VI. Web Security Standard**: ASVS checkpoint below. Compliant.
 
-**Result**: PASS (one documented Test-First exception). Open action for
-`/speckit-tasks`: encode test-first ordering.
+**Result**: PASS (two documented exceptions). Open action for
+`/speckit-tasks`: encode test-first ordering; do NOT create tasks that test
+for absent or misconfigured shellcheck/bats-core (exception 2 above).
 
 ### ASVS L1 Checkpoint (required by constitution Principle VI)
 
@@ -191,3 +201,4 @@ application code; the game codebase arrives with `001-3d-adv-game`.
 | Machine-readable install-manifest block inside README.md (R2) | FR-002 + Principle II require the script to source the dependency set and versions from README.md without restating them; prose tables are not safely parseable | Parsing the existing prose tables (fragile, untestable); a manifest file outside README.md (moves the authoritative home, violating FR-002); hardcoded versions (explicitly forbidden by FR-002) |
 | Manual fresh-machine validation instead of automated E2E (R6) — documented Principle III exception | A provisioning script cannot automate verification of a truly fresh machine from inside that machine; spec SC-001/SC-003 need a real fresh Ubuntu LTS target | Docker-based integration (Docker not guaranteed on the target; orchestration complexity without proven need — YAGNI); manual-only testing overall (script logic would regress silently — rejected in R6) |
 | One-time manual install of the test tools — shellcheck and bats-core ([README.md](../../../README.md) §8) | Test-first ordering (Principle III) requires tests to run and be confirmed failing before the script exists; the script cannot install its own test tools | Script-installed test tools (deadlocks task ordering — chicken-and-egg); bats-core as an npm devDependency (requires Node.js first, reintroducing the cycle for the earliest test tasks) |
+| No tests for absent or misconfigured test tooling (shellcheck, bats-core) — documented exception | The developer has verified installation (README.md §8); testing not-installed/misconfigured bash tooling is low-value depth for this project (Principle V, YAGNI) | Presence-detection tests and graceful-degradation handling (excluded scope; the quickstart §0 gate fails with the tool's own error message) |

@@ -142,6 +142,12 @@ reintroducing the cycle for the earliest test tasks). Consequence: until the
 developer installs them, the script reports both tools as remaining manual
 work (FR-009).
 
+**Scope exception (2026-12-26)**: automated tests do **not** cover absence or
+misconfiguration of these tools — installation is assumed developer-verified
+per README.md §8 (documented in plan.md, Constitution Check §III, exception 2).
+If a tool is absent, the quickstart §0 gate fails with the tool's own error
+message; no custom handling or presence tests are in scope.
+
 Full fresh-machine runs (SC-001, SC-003) and real-install integration are
 **manual validation scenarios** in [quickstart.md](./quickstart.md) — a
 documented exception to Test-First per constitution Principle III (a

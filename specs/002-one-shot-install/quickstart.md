@@ -22,7 +22,10 @@ bats tests/unit/
 ```
 
 Both must pass before any manual scenario. These are the test-first tests
-(research R6); they mock installers and provision nothing.
+(research R6); they mock installers and provision nothing. If a tool is absent
+or misconfigured, this gate fails with the tool's own error message —
+presence/configuration testing is explicitly out of scope (documented exception
+in [plan.md](./plan.md), Constitution Check §III).
 
 ## 1. Prerequisites for manual scenarios
 
