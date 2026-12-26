@@ -113,9 +113,12 @@ async function bootstrap(): Promise<void> {
   const loop = createGameLoop({
     sampleInput: (): FrameInput => gamepad.poll(),
     update: (input: FrameInput, deltaMs: number) => {
-      // Stick up (axes[1] = −1) must mean forward (+z): negate moveY
-      // (contracts/input-mapping.md §2 — world-axis aligned movement).
-      player.update({ moveX: input.moveX, moveY: -input.moveY }, deltaMs, arena.bounds);
+      // World-axis-aligned movement (contracts/input-mapping.md §2). The
+      // camera sits at +z looking toward the origin, so screen-forward is
+      // −z: stick up (axes[1] = −1) must DECREASE z — pass the axis through
+      // un-negated. Stick right (axes[0] = +1) increases x, which appears
+      // right on screen for this camera.
+      player.update({ moveX: input.moveX, moveY: input.moveY }, deltaMs, arena.bounds);
       if (input.attackPressed) {
         player.startAttack(); // no-op while an attack is in progress
       }

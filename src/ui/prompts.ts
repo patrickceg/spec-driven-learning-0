@@ -53,8 +53,13 @@ export function hideLoadingIndicator(indicator: HTMLElement): void {
 // mid-encounter → reconnect prompt. Safe DOM rendering per plan.md ASVS
 // checkpoint 1.2.1/3.2.2: textContent only — no HTML concatenation.
 
+// Chromium's Gamepad API hides a pad from getGamepads() until the user
+// presses a button on it AFTER page load — so at bootstrap the game cannot
+// distinguish "no pad" from "pad connected but idle". The prompt must cover
+// both cases (contracts/input-mapping.md §1) and hides on the first
+// `gamepadconnected` event.
 const CONNECT_PROMPT_TEXT =
-  "No controller connected. Connect an Xbox controller and press any button to play.";
+  "Connect an Xbox controller to play. If one is already connected, press any button on it.";
 const RECONNECT_PROMPT_TEXT =
   "Controller disconnected — reconnect your Xbox controller to continue the encounter.";
 
