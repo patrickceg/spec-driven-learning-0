@@ -25,8 +25,8 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create directory structure: `scripts/installers/` and `tests/install/` at repository root
-- [ ] T002 Verify shellcheck and bats-core are installed and on PATH (documented Test-First exception: manual one-time install per README.md §8 — the script cannot install its own test tools)
+- [X] T001 Create directory structure: `scripts/installers/` and `tests/install/` at repository root
+- [X] T002 Verify shellcheck and bats-core are installed and on PATH (documented Test-First exception: manual one-time install per README.md §8 — the script cannot install its own test tools)
 
 ---
 
@@ -36,8 +36,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Write `tests/install/os-gate.bats` covering: FR-005 (non-Ubuntu and wrong-version `/etc/os-release` inputs exit non-zero with clear message, install nothing; Ubuntu 26.04 proceeds), FR-009 (runtime tool stubbed missing → exit non-zero before any install action), git presence check. Verify tests FAIL (install.sh does not yet exist).
-- [ ] T004 Implement `install.sh` core: shebang, OS gate parsing `/etc/os-release` (`ID=ubuntu` + `VERSION_ID=26.04`, hard non-zero exit with detected-vs-supported message per research R6), runtime-dep fail-fast (bash, coreutils, `apt`, `sudo`, `curl`, `tar`+`xz` per FR-009), git presence check (`command -v git`). Verify `os-gate.bats` PASS.
+- [X] T003 Write `tests/install/os-gate.bats` covering: FR-005 (non-Ubuntu and wrong-version `/etc/os-release` inputs exit non-zero with clear message, install nothing; Ubuntu 26.04 proceeds), FR-009 (runtime tool stubbed missing → exit non-zero before any install action), git presence check. Verify tests FAIL (install.sh does not yet exist).
+- [X] T004 Implement `install.sh` core: shebang, OS gate parsing `/etc/os-release` (`ID=ubuntu` + `VERSION_ID=26.04`, hard non-zero exit with detected-vs-supported message per research R6), runtime-dep fail-fast (bash, coreutils, `apt`, `sudo`, `curl`, `tar`+`xz` per FR-009), git presence check (`command -v git`). Verify `os-gate.bats` PASS.
 
 **Checkpoint**: Foundation ready — OS gate and fail-fast work. User story implementation can now begin.
 
@@ -53,21 +53,21 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation** (constitution Principle III)
 
-- [ ] T005 [US1] Write `tests/install/failure-reporting.bats` covering FR-003/FR-004: per-dependency `[pass]`/`[skip]`/`[fail]` stdout lines in processing order, aggregated `== Summary ==` grouping by outcome, exit 0 only when all required deps pass/skip, non-zero exit with failed list on any required failure, continue-past-failure (one dep failing does not abort remaining). Uses stub installer modules generated in `$BATS_TEST_TMPDIR` per research R7. Verify tests FAIL.
-- [ ] T006 [US1] Implement reporting framework and orchestration loop in `install.sh`: `record_pass`/`record_skip`/`record_fail`/`print_summary` functions, module sourcing from `scripts/installers/*.sh`, check-then-install pattern (FR-002: `is_installed` → skip or `install` → `verify`), no global `set -e` (explicit per-dependency error capture per research R8), exit-code logic per contracts/script-cli.md. Verify `failure-reporting.bats` PASS.
-- [ ] T007 [US1] Write `tests/install/idempotency.bats` covering FR-002: with all `is_installed` stubs returning present, run reports all `skip`, exits 0, invokes no install command; partial-failure recovery (re-run after one dep failed converges to all-pass). Verify tests FAIL.
-- [ ] T008 [US1] Fix any issues in `install.sh` orchestration uncovered by `idempotency.bats`. Verify `idempotency.bats` PASS.
-- [ ] T009 [US1] Write `tests/install/installers.bats` tests for `node.sh` covering FR-010: current LTS resolved at run time from stubbed `dist/index.json`, tarball SHA256-verified against stubbed `SHASUMS256.txt` before extraction, extract into stubbed `$HOME/.local/node-v<version>-linux-x64/`, symlinks `node`/`npm`/`npx` into `$HOME/.local/bin`, skip rule (`node` on PATH with major ≥ resolved LTS major → skip, no downgrade), checksum-mismatch → dependency fails (non-zero, reported per FR-004), no sudo invocation anywhere. Verify tests FAIL.
-- [ ] T010 [P] [US1] Implement `scripts/installers/node.sh` per contracts/installer-module.md interface (`dep_name`, `required`, `is_installed`, `install`, `verify` — cited from data-model.md System Dependency entity): user-mode nodejs.org tarball install with SHA256 verification, LTS resolution from `dist/index.json`, extraction to `$HOME/.local/`, symlinks into `$HOME/.local/bin`. All external commands invoked as plain PATH-resolvable names (contract rule 7). Verify node tests in `installers.bats` PASS.
-- [ ] T011 [US1] Write `tests/install/installers.bats` tests for `vulkan.sh`: apt install of `libvulkan1 mesa-vulkan-drivers vulkan-tools`, `is_installed` via `dpkg -s`, `verify` via `vulkaninfo --summary` listing ≥1 driver. Verify tests FAIL.
-- [ ] T012 [P] [US1] Implement `scripts/installers/vulkan.sh` per contracts/installer-module.md (data-model.md System Dependency): Vulkan/WebGPU stack via apt (research R4). Verify vulkan tests in `installers.bats` PASS.
-- [ ] T013 [US1] Write `tests/install/installers.bats` tests for `xvfb.sh`: apt install of `xvfb xauth`, `is_installed` via `command -v xvfb-run`, `verify` via `command -v Xvfb`. Verify tests FAIL.
-- [ ] T014 [P] [US1] Implement `scripts/installers/xvfb.sh` per contracts/installer-module.md (data-model.md System Dependency): xvfb + xauth via apt (research R4). Verify xvfb tests in `installers.bats` PASS.
-- [ ] T015 [US1] Write `tests/install/installers.bats` tests for `chromium.sh`: snap install chromium (with snapd fail-fast check per FR-009), `is_installed` via `command -v chromium`, `verify` via `chromium --version`. Verify tests FAIL.
-- [ ] T016 [P] [US1] Implement `scripts/installers/chromium.sh` per contracts/installer-module.md (data-model.md System Dependency): Chromium validation browser via snap (research R3). Verify chromium tests in `installers.bats` PASS.
-- [ ] T017 [US1] Write `tests/install/installers.bats` tests for `playwright.sh`: `npx playwright install --with-deps chromium` via pinned local Playwright, `npm ci` delegation when `package.json` + lock file exist but `node_modules` absent (research R2), skip with note when no `package.json`. Verify tests FAIL.
-- [ ] T018 [P] [US1] Implement `scripts/installers/playwright.sh` per contracts/installer-module.md (data-model.md System Dependency): Playwright Chromium binary + system libs via pinned local `npx playwright install --with-deps chromium` (research R2). Verify playwright tests in `installers.bats` PASS.
-- [ ] T019 [US1] Run full automated gate: `shellcheck install.sh scripts/installers/*.sh tests/install/*.bats` (zero warnings) and `bats tests/install/` (all pass). Verify `idempotency.bats` and `failure-reporting.bats` PASS against the real installer modules (not just stubs).
+- [X] T005 [US1] Write `tests/install/failure-reporting.bats` covering FR-003/FR-004: per-dependency `[pass]`/`[skip]`/`[fail]` stdout lines in processing order, aggregated `== Summary ==` grouping by outcome, exit 0 only when all required deps pass/skip, non-zero exit with failed list on any required failure, continue-past-failure (one dep failing does not abort remaining). Uses stub installer modules generated in `$BATS_TEST_TMPDIR` per research R7. Verify tests FAIL.
+- [X] T006 [US1] Implement reporting framework and orchestration loop in `install.sh`: `record_pass`/`record_skip`/`record_fail`/`print_summary` functions, module sourcing from `scripts/installers/*.sh`, check-then-install pattern (FR-002: `is_installed` → skip or `install` → `verify`), no global `set -e` (explicit per-dependency error capture per research R8), exit-code logic per contracts/script-cli.md. Verify `failure-reporting.bats` PASS.
+- [X] T007 [US1] Write `tests/install/idempotency.bats` covering FR-002: with all `is_installed` stubs returning present, run reports all `skip`, exits 0, invokes no install command; partial-failure recovery (re-run after one dep failed converges to all-pass). Verify tests FAIL.
+- [X] T008 [US1] Fix any issues in `install.sh` orchestration uncovered by `idempotency.bats`. Verify `idempotency.bats` PASS.
+- [X] T009 [US1] Write `tests/install/installers.bats` tests for `node.sh` covering FR-010: current LTS resolved at run time from stubbed `dist/index.json`, tarball SHA256-verified against stubbed `SHASUMS256.txt` before extraction, extract into stubbed `$HOME/.local/node-v<version>-linux-x64/`, symlinks `node`/`npm`/`npx` into `$HOME/.local/bin`, skip rule (`node` on PATH with major ≥ resolved LTS major → skip, no downgrade), checksum-mismatch → dependency fails (non-zero, reported per FR-004), no sudo invocation anywhere. Verify tests FAIL.
+- [X] T010 [P] [US1] Implement `scripts/installers/node.sh` per contracts/installer-module.md interface (`dep_name`, `required`, `is_installed`, `install`, `verify` — cited from data-model.md System Dependency entity): user-mode nodejs.org tarball install with SHA256 verification, LTS resolution from `dist/index.json`, extraction to `$HOME/.local/`, symlinks into `$HOME/.local/bin`. All external commands invoked as plain PATH-resolvable names (contract rule 7). Verify node tests in `installers.bats` PASS.
+- [X] T011 [US1] Write `tests/install/installers.bats` tests for `vulkan.sh`: apt install of `libvulkan1 mesa-vulkan-drivers vulkan-tools`, `is_installed` via `dpkg -s`, `verify` via `vulkaninfo --summary` listing ≥1 driver. Verify tests FAIL.
+- [X] T012 [P] [US1] Implement `scripts/installers/vulkan.sh` per contracts/installer-module.md (data-model.md System Dependency): Vulkan/WebGPU stack via apt (research R4). Verify vulkan tests in `installers.bats` PASS.
+- [X] T013 [US1] Write `tests/install/installers.bats` tests for `xvfb.sh`: apt install of `xvfb xauth`, `is_installed` via `command -v xvfb-run`, `verify` via `command -v Xvfb`. Verify tests FAIL.
+- [X] T014 [P] [US1] Implement `scripts/installers/xvfb.sh` per contracts/installer-module.md (data-model.md System Dependency): xvfb + xauth via apt (research R4). Verify xvfb tests in `installers.bats` PASS.
+- [X] T015 [US1] Write `tests/install/installers.bats` tests for `chromium.sh`: snap install chromium (with snapd fail-fast check per FR-009), `is_installed` via `command -v chromium`, `verify` via `chromium --version`. Verify tests FAIL.
+- [X] T016 [P] [US1] Implement `scripts/installers/chromium.sh` per contracts/installer-module.md (data-model.md System Dependency): Chromium validation browser via snap (research R3). Verify chromium tests in `installers.bats` PASS.
+- [X] T017 [US1] Write `tests/install/installers.bats` tests for `playwright.sh`: `npx playwright install --with-deps chromium` via pinned local Playwright, `npm ci` delegation when `package.json` + lock file exist but `node_modules` absent (research R2), skip with note when no `package.json`. Verify tests FAIL.
+- [X] T018 [P] [US1] Implement `scripts/installers/playwright.sh` per contracts/installer-module.md (data-model.md System Dependency): Playwright Chromium binary + system libs via pinned local `npx playwright install --with-deps chromium` (research R2). Verify playwright tests in `installers.bats` PASS.
+- [X] T019 [US1] Run full automated gate: `shellcheck install.sh scripts/installers/*.sh tests/install/*.bats` (zero warnings) and `bats tests/install/` (all pass). Verify `idempotency.bats` and `failure-reporting.bats` PASS against the real installer modules (not just stubs).
 
 **Checkpoint**: At this point, User Story 1 is fully functional — `./install.sh` installs all system dependencies idempotently with per-dep verification and aggregated reporting. All automated tests pass.
 
@@ -79,7 +79,7 @@
 
 **Independent Test**: Identify a dependency that cannot be scripted, follow the README manual steps, verify the dependency is correctly installed and the project works.
 
-- [ ] T020 [US2] Update `README.md`: add "Manual installation steps" section (FR-007) covering all non-scriptable items — shellcheck + bats-core (per §8, documented Test-First exception), hardware/controller items, any GUI/license-acceptance dependencies. Each step must be clearly described with enough detail to complete without ambiguity.
+- [X] T020 [US2] Update `README.md`: add "Manual installation steps" section (FR-007) covering all non-scriptable items — shellcheck + bats-core (per §8, documented Test-First exception), hardware/controller items, any GUI/license-acceptance dependencies. Each step must be clearly described with enough detail to complete without ambiguity.
 
 **Checkpoint**: User Stories 1 AND 2 both work independently. A developer following only the scripts + README misses zero required dependencies (SC-004).
 
@@ -91,8 +91,8 @@
 
 **Independent Test**: A new developer reading the README successfully finds and runs the install scripts without asking for help.
 
-- [ ] T021 [US3] Update `README.md`: add prominent install-script reference with when/how to run instructions (FR-006) — mention `./install.sh` from repo root, idempotency guarantee, what it installs, pointer to manual steps section.
-- [ ] T022 [US3] Verify all `scripts/installers/*.sh` modules have header comments stating what the dependency is and why the project needs it (FR-008, contract rule 5). Verify `install.sh` has an equivalent header comment. Add any missing comments.
+- [X] T021 [US3] Update `README.md`: add prominent install-script reference with when/how to run instructions (FR-006) — mention `./install.sh` from repo root, idempotency guarantee, what it installs, pointer to manual steps section.
+- [X] T022 [US3] Verify all `scripts/installers/*.sh` modules have header comments stating what the dependency is and why the project needs it (FR-008, contract rule 5). Verify `install.sh` has an equivalent header comment. Add any missing comments.
 
 **Checkpoint**: All user stories are now independently functional. Scripts are discoverable and self-documenting.
 
@@ -102,11 +102,11 @@
 
 **Purpose**: Final validation and cross-cutting quality gates
 
-- [ ] T023 Run `shellcheck install.sh scripts/installers/*.sh tests/install/*.bats` — zero warnings across all scripts and test files.
-- [ ] T024 Run `bats tests/install/` — all test files pass (os-gate, idempotency, failure-reporting, installers).
-- [ ] T025 Execute quickstart.md §2 automated validation gate — confirm every expected outcome (OS gate scenarios, idempotency, failure aggregation, per-installer behavior, fail-fast, Node.js FR-010 scenarios).
-- [ ] T026 Manual E2E validation on a fresh Ubuntu 26.04 VM per quickstart.md §3 (documented Test-First exception): first run all `[pass]` exit 0 in <30 min (SC-001), second run all `[skip]` exit 0 in <2 min (SC-002), post-run `npm run dev` and `npm run test:e2e` work without further system installs.
-- [ ] T027 Manual failure-path validation per quickstart.md §4: OS gate on non-Ubuntu/non-26.04 system (clear message, non-zero exit, nothing installed); recovery from interrupted first run (Ctrl-C during apt, re-run converges to all-pass).
+- [X] T023 Run `shellcheck install.sh scripts/installers/*.sh tests/install/*.bats` — zero warnings across all scripts and test files.
+- [X] T024 Run `bats tests/install/` — all test files pass (os-gate, idempotency, failure-reporting, installers).
+- [X] T025 Execute quickstart.md §2 automated validation gate — confirm every expected outcome (OS gate scenarios, idempotency, failure aggregation, per-installer behavior, fail-fast, Node.js FR-010 scenarios).
+- [ ] T026 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual E2E validation on a fresh Ubuntu 26.04 VM per quickstart.md §3 (documented Test-First exception): first run all `[pass]` exit 0 in <30 min (SC-001), second run all `[skip]` exit 0 in <2 min (SC-002), post-run `npm run dev` and `npm run test:e2e` work without further system installs.
+- [ ] T027 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual failure-path validation per quickstart.md §4: OS gate on non-Ubuntu/non-26.04 system (clear message, non-zero exit, nothing installed); recovery from interrupted first run (Ctrl-C during apt, re-run converges to all-pass).
 
 ---
 

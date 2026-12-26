@@ -11,6 +11,71 @@ session that will research the best way to install each item.
 
 ---
 
+## Prerequisites
+
+Before running `./install.sh`, ensure:
+
+- **Ubuntu 26.04 LTS** — the script hard-gates on this OS/version and exits
+  non-zero on anything else (FR-005)
+- **sudo access** — required for `apt` and `snap` package installs
+- **Internet connection** — for downloading packages and the Node.js tarball
+- **git** — assumed pre-installed (the script warns if missing)
+
+If any of these are not met, the script will exit with a clear error message
+before installing anything.
+
+---
+
+## Manual Installation Steps
+
+The following items cannot be automated in `install.sh` and require manual
+intervention:
+
+### Install-script test tooling (shellcheck + bats-core)
+
+These are **one-time manual installs** — deliberately **not** installed by
+`install.sh`. The feature's tests must run (test-first, constitution
+Principle III) before the script exists, so the script cannot install its own
+test tools (chicken-and-egg in task ordering).
+
+| Tool | Install command |
+|------|-----------------|
+| shellcheck | `sudo apt install shellcheck` |
+| bats-core | `git clone https://github.com/bats-core/bats-core.git ~/.bats-core && ~/.bats-core/install.sh ~/.local` |
+
+### Hardware & physical items
+
+| Item | Notes |
+|------|-------|
+| Linux PC (target platform) | Required for all validation |
+| Xbox controller | W3C Gamepad API `standard` mapping; connect via USB/Bluetooth |
+| Reference GPU: Intel Iris Xe | Performance target: 45 fps at 720p, AA off (SC-002) |
+| Firefox on Linux | For unsupported-platform message checks (manual) |
+| Chromium on Windows | For unsupported-platform message checks (manual) |
+
+### GUI applications requiring license acceptance
+
+None currently — all scriptable dependencies use official, open-source
+channels (Ubuntu apt, Canonical snap store, nodejs.org, npm).
+
+---
+
+## Quick Start: One-Shot Install Script
+
+Once the prerequisites and manual steps above are addressed, run the install
+script from the repo root:
+
+```bash
+./install.sh
+```
+
+The script is **idempotent** — run it as many times as needed. It installs all
+system-level dependencies not managed by npm (Node.js runtime, Vulkan/WebGPU
+stack, xvfb, Chromium, Playwright Chromium) with per-dependency verification
+and aggregated reporting. It exits non-zero if any required dependency fails.
+
+---
+
 ## 1. Runtime & package manager
 
 | Tool | Requirement | Needed by |
@@ -73,36 +138,18 @@ Listed for completeness; out of scope for the next stages:
 - Publicly trusted TLS certificate (e.g. Let's Encrypt)
 - External TLS scan (e.g. SSL Labs) — asvs-l1.md §7
 
-## 8. Install-script test tooling
-
-One-time **manual** installs — deliberately **not** installed by `install.sh`:
-the feature's tests must run (test-first, constitution Principle III) before
-the script exists, so the script cannot be what installs its own test tools
-(chicken-and-egg in task ordering).
-
-| Tool | Requirement | Needed by |
-|------|-------------|-----------|
-| shellcheck | Lint test over `install.sh` + `scripts/lib/*.sh` | install-script test tasks |
-| bats-core | Unit-test runner for the install-script bats tests, installers mocked | install-script test tasks |
-
-- shellcheck: `sudo apt install shellcheck`
-- bats-core (user-local, no sudo): `git clone https://github.com/bats-core/bats-core.git ~/.bats-core && ~/.bats-core/install.sh ~/.local`
-
-Version pins for both tools are recorded in this section when adopted.
-
-Presence and correct configuration of both tools are assumed
-developer-verified and are not covered by project tests (documented exception
-in the install-script feature's plan).
-
 ---
 
 ## Install status
 
 | Category | Status |
 |----------|--------|
-| Node.js / npm | ❌ Not installed in current environment |
+| One-shot install script (`install.sh`) | ✅ Implemented — run `./install.sh` from repo root |
+| Node.js / npm | 📦 Installed by `install.sh` (user-mode, nodejs.org tarball) |
 | npm dependencies (three.js, TypeScript, Vite, Vitest, Playwright) | ❌ No `package.json` yet (created at T002) |
-| Playwright Chromium + GPU flags / xvfb | ❌ Not installed |
-| Install-script test tooling (shellcheck, bats-core) | ➖ Manual one-time install — see §8 |
-| Browsers / controller / reference hardware | ➖ Physical/manual items — availability depends on the validation machine |
+| Vulkan/WebGPU stack + xvfb | 📦 Installed by `install.sh` (apt) |
+| Chromium validation browser | 📦 Installed by `install.sh` (snap) |
+| Playwright Chromium browser | 📦 Installed by `install.sh` (via pinned local Playwright) |
+| Install-script test tooling (shellcheck, bats-core) | ➖ Manual one-time install — see [Manual Installation Steps](#manual-installation-steps) |
+| Browsers / controller / reference hardware | ➖ Physical/manual items — see [Manual Installation Steps](#manual-installation-steps) |
 | git | ✅ Repository already initialized |
