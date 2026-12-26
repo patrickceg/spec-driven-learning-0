@@ -88,6 +88,28 @@ Listed for completeness; out of scope for the next stages:
 - Publicly trusted TLS certificate (e.g. Let's Encrypt)
 - External TLS scan (e.g. SSL Labs) — asvs-l1.md §7
 
+## 8. Install-script test tooling (specs/002-one-shot-install)
+
+One-time **manual** installs — deliberately **not** installed by `install.sh`:
+the feature's tests must run (test-first, constitution Principle III) before
+the script exists, so the script cannot be what installs its own test tools
+(chicken-and-egg in task ordering; decision recorded in
+`specs/002-one-shot-install/research.md` R6 and `plan.md`).
+
+| Tool | Requirement | Needed by |
+|------|-------------|-----------|
+| shellcheck | Lint test over `install.sh` + `scripts/lib/*.sh` (002 research R6) | 002 test tasks; 002 quickstart §0 |
+| bats-core | Unit-test runner for the 002 bats tests, installers mocked (002 research R6) | 002 test tasks; 002 quickstart §0 |
+
+- shellcheck: `sudo apt install shellcheck`
+- bats-core (user-local, no sudo): `git clone https://github.com/bats-core/bats-core.git ~/.bats-core && ~/.bats-core/install.sh ~/.local`
+
+Version pins for both tools are recorded in this section when adopted — this
+README is the authoritative home per constitution Principle II. When the 002
+install-manifest block is created (002 implementation, research R2), both items
+are `installable: false` → classification `manual-only`: the script reports
+them as remaining manual work (spec FR-009), it does not install them.
+
 ---
 
 ## Install status
@@ -97,5 +119,6 @@ Listed for completeness; out of scope for the next stages:
 | Node.js / npm | ❌ Not installed in current environment |
 | npm dependencies (three.js, TypeScript, Vite, Vitest, Playwright) | ❌ No `package.json` yet (created at T002) |
 | Playwright Chromium + GPU flags / xvfb | ❌ Not installed |
+| 002 test tooling (shellcheck, bats-core) | ➖ Manual one-time install — see §8 |
 | Browsers / controller / reference hardware | ➖ Physical/manual items — availability depends on the validation machine |
 | git | ✅ Repository already initialized |
