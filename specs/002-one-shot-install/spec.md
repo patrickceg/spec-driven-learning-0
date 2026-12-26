@@ -76,6 +76,7 @@ The install scripts are easy to discover — referenced prominently in README.md
 - **FR-007**: README.md MUST document manual installation steps for any dependencies that cannot be automated in scripts.
 - **FR-008**: Scripts MUST include comments explaining what each section installs and why it is needed.
 - **FR-009**: Scripts SHOULD fail fast with a clear error message if their own runtime dependencies (e.g., required shell tools, interpreters, or system utilities) are unmet, rather than proceeding and failing ambiguably mid-run. This is a SHOULD rather than a MUST because some failure conditions (e.g., a corrupted operating system) may be impossible to detect or test for reliably.
+- **FR-010**: The Node.js runtime (with bundled npm) MUST be installed from the official nodejs.org prebuilt binary distribution for Linux x64 — NOT from the Ubuntu APT repository, whose Node.js is older than the current nodejs.org LTS. Because the official distribution supports user-mode installation, the script MUST install Node.js user-mode (no sudo, entirely within the developer's home directory). The installed version MUST be the current LTS release available from nodejs.org at install time, and the downloaded tarball MUST be integrity-verified (SHA256 against the release's published SHASUMS256.txt) before installation.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -93,8 +94,9 @@ The install scripts are easy to discover — referenced prominently in README.md
 ## Assumptions
 
 - The target operating system is Ubuntu 26.04 LTS, fully updated as of December 2026. The scripts should verify the OS version and warn or exit if run on a different Ubuntu release or a non-Ubuntu system.
-- The developer has sudo/access to install system packages.
+- The developer has sudo/access to install system packages where required (apt and snap items); the Node.js runtime installs user-mode without sudo (FR-010).
 - The developer has an internet connection for downloading packages.
+- The official nodejs.org Linux x64 prebuilt tarball supports user-mode installation (extract into the home directory plus PATH), so Node.js requires no sudo and writes no system directories (FR-010).
 - "Dependencies not managed by npm or other code package managers" means system-level tools, libraries, and applications installed via apt, snap, manual binary installs, or similar OS-level mechanisms.
 - The scripts will be bash or shell scripts (specific implementation details deferred to planning).
 - The project already uses npm (or another code package manager) for code-level dependencies; these scripts complement but do not replace those.
