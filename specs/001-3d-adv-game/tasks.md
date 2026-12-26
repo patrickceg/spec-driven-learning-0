@@ -20,9 +20,15 @@
 
 ---
 
-## ⚠️ Critical Path — Very Next Task: T019 (trait-system game-design research)
+## ⏸️ Rescope (2026-12-26) — trait-system blocker removed; critical path banner VOID
 
-**Decision (2026-12-26)**: T019 (located in Phase 4 below) is the **very next thing to do** — schedule it immediately, before or in parallel with Phase 1–3 work; do NOT wait for Phase 4 to begin. Rationale: the project is effectively blocked without the trait design — even performance validation is gated, because trait apply/trigger/react VFX may impact the FPS target (SC-002), so meaningful performance measurement requires trait test graphics. T019 blocks all trait-dependent US2 tasks (T021, T024, T027–T032) and trait-related performance validation (T044). The confirmed MVP (US1, Phases 1–3) does not depend on T019 and may proceed in parallel. Standing rule: any `/speckit-analyze` run MUST surface T019 as the immediate next action (mandated in the speckit-analyze skill, step 7).
+**Decision (2026-12-26)**: The previous "Critical Path — very next task T019" banner is **VOID**. The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** (suspension record in its `research.md`; addendum in its `decision.md`): the owner accepted that the confirmed MVP (US1, Phases 1–3) does not depend on the trait system, and the parent feature is rescoped so the first slice's combat is **completable with a basic attack only** — the player can defeat enemies without any effect-trait/combo system. Consequences:
+
+- **T019 is retired as an active task and deferred** with the trait system (see *Deferred work* at the end of this file). It no longer blocks anything.
+- Trait-dependent tasks are **unblocked/redefined around basic-attack combat**: T024, T029–T032 proceed without traits; T021, T027, T028 are **deferred** (purely trait-scoped) — see *Deferred work*.
+- **Performance validation (T044) is no longer gated on trait VFX** — SC-002 is measured on basic-attack combat (spec SC-002 rescope note).
+- **Enemy encounter tuning (HP/damage) assumes basic-attack-only output** so the slice is actually winnable (T032 initial tuning; T049 full-loop tuning).
+- Traceability for the future re-attachment: the suspended assessment stands as the design source; its recorded recommendation is **Option B — Primer & Compound States** (`.specify/assessments/trait-system/decision.md`). Deferred items must be re-attached from that assessment, not redesigned from scratch, when the suspension is lifted.
 
 ---
 
@@ -30,7 +36,7 @@
 
 **Purpose**: Project initialization and basic structure per plan.md Project Structure and research.md R1–R4.
 
-- [ ] T001 Create project structure per plan.md: `src/{core,platform,input,render,game,world,ui}/`, `tests/{unit,e2e}/`, `assets/`, `docs/performance/`
+- [ ] T001 Create project structure per plan.md: `src/{core,platform,input,render,game,world,ui}/`, `tests/{unit,e2e}/`, `assets/`, `docs/performance/` (defer `src/game/traits.ts` and `src/game/combo.ts` — see Deferred work)
 - [ ] T002 Initialize the TypeScript project: `package.json`, `tsconfig.json`, `vite.config.ts` with three.js, Vitest, and Playwright per plan.md Technical Context and research.md R1–R4
 - [ ] T003 [P] Configure Vitest unit-test runner and `test:unit` npm script in `vitest.config.ts` / `package.json` (research.md R4)
 - [ ] T004 [P] Configure Playwright Chromium e2e with the GPU flags per research.md R4 and the `test:e2e` script in `playwright.config.ts`
@@ -82,38 +88,36 @@
 
 ## Phase 4: User Story 2 - Fight enemies with controller-driven action combat (Priority: P1)
 
-**Goal**: A player uses an Xbox controller to move, attack, dodge, and defeat enemies, with a combo system that rewards stacking different effect traits within a single combo (spec US2, FR-003, FR-004, FR-005).
+**Goal**: A player uses an Xbox controller to move, attack, dodge, and defeat enemies with **basic-attack combat** — just-attack chain timing, positioning, and dodge/flight movement (spec US2, FR-003, FR-004). **Rescope (2026-12-26)**: the effect-trait/combo system (FR-005, US2 scenario 3) is deferred — this slice's combat is completable with a basic attack only; enemy HP/damage is tuned for basic-attack-only output so encounters are winnable.
 
-**Independent Test**: quickstart.md scenarios V3–V4 — with an Xbox controller, move near an enemy, attack, defeat it; chain hits with different traits in one combo and compare against repeating a single trait (distinct-trait chain must be measurably stronger per data-model.md §5).
+**Independent Test**: quickstart.md scenario V3 — with an Xbox controller, move near an enemy, attack with the basic attack, defeat it. (Scenario V4, trait-stacking combo, is **deferred** with the trait system — see Deferred work.)
 
-### ⚠️ NEXT TASK — Critical-Path Research T019 (BLOCKING — see Critical Path banner at top of this file)
+### ⏸️ Deferred — trait-system research (formerly critical-path T019)
 
-> **⚠️ The previously proposed trait names `ember` / `frost` / `gale` are INVALID** (rejected 2026-12-26 as too derivative of Genshin Impact). They are marked invalid in data-model.md §4, research.md R6, contracts/input-mapping.md §3, quickstart.md V4, and plan.md. Do NOT implement those names. The trait identities, count, sources, effects, and stacking rules (including the resonance bonus) are to be designed from a game-design perspective by the task below; all trait-dependent tasks in this phase are provisional until it completes.
-
-- [ ] T019 [US2] dedicated game-design research task: design the effect-trait system from a game-design perspective — trait identities/names, count (spec allows 2–3), sources (character/weapon/attack type), effects, and combo stacking rules incl. whether a resonance-style bonus exists; record the outcome as a new section in `specs/001-3d-adv-game/research.md` (or a dedicated design note under `specs/001-3d-adv-game/`) and update data-model.md §4–5, contracts/input-mapping.md §3, and quickstart.md V4 to match; **critical path (2026-12-26): schedule immediately, before or in parallel with Phase 1–3** — blocks T021, T024, T027, T028, T032, the trait-dependent parts of T029–T031, and trait-related performance validation (T044: trait apply/trigger/react VFX may impact the FPS target, so performance measurement needs trait test graphics)
+> **Rescope (2026-12-26)**: the dedicated game-design research task T019 is **retired as an active task and deferred** with the trait system — it no longer blocks any task in this phase (see the Rescope banner at the top of this file and *Deferred work* at the end). The previously proposed trait names `ember` / `frost` / `gale` remain **INVALID** (rejected 2026-12-26 as too derivative of Genshin Impact) and must not be implemented. When the trait system resumes, re-attach from the suspended trait-system assessment (`.specify/assessments/trait-system/`; recorded recommendation: **Option B — Primer & Compound States**) — do not redesign from scratch.
 
 ### Tests for User Story 2 ⚠️ Test-First
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
 - [ ] T020 [P] [US2] Unit tests for radial deadzone math and mapping-table integrity in `tests/unit/input/` per contracts/input-mapping.md §2, §5–6 — confirm they FAIL
-- [ ] T021 [P] [US2] Unit tests for combo/trait stacking math in `tests/unit/game/combo.test.ts` per data-model.md §5 — covers `Combo.traitSequence`, `Combo.distinctTraits`, `Combo.windowRemaining`, `Combo.hitCount`, `Combo.amplification`, and the §5 stacking rules (amplification, diminishing returns, resonance, combo reset); **concrete rules PROVISIONAL pending T019 research** — confirm they FAIL
-- [ ] T022 [P] [US2] Unit tests for damage/hit detection and the just-attack chain window in `tests/unit/game/combat.test.ts` (research.md R6) — confirm they FAIL
-- [ ] T023 [P] [US2] Unit tests for PlayerCharacter and Enemy state-machine transitions in `tests/unit/game/` per data-model.md §1–2 — confirm they FAIL
+- [ ] T021 [P] [US2] ⏸️ **DEFERRED (trait-system)** — unit tests for combo/trait stacking math in `tests/unit/game/combo.test.ts` per data-model.md §5; returns with the trait system (see Deferred work). Basic-attack combat testing needs are covered by T022 and T023
+- [ ] T022 [P] [US2] Unit tests for damage/hit detection, the just-attack chain window, and basic hit-react (stagger) application in `tests/unit/game/combat.test.ts` (research.md R6; data-model.md §1–2) — confirm they FAIL
+- [ ] T023 [P] [US2] Unit tests for PlayerCharacter and Enemy state-machine transitions in `tests/unit/game/` per data-model.md §1–2 (basic-attack scope: no `combo`/`traitStatuses` fields — deferred per data-model.md rescope note) — confirm they FAIL
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] Implement `src/input/mapping.ts` — action ↔ button/axis mapping tables as data per contracts/input-mapping.md §3–5; button↔action bindings are stable, but the trait-sourced attack labels (heavy/air/finisher) follow the T019 research outcome — the invalid names `ember`/`frost`/`gale` must not appear
+- [ ] T024 [US2] Implement `src/input/mapping.ts` — action ↔ button/axis mapping tables as data per contracts/input-mapping.md §3–5; button↔action bindings are stable (A = attack/chain step, X = heavy attack, A-while-airborne = air attack, B = dodge) and are **basic damage attacks only** — no trait application (deferred with the trait system); the invalid names `ember`/`frost`/`gale` must not appear
 - [ ] T025 [US2] Implement `src/input/gamepad.ts` — gamepad acquisition and lifecycle per contracts/input-mapping.md §1, and stick input processing (radial deadzone) per §2
 - [ ] T026 [US2] Implement `src/input/keyboard.ts` — keyboard/mouse fallback bindings per contracts/input-mapping.md §4
-- [ ] T027 [US2] Implement `src/game/traits.ts` — data-driven effect-trait definitions per data-model.md §4 as revised by the T019 research: `EffectTrait.id` (trait set defined by T019 — the previously proposed `ember | frost | gale` names are INVALID, do not use), `EffectTrait.sourceType`, and `EffectTrait.baseEffect` (value sets per data-model.md §4 as revised by T019); unit-test referential integrity of every `traitId` referenced by attacks or combo records
-- [ ] T028 [US2] Implement `src/game/combo.ts` — combo tracker and stacking pure functions per data-model.md §5 as revised by the T019 research: `Combo.traitSequence` (each entry must reference a valid `EffectTrait.id`), `Combo.windowRemaining`, `Combo.hitCount`, `Combo.amplification`; stacking rules (amplification formula, diminishing returns, resonance) follow the T019 outcome
-- [ ] T029 [US2] Implement `src/game/player.ts` — PlayerCharacter per data-model.md §1, covering `PlayerCharacter.position` (bounds clamping vs `Environment.bounds` per §3), `PlayerCharacter.health`, `PlayerCharacter.movementState`, `PlayerCharacter.attackState`, and `PlayerCharacter.invulnerable`; all constraints, enum values, and state transitions per data-model.md §1
-- [ ] T030 [US2] Implement `src/game/enemy.ts` — Enemy per data-model.md §2, covering `Enemy.behaviorState` (transitions driven by `Enemy.aggroRange`/`Enemy.attackRange`), `Enemy.health` (defeat feedback via the event bus), and `Enemy.traitStatuses` (`TraitStatus` per data-model.md §4); all enum values, bounds, and transition rules per data-model.md §2 and §4
-- [ ] T031 [US2] Implement `src/game/combat.ts` — hit detection, damage application, just-attack chain windows; emits hit-landed / enemy-defeated events on `src/core/events.ts`
-- [ ] T032 [US2] Add a minimal combat arena (temporary ground + one enemy placement) so US2 is independently testable per quickstart.md V3–V4 — replaced by the US3 handcrafted environment
+- [ ] T027 [US2] ⏸️ **DEFERRED (trait-system)** — implement `src/game/traits.ts` data-driven effect-trait definitions per data-model.md §4; returns with the trait system (see Deferred work)
+- [ ] T028 [US2] ⏸️ **DEFERRED (trait-system)** — implement `src/game/combo.ts` combo tracker and stacking pure functions per data-model.md §5; returns with the trait system (see Deferred work). The just-attack chain window itself lives in `src/game/combat.ts` (T031) and is NOT deferred
+- [ ] T029 [US2] Implement `src/game/player.ts` — PlayerCharacter per data-model.md §1, covering `PlayerCharacter.position` (bounds clamping vs `Environment.bounds` per §3), `PlayerCharacter.health`, `PlayerCharacter.movementState`, `PlayerCharacter.attackState`, and `PlayerCharacter.invulnerable`; all constraints, enum values, and state transitions per data-model.md §1 (the `combo` field is deferred per the data-model.md rescope note)
+- [ ] T030 [US2] Implement `src/game/enemy.ts` — Enemy per data-model.md §2, covering `Enemy.behaviorState` (transitions driven by `Enemy.aggroRange`/`Enemy.attackRange`), `Enemy.health` (defeat feedback via the event bus), and basic hit-react (`stagger` on hit, *tunable* threshold); all enum values, bounds, and transition rules per data-model.md §2 (the `traitStatuses` field is deferred per the data-model.md rescope note)
+- [ ] T031 [US2] Implement `src/game/combat.ts` — hit detection, damage application, just-attack chain windows, basic hit-react (stagger) application; emits hit-landed / enemy-defeated events on `src/core/events.ts`
+- [ ] T032 [US2] Add a minimal combat arena (temporary ground + one enemy placement) so US2 is independently testable per quickstart.md V3 — replaced by the US3 handcrafted environment. **Enemy HP/damage must be tuned for basic-attack-only output** (no trait amplification available): the placeholder enemy must be defeatable with repeated basic attacks — initial default ≈ 5–8 basic-attack hits to defeat *(tunable)*
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently (V1–V4 pass)
+**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently (V1–V3 pass; V4 deferred)
 
 ---
 
@@ -135,7 +139,7 @@
 - [ ] T035 [US3] Implement `src/render/materials.ts` — TSL toon/node materials for the 3DS/JRPG stylized look (FR-008) per research.md R8 and R10 (geometry, texture, and shadow approach as specified there)
 - [ ] T036 [US3] Source and add `assets/` files (`.glb` models, textures, audio), each passing the Apache-2.0 Clean asset-sourcing gate with license provenance recorded per research.md R8 and constitution Principle IV (including AI-assistance disclosure)
 
-**Checkpoint**: At this point, User Stories 1–3 should all work independently (V1–V5 pass)
+**Checkpoint**: At this point, User Stories 1–3 should all work independently (V1–V5 pass, excluding deferred V4)
 
 ---
 
@@ -149,17 +153,17 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T037 [P] [US4] Unit tests for win/lose/restart transitions and full in-memory reset in `tests/unit/core/state.test.ts` per data-model.md §6 `GameState` — covers `GameState.state` transitions driven by `GameState.objective.isComplete` and `PlayerCharacter.health`, and the §6 restart reset (PlayerCharacter, all Enemies, Combo, Environment placements, `GameState.runStats`) — confirm they FAIL
+- [ ] T037 [P] [US4] Unit tests for win/lose/restart transitions and full in-memory reset in `tests/unit/core/state.test.ts` per data-model.md §6 `GameState` — covers `GameState.state` transitions driven by `GameState.objective.isComplete` and `PlayerCharacter.health`, and the §6 restart reset (PlayerCharacter, all Enemies, Environment placements, `GameState.runStats`; the Combo reset is deferred with the trait system per the data-model.md rescope note) — confirm they FAIL
 
 ### Implementation for User Story 4
 
-- [ ] T038 [US4] Implement the objective per the 2026-12-26 decision recorded in data-model.md §6: **defeat all placed enemies** — wire `GameState.objective.isComplete` from enemy-defeated events in `src/core/state.ts` (enemy placements from `src/world/environment.ts`); `Environment.objectiveZone` remains optional/unused unless the design changes
+- [ ] T038 [US4] Implement the objective per the 2026-12-26 decision recorded in data-model.md §6: **defeat all placed enemies** — wire `GameState.objective.isComplete` from enemy-defeated events in `src/core/state.ts` (enemy placements from `src/world/environment.ts`); `Environment.objectiveZone` remains optional/unused unless the design changes. Enemy placements must be tuned so the objective is completable with basic attacks only (see T049)
 - [ ] T039 [US4] Implement `src/ui/screens.ts` — win/lose/restart, pause, and reconnect-prompt screens per data-model.md §6; safe DOM rendering per plan.md ASVS checkpoint 1.2.1
-- [ ] T040 [US4] Implement `src/ui/hud.ts` — health, combo/trait display, objective status
-- [ ] T041 [US4] Implement restart as a full in-memory reset per data-model.md §6 (no persistence, research.md R9); surface `GameState.runStats` (`elapsedTime`, `enemiesDefeated`, `maxCombo`) on the win/lose screens
+- [ ] T040 [US4] Implement `src/ui/hud.ts` — health and objective status (combo/trait display deferred with the trait system per plan.md Project Structure)
+- [ ] T041 [US4] Implement restart as a full in-memory reset per data-model.md §6 (no persistence, research.md R9); surface `GameState.runStats` (`elapsedTime`, `enemiesDefeated`; `maxCombo` deferred with the trait system) on the win/lose screens
 - [ ] T042 [US4] Implement pause on tab hidden / lost focus in `src/core/loop.ts` or `src/main.ts` (spec assumption; mechanism per contracts/input-mapping.md §5)
 
-**Checkpoint**: All user stories should now be independently functional (V1–V8, V10 pass)
+**Checkpoint**: All user stories should now be independently functional (V1–V8, V10 pass, excluding deferred V4)
 
 ---
 
@@ -168,11 +172,12 @@
 **Purpose**: Improvements and validations that affect multiple user stories.
 
 - [ ] T043 [P] Implement `src/ui/telemetry.ts` — frame-time sampling and toggleable debug overlay per contracts/telemetry.md §1–2
-- [ ] T044 [P] Create the `docs/performance/` evidence-record template per contracts/telemetry.md §3 and run the SC-002 validation session on Intel Iris-class hardware per quickstart.md §5, committing the completed record
+- [ ] T044 [P] Create the `docs/performance/` evidence-record template per contracts/telemetry.md §3 and run the SC-002 validation session on Intel Iris-class hardware per quickstart.md §5, committing the completed record. **Rescope (2026-12-26)**: validation is measured on **basic-attack combat** — it is no longer gated on trait apply/trigger/react VFX (deferred with the trait system; their VFX budget is allocated when the trait system resumes)
 - [ ] T045 Verify the plan.md ASVS L1 checkpoint across the implementation (all items in plan.md's ASVS L1 Checkpoint section), including dependency scanning per `docs/security/asvs-l1.md`
-- [ ] T046 Run the full quickstart.md validation scenarios V1–V11 on the reference setup per quickstart.md §1 and §4, including V9 and V11
+- [ ] T046 Run the full quickstart.md validation scenarios on the reference setup per quickstart.md §1 and §4 — V1–V3, V5–V11 (V4 is deferred with the trait system), including V9 and V11
 - [ ] T047 Run the quickstart.md §6 release checklist (SC-005)
 - [ ] T048 Final quality gate per the constitution's Development Workflow quality gates, using the tools defined in plan.md Technical Context
+- [ ] T049 [US2/US4] Tune enemy encounter HP/damage across the handcrafted environment so the full adventure loop is **winnable with basic attacks only** (no trait/combo amplification — deferred per the 2026-12-26 rescope): playtest the complete loop, adjust `Enemy.health.max`, player damage numbers, and enemy damage *(tunable)* per data-model.md §1–2, and record the final tunables
 
 ---
 
@@ -180,18 +185,18 @@
 
 ### Phase Dependencies
 
-- **⚠️ Critical path (2026-12-26)**: T019 (trait-system research) is the very next task — schedule immediately, before or in parallel with Phase 1–3; it blocks all trait-dependent US2 work (T021, T024, T027–T032) and trait-related performance validation (T044). See the Critical Path banner at the top of this file.
 - **Setup (Phase 1)**: No dependencies - can start immediately
 - **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
 - **User Stories (Phase 3+)**: All depend on Foundational phase completion
   - User stories can then proceed in parallel (if staffed)
   - Or sequentially in priority order (P1 → P2): US1 → US2 → US3 → US4
 - **Polish (Phase 7)**: Depends on all desired user stories being complete
+- **⏸️ Deferred (trait-system)**: T019, T021, T027, T028 and quickstart scenario V4 are deferred with the trait system — they block nothing in this slice (see Deferred work below)
 
 ### User Story Dependencies
 
 - **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P1)**: Can start after Foundational (Phase 2) - Uses a minimal placeholder arena (T032) so it is independently testable; integrates with US1's bootstrap/loop but does not depend on US3
+- **User Story 2 (P1)**: Can start after Foundational (Phase 2) - Uses a minimal placeholder arena (T032) so it is independently testable; integrates with US1's bootstrap/loop but does not depend on US3. **Rescope (2026-12-26)**: no dependency on the deferred trait system — basic-attack combat only
 - **User Story 3 (P2)**: Can start after Foundational (Phase 2) - Replaces the US1/US2 placeholder scenes (T018, T032); independently testable via V5
 - **User Story 4 (P2)**: Can start after Foundational (Phase 2) - Wires objective/win/lose/restart into the US1–US3 components; independently testable via V6–V8
 
@@ -206,7 +211,7 @@
 
 - Setup tasks T003, T004, T005 can run in parallel
 - US1 test tasks T011, T012, T013 can run in parallel
-- US2 test tasks T020, T021, T022, T023 can run in parallel
+- US2 test tasks T020, T022, T023 can run in parallel (T021 deferred)
 - US3 test task T033 and US4 test task T037 are independent of each other
 - Polish tasks T043 and T044 can run in parallel
 - Different user stories can be worked on in parallel by different team members once Foundational completes
@@ -218,8 +223,7 @@
 ```bash
 # Launch all tests for User Story 2 together (test-first, confirm all FAIL):
 Task: "Unit tests for radial deadzone math and mapping-table integrity in tests/unit/input/"
-Task: "Unit tests for combo/trait stacking math in tests/unit/game/combo.test.ts"
-Task: "Unit tests for damage/hit detection and just-attack chain window in tests/unit/game/combat.test.ts"
+Task: "Unit tests for damage/hit detection, just-attack chain window, and basic hit-react in tests/unit/game/combat.test.ts"
 Task: "Unit tests for PlayerCharacter and Enemy state-machine transitions in tests/unit/game/"
 
 # Then implement input layer (different files, parallelizable):
@@ -244,7 +248,7 @@ Task: "Implement src/input/keyboard.ts"
 
 1. Complete Setup + Foundational → Foundation ready
 2. Add User Story 1 → Test independently (V1–V2) → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently (V3–V4) → Deploy/Demo (combat risk SC-004 resolved)
+3. Add User Story 2 → Test independently (V3; V4 deferred) → Deploy/Demo (combat risk SC-004 resolved with basic-attack combat)
 4. Add User Story 3 → Test independently (V5) → Deploy/Demo
 5. Add User Story 4 → Test independently (V6–V8) → Deploy/Demo (complete slice)
 6. Each story adds value without breaking previous stories
@@ -262,6 +266,20 @@ With multiple developers:
 
 ---
 
+## Deferred work — trait system (⏸️ SUSPENDED assessment, 2026-12-26)
+
+The effect-trait/combo system (FR-005, US2 scenario 3) is **deferred, not deleted**. The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** — its `research.md` suspension record and `decision.md` addendum are the authoritative record and must not be modified while the suspension is active. When the trait system is revisited: lift the suspension (per the assessment's own instructions, in one commit), then re-attach the deferred work below **from the assessment's recorded recommendation — Option B: Primer & Compound States** (`.specify/assessments/trait-system/decision.md` handoff) — re-validating assumptions against the then-current codebase. Do not redesign from scratch; do not use the invalid `ember`/`frost`/`gale` names.
+
+- [ ] **T019** (deferred) [US2] dedicated game-design research task: design the effect-trait system — trait identities/names, count, sources, effects, and combo stacking rules incl. whether a resonance-style bonus exists. **Rescope (2026-12-26)**: retired from the critical path; the suspended assessment (Option B — Primer & Compound States) is the recorded design source, so on resumption this task becomes *fold-in/validation* of that design against the then-current codebase rather than greenfield research. On completion: record the outcome in `specs/001-3d-adv-game/research.md` and update data-model.md §4–5, contracts/input-mapping.md §3, quickstart.md V4, and this file to match
+- [ ] **T021** (deferred) [US2] unit tests for combo/trait stacking math in `tests/unit/game/combo.test.ts` per data-model.md §5 as revised on resumption
+- [ ] **T027** (deferred) [US2] implement `src/game/traits.ts` — data-driven effect-trait definitions per data-model.md §4 as revised on resumption; unit-test referential integrity of every `traitId`
+- [ ] **T028** (deferred) [US2] implement `src/game/combo.ts` — combo tracker and stacking pure functions per data-model.md §5 as revised on resumption
+- [ ] **V4** (deferred) quickstart.md validation scenario: trait-stacking combo (US2 scenario 3; FR-005)
+- [ ] Trait VFX budget allocation for the SC-002 performance target (deferred with T044's rescope note; Option A is the assessment's recorded fallback if the VFX legibility assumption fails)
+- [ ] Deferred model fields return: `PlayerCharacter.combo`, `Enemy.traitStatuses`, `GameState.runStats.maxCombo`, combo/trait HUD display, and the Combo restart reset (data-model.md §1, §2, §5, §6)
+
+---
+
 ## Notes
 
 - [P] tasks = different files, no dependencies
@@ -273,4 +291,4 @@ With multiple developers:
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
 - Task prose references each value's authoritative home (spec.md, plan.md, research.md, data-model.md `Entity.field`, contracts/, quickstart.md, the constitution) instead of restating it; do not restate constraints here beyond what a task adds or narrows
 - US2 and US3 both touch the environment: US2 uses a minimal placeholder arena (T032) and US3 replaces it with the handcrafted scene (T034) — this keeps each story independently testable
-- **Decision log (2026-12-26)**: (1) adventure objective = defeat all placed enemies (recorded in data-model.md §6, implemented in T038); (2) MVP scope = US1 only; (3) the trait names `ember`/`frost`/`gale` are INVALID (too derivative of Genshin Impact) — marked invalid in data-model.md §4, research.md R6, contracts/input-mapping.md §3, quickstart.md V4, and plan.md; the trait system (identities, count, effects, stacking rules incl. resonance) is redesigned by the dedicated game-design research task T019; (4) **T019 is the critical-path very-next task** — the project is effectively blocked without the trait design because even performance validation is gated (trait apply/trigger/react VFX may impact the FPS target SC-002, so performance measurement needs trait test graphics); any `/speckit-analyze` run must surface T019 as the immediate next action
+- **Decision log (2026-12-26)**: (1) adventure objective = defeat all placed enemies (recorded in data-model.md §6, implemented in T038); (2) MVP scope = US1 only; (3) the trait names `ember`/`frost`/`gale` are INVALID (too derivative of Genshin Impact); (4) **rescope: the trait-system blocker is removed** — the trait-system assessment is SUSPENDED (`.specify/assessments/trait-system/`), the previous "T019 is the critical-path very-next task" decision is **VOID**, T019/T021/T027/T028 and scenario V4 are deferred (see Deferred work above), combat is completable with a basic attack only, performance validation (T044) is no longer gated on trait VFX, and enemy HP/damage tuning assumes basic-attack-only output (T032, T049) so the slice is winnable; the suspended assessment (Option B — Primer & Compound States) is the future design source for re-attachment

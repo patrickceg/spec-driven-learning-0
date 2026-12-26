@@ -18,20 +18,20 @@ This is the player-facing contract for how physical inputs map to game actions. 
 
 ## 3. Action mapping — Xbox controller (W3C `standard` mapping)
 
-> ⚠️ **INVALID TRAIT NAMES (2026-12-26)**: the trait names `ember` / `frost` / `gale` referenced below are **invalid** (rejected as too derivative of Genshin Impact). The button↔action bindings themselves (X = heavy attack, A-while-airborne = air attack, light-chain finisher) remain valid; the trait identities applied by those attacks are TBD by research task T019 (tasks.md). Do not implement the names below.
+> ⏸️ **Rescope (2026-12-26) — trait system deferred**: the attack buttons below are **basic damage attacks only** in this slice — no trait application (FR-005 deferred; combat is completable with a basic attack only). The button↔action bindings themselves (A = attack/chain step, X = heavy attack, A-while-airborne = air attack, B = dodge) are stable and remain valid. The previously referenced trait names `ember` / `frost` / `gale` are **INVALID** (rejected 2026-12-26 as too derivative of Genshin Impact) and must not be implemented; trait identities return with the trait system, whose future design source is the suspended trait-system assessment (`.specify/assessments/trait-system/`; recorded recommendation: Option B — Primer & Compound States).
 
 | Game action | Xbox input | Standard index | Notes |
 |---|---|---|---|
 | Move | Left stick | axes 0 (X), 1 (Y) | Camera-relative; radial deadzone |
 | Camera | Right stick | axes 2 (X), 3 (Y) | Radial deadzone |
-| Attack (combo step) | A | button 0 | Buffered during active/recovery frames chains the next combo step (just-attack window) |
-| Heavy attack (~~ember~~ trait — name INVALID, TBD by T019) | X | button 2 | Applies the heavy-attack trait (TBD by T019) on hit |
+| Attack (chain step) | A | button 0 | Buffered during active/recovery frames chains the next attack step (just-attack window); "chain step" is the basic attack chain, not the deferred Combo tracker (data-model.md §5) |
+| Heavy attack | X | button 2 | Slower, higher-damage basic attack *(tunable)*; trait application ⏸️ deferred |
 | Dodge | B | button 1 | Grants i-frames (data-model.md §1) |
-| Air attack (~~gale~~ trait — name INVALID, TBD by T019) | A while airborne | button 0 | Applies the air-attack trait (TBD by T019) on hit |
+| Air attack | A while airborne | button 0 | Aerial basic attack; trait application ⏸️ deferred |
 | Pause / confirm | Menu (Start) | button 9 | Pause toggle; confirms restart/reconnect prompts |
 | Back / cancel | View (Back) | button 8 | Dismiss prompts |
 
-Weapon-sourced trait (~~`frost`~~ — name INVALID 2026-12-26, identity TBD by research task T019): applied by the light-attack chain finisher (every 3rd A-press hit) — keeps the trait set small without adding buttons. *(Tunable; may be re-mapped during implementation.)*
+⏸️ **Deferred (trait-system, 2026-12-26)**: the light-attack chain finisher (every 3rd A-press hit) was previously designated as a weapon-sourced trait applicant (~~`frost`~~ — name INVALID). In this slice the chain finisher is a basic damage attack like any other chain step; its trait application returns with the trait system. *(Tunable; may be re-mapped during implementation.)*
 
 ## 4. Action mapping — keyboard/mouse fallback
 

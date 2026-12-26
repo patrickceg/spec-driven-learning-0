@@ -31,7 +31,7 @@ Expected on first launch (supported platform): loading indicator → interactive
 ## 3. Automated tests
 
 ```bash
-npm run test:unit  # Vitest: combo/trait stacking math, damage, state machines, deadzone/mapping
+npm run test:unit  # Vitest: damage/hit detection, chain windows, state machines, deadzone/mapping (trait stacking math deferred with the trait system, 2026-12-26 rescope)
 npm run test:e2e   # Playwright (Chromium, GPU flags): launch flow, unsupported-message, interactive smoke
 ```
 
@@ -39,14 +39,14 @@ Expected: all unit tests pass; e2e proves (a) requirements message appears when 
 
 ## 4. Validation scenarios (acceptance criteria)
 
-Run each scenario manually in Chromium on Linux unless marked automated.
+Run each scenario manually in Chromium on Linux unless marked automated. **Rescope (2026-12-26)**: V4 is deferred with the trait system — the slice's combat validation is V3 (basic-attack combat) plus the loop scenarios; V4 returns when the trait system resumes.
 
 | # | Scenario (spec reference) | Steps | Expected outcome |
 |---|---|---|---|
 | V1 | Instant launch, no install (US1 S1; SC-001) | Open the dev/prod URL in Chromium on Linux | Interactive gameplay within moments; nothing installed |
 | V2 | Unsupported-platform message (US1 S2; FR-009) | Open the URL (a) in Firefox on Linux, (b) in Chromium on Windows, (c) in Chromium on Linux with WebGPU disabled | Clear requirements message (Chromium + Linux + WebGPU) in all three cases; no broken/blank render. Partially automated via e2e |
 | V3 | Controller combat (US2 S1–S2; FR-003, FR-004) | With an Xbox controller: move near an enemy, attack, defeat it | Character responds to input; hits register; enemy defeat gives clear feedback |
-| V4 | Trait-stacking combo (US2 S3; FR-005) | Chain hits with different traits in one combo (trait identities TBD by research task T019 — the earlier `frost`/`ember`/`gale` examples are INVALID, see data-model.md §4); compare against repeating a single trait | Distinct-trait chain produces a visibly/measurably stronger effect than single-trait repetition (stacking rules: data-model.md §5) |
+| V4 | ⏸️ **DEFERRED (trait-system, 2026-12-26)** — Trait-stacking combo (US2 S3; FR-005) | Chain hits with different traits in one combo; compare against repeating a single trait | Not run for this slice — deferred with FR-005. Future design source: the suspended trait-system assessment (`.specify/assessments/trait-system/`; recorded recommendation: Option B — Primer & Compound States); the earlier `frost`/`ember`/`gale` examples remain INVALID (data-model.md §4). Re-attach from that assessment when the trait system resumes |
 | V5 | World bounds (US3 S1; FR-002) | Walk from spawn to every edge of the environment | Bounds prevent leaving the designed space; space is navigable and visually coherent (FR-008 art direction) |
 | V6 | Win state (US4 S1; FR-007) | Complete the objective | Win state presented |
 | V7 | Lose state (US4 S2; FR-007) | Let player health reach zero | Lose state presented |
@@ -60,7 +60,7 @@ Run each scenario manually in Chromium on Linux unless marked automated.
 Target values are owned by spec FR-006/SC-002 (see [spec.md](./spec.md)); the procedure below validates them.
 
 1. Run on the reference hardware (Iris Xe-class iGPU), Chromium on Linux; note any browser flags used.
-2. Enter a combat encounter; toggle the telemetry overlay (F3, or LS+RS click) — see contracts/telemetry.md §2.
+2. Enter a combat encounter (basic-attack combat — trait VFX are deferred with the trait system and are not part of this slice's performance scope); toggle the telemetry overlay (F3, or LS+RS click) — see contracts/telemetry.md §2.
 3. Sample at least 60 seconds of active combat; note avg fps and 1% low fps.
 4. Record the evidence record exactly per contracts/telemetry.md §3 and commit it under `docs/performance/`.
 5. Below-target results on lower-end hardware are recorded as evidence, not blockers (spec edge case); below-target on the reference hardware is a finding to drive optimization, reported honestly.
@@ -71,4 +71,4 @@ Target values are owned by spec FR-006/SC-002 (see [spec.md](./spec.md)); the pr
 - [ ] No monetization present (FR-011).
 - [ ] Single-player only; no multiplayer code paths (FR-010).
 - [ ] Performance evidence record from §5 committed.
-- [ ] V1–V11 all pass on the reference setup.
+- [ ] V1–V3 and V5–V11 all pass on the reference setup (V4 is deferred with the trait system, 2026-12-26 rescope).

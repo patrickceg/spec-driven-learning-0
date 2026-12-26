@@ -26,7 +26,7 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 **Decision**: TypeScript (strict mode), compiled via the build tool (R3).
 
-**Rationale**: Type safety pays for itself in state machines (player/enemy/game states), the combo/trait data structures, and input mapping tables — the exact areas where this slice's complexity lives. Catches errors at build time instead of in the browser during playtests.
+**Rationale**: Type safety pays for itself in state machines (player/enemy/game states), the combat data structures, and input mapping tables — the exact areas where this slice's complexity lives. Catches errors at build time instead of in the browser during playtests.
 
 **Alternatives considered**:
 - **Plain JavaScript (ES modules)**: less setup, but no type safety as the codebase grows; rejected for a project expected to iterate over many sessions.
@@ -44,14 +44,14 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 ## R4. Testing strategy
 
 **Decision**: Two layers —
-1. **Vitest** for unit tests of pure game logic: combo/trait stacking math, damage calculation, state-machine transitions, input mapping/deadzone functions. No browser needed; runs in CI anywhere.
+1. **Vitest** for unit tests of pure game logic: damage calculation, hit detection, just-attack chain windows, state-machine transitions, input mapping/deadzone functions. (Trait stacking math — R6 below — is **deferred** with the trait system per the 2026-12-26 rescope.) No browser needed; runs in CI anywhere.
 2. **Playwright** (Chromium channel) for end-to-end smoke tests: page load, unsupported-platform message (FR-009), reach interactive gameplay state. Launched with GPU flags: `--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist` (headless WebGPU on Linux may also need `xvfb`).
 
-**Rationale**: The combo stacking rules (FR-005) and state machines are pure logic and cheap to test thoroughly. Full frame-rate validation (SC-002) **cannot** be automated meaningfully in headless CI — it must be measured on the real Intel Iris target hardware (see quickstart.md); CI e2e proves launch/flow, hardware sessions prove performance.
+**Rationale**: The combat math (damage, chain windows — and, when the trait system resumes, the combo stacking rules of FR-005) and state machines are pure logic and cheap to test thoroughly. Full frame-rate validation (SC-002) **cannot** be automated meaningfully in headless CI — it must be measured on the real Intel Iris target hardware (see quickstart.md); CI e2e proves launch/flow, hardware sessions prove performance.
 
 **Alternatives considered**:
 - **Jest**: slower and less native to a Vite project; rejected.
-- **Manual testing only**: insufficient — combo math and state transitions regress silently without automated unit tests; rejected.
+- **Manual testing only**: insufficient — combat math and state transitions regress silently without automated unit tests; rejected.
 
 ## R5. Controller input (Xbox controller)
 
@@ -65,11 +65,11 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 ## R6. Combo / effect-trait system design (resolves FR-005's deferred rules)
 
-> ⚠️ **SUPERSEDED IN PART (2026-12-26)**: the proposed trait names `ember` / `frost` / `gale` below are **invalid** — rejected as too derivative of Genshin Impact. The trait identities, count, sources, effects, and stacking rules (including the resonance bonus) are being redesigned from a game-design perspective via the dedicated research task T019 in [tasks.md](./tasks.md). The stacking-rule structure (distinct-trait amplification vs. same-trait diminishing returns) remains the proposed default but is provisional until that research lands. Do not implement the names below.
+> ⏸️ **DEFERRED — trait-system (2026-12-26)**: FR-005 and US2 scenario 3 are **deferred, not deleted** — this slice's combat is completable with a basic attack only (spec Rescope note). The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** (suspension record in its `research.md`; addendum in its `decision.md`) and stands as the **future design source** — its recorded recommendation is **Option B: Primer & Compound States**. The former research task T019 is retired/deferred with the system (tasks.md Deferred work). The section below is retained as a provisional historical record; the proposed trait names `ember` / `frost` / `gale` remain **INVALID** (rejected 2026-12-26 as too derivative of Genshin Impact) — do not implement them. When the trait system resumes, re-attach from the suspended assessment's handoff and rewrite this section to match. **Not deferred**: the just-attack chain timing at the end of this section belongs to the parent combat system (FR-003) and remains in slice scope.
 
-**Decision**: Data-driven trait definitions plus a combo tracker with an explicit stacking rule. Proposed default ruleset (initial values, tunable during implementation):
+**Decision** (provisional historical record — deferred per the banner above): Data-driven trait definitions plus a combo tracker with an explicit stacking rule. Proposed default ruleset (initial values, tunable during implementation):
 
-- **Trait set (3 distinct traits, per spec assumption)** — **NAMES INVALID (2026-12-26), set TBD by research task T019**:
+- **Trait set (3 distinct traits, per spec assumption)** — **NAMES INVALID (2026-12-26), set deferred with the trait system** (future design source: suspended trait-system assessment, Option B — Primer & Compound States):
   - ~~`ember`~~ — sourced from heavy attack type; effect: burn (damage over time).
   - ~~`frost`~~ — sourced from weapon; effect: slow (movement/attack speed reduction).
   - ~~`gale`~~ — sourced from air attack type; effect: launch/knock-up.
@@ -77,7 +77,7 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 - **Stacking rule (proposed default)**:
   - Each **distinct** trait in the current combo amplifies all trait effects: potency multiplier = `1 + 0.25 × (distinctTraits − 1)`.
   - Repeating the **same** trait adds stacks at diminishing returns: stack *n* potency = base × `0.5^(n−1)` (second stack half, third quarter, …) — repeating one trait never matches chaining distinct traits (FR-005 requirement).
-  - At 3 distinct traits, a bonus "resonance" burst effect triggers once per combo. **(PROVISIONAL 2026-12-26 — existence/shape TBD by research task T019)**
+  - At 3 distinct traits, a bonus "resonance" burst effect triggers once per combo. **(PROVISIONAL — deferred with the trait system, 2026-12-26)**
 - Just-attack timing (PSO2 inspiration): attack input buffered during the active/recovery frames of the current attack chains into the next combo step if pressed within the chain window.
 
 **Rationale**: Keeps the design surface small (3 traits) while provably satisfying FR-005 ("stacked or amplified beyond repeating a single trait"); data-driven definitions let tuning happen without code changes; pure functions for the math make it unit-testable (R4).
@@ -152,4 +152,4 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 | Project Type | Frontend-only web game (static site) |
 | Performance Goals | 720p, 45 fps, AA off on Intel Iris Xe (R10) |
 | Constraints | Constitution Apache-2.0 Clean principle; spec FR-010/FR-011; input primary per R5; sourcing per R8 |
-| Scale/Scope | 1 compact environment, 3 traits, small enemy count, one-sitting loop (R6) |
+| Scale/Scope | 1 compact environment, small enemy count, one-sitting loop, basic-attack-only combat (3-trait combo system ⏸️ deferred per R6, 2026-12-26 rescope) |

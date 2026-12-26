@@ -8,6 +8,8 @@
 
 Implement the vertical slice specified in [spec.md](./spec.md) (US1–US4, FR-001–FR-012, SC-001–SC-005). Technical approach resolved in [research.md](./research.md) (decisions R1–R10). Requirement values are owned by the spec, project-wide rules by the constitution, and architecture constraints by this plan's Technical Context — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them.
 
+> **Rescope (2026-12-26) — trait system deferred**: FR-005, US2 scenario 3, and the effect-trait/combo system are **deferred, not deleted** (spec Rescope note); this slice's combat is completable with a **basic attack only**. The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** and stands as the future design source (recorded recommendation: Option B — Primer & Compound States). Consequences for this plan: `src/game/traits.ts` and `src/game/combo.ts` are **deferred modules** (not built in this slice); unit testing covers damage/hit detection, state machines, and input mapping only; performance validation (SC-002, T044) is **no longer gated on trait VFX** — it is measured on basic-attack combat; enemy HP/damage tuning assumes basic-attack-only output so the slice is winnable. The former "critical path: T019 trait research" banner in tasks.md is **void**.
+
 ## Technical Context
 
 **Language/Version**: TypeScript (strict mode), ES2022 target; Node.js 20+ for tooling
@@ -16,7 +18,7 @@ Implement the vertical slice specified in [spec.md](./spec.md) (US1–US4, FR-00
 
 **Storage**: Per research.md R9 — no game-state persistence; optional `localStorage` settings deferred until requested.
 
-**Testing**: Vitest for pure logic (combo/trait stacking math, damage, state machines, input mapping/deadzone); Playwright Chromium e2e with GPU flags (`--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist`) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the real Intel Iris target — see [quickstart.md](./quickstart.md). Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
+**Testing**: Vitest for pure logic (damage/hit detection, just-attack chain windows, state machines, input mapping/deadzone; the deferred trait stacking math — research.md R6, data-model.md §5 — returns with the trait system); Playwright Chromium e2e with GPU flags (`--enable-gpu`, `--use-angle=vulkan`, `--enable-unsafe-webgpu`, `--ignore-gpu-blocklist`) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the real Intel Iris target — see [quickstart.md](./quickstart.md) — and is measured on basic-attack combat (no trait VFX gate, per the 2026-12-26 rescope). Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
 
 **Target Platform**: Per spec FR-001/FR-009; detection approach in research.md R7 and [contracts/platform-support.md](./contracts/platform-support.md).
 
@@ -24,9 +26,9 @@ Implement the vertical slice specified in [spec.md](./spec.md) (US1–US4, FR-00
 
 **Performance Goals**: Per spec FR-006/SC-002; strategy and parameters in research.md R10.
 
-**Constraints**: Project-wide rules per the constitution (Apache-2.0 Clean principle, see `LICENSE` at repo root); feature-level requirements per spec FR-010–FR-012; asset sourcing rules in research.md R8; scope bounds per spec FR-002/FR-005 and spec assumptions.
+**Constraints**: Project-wide rules per the constitution (Apache-2.0 Clean principle, see `LICENSE` at repo root); feature-level requirements per spec FR-010–FR-012; asset sourcing rules in research.md R8; scope bounds per spec FR-002 and spec assumptions (FR-005 trait/combo scope **[DEFERRED — trait-system]** per the 2026-12-26 rescope).
 
-**Scale/Scope**: Per spec FR-002, FR-005 and spec assumptions; trait definitions and tunables in research.md R6 and [data-model.md](./data-model.md). Solo learning project — no timeline, no adoption targets (spec assumptions).
+**Scale/Scope**: Per spec FR-002 and spec assumptions; combat tunables in research.md R6/R10 and [data-model.md](./data-model.md) — basic-attack-only output (enemy HP/damage tuned so the slice is winnable without the deferred trait system). Solo learning project — no timeline, no adoption targets (spec assumptions).
 
 ## Constitution Check
 
@@ -96,21 +98,21 @@ src/
 │   ├── player.ts        # Player entity + movement/attack state machines
 │   ├── enemy.ts         # Enemy entity + behavior state machine (idle/patrol/chase/attack/stagger/defeated)
 │   ├── combat.ts        # Hit detection, damage, just-attack chain windows
-│   ├── combo.ts         # Combo tracker + trait stacking rules (pure functions, unit-tested)
-│   └── traits.ts        # Data-driven effect-trait definitions (trait set TBD by research task T019 in tasks.md; earlier ember/frost/gale names INVALID 2026-12-26)
+│   ├── combo.ts         # ⏸️ DEFERRED (trait-system, 2026-12-26) — combo tracker + trait stacking rules; returns with the trait system (design source: suspended trait-system assessment, Option B)
+│   └── traits.ts        # ⏸️ DEFERRED (trait-system, 2026-12-26) — data-driven effect-trait definitions; returns with the trait system (earlier ember/frost/gale names INVALID 2026-12-26)
 ├── world/
 │   └── environment.ts   # Single handcrafted scene: bounds, spawn point, enemy placements, objective zone
 ├── ui/
-│   ├── hud.ts           # Health, combo/trait display, objective status
+│   ├── hud.ts           # Health, objective status (combo/trait display ⏸️ DEFERRED with the trait system)
 │   ├── screens.ts       # Win/lose/restart, pause, reconnect prompt
 │   └── telemetry.ts     # Frame-time sampling + overlay/log (contracts/telemetry.md)
 tests/
-├── unit/                # Vitest: combo math, damage, state machines, deadzone/mapping
+├── unit/                # Vitest: damage/hit detection, chain windows, state machines, deadzone/mapping (trait stacking math ⏸️ deferred)
 └── e2e/                 # Playwright: launch, unsupported-platform message, interactive smoke
 assets/                  # .glb models, textures, audio — every file Apache-2.0-clean (research.md R8)
 ```
 
-**Structure Decision**: Single frontend project (template Option 1 variant, adapted to a game). No backend, no mobile, no monorepo — the entire slice is a static site. Pure game logic (combo, combat math, state machines) is kept in `src/game/` and `src/core/` as browser-independent modules so Vitest can test them without a GPU or DOM; rendering and input are thin adapters around three.js and browser APIs. This separation is what makes the combat-feel risk (SC-004) iterable: logic is unit-tested, feel is playtested.
+**Structure Decision**: Single frontend project (template Option 1 variant, adapted to a game). No backend, no mobile, no monorepo — the entire slice is a static site. Pure game logic (combat math, state machines; combo/trait logic ⏸️ deferred with the trait system) is kept in `src/game/` and `src/core/` as browser-independent modules so Vitest can test them without a GPU or DOM; rendering and input are thin adapters around three.js and browser APIs. This separation is what makes the combat-feel risk (SC-004) iterable: logic is unit-tested, feel is playtested.
 
 ## Complexity Tracking
 

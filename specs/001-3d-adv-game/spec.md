@@ -4,7 +4,9 @@
 
 **Created**: 2026-12-26
 
-**Status**: Draft
+**Status**: Draft — rescoped 2026-12-26 (trait system deferred; see Rescope note below)
+
+**Rescope note (2026-12-26)**: The effect-trait/combo system (FR-005, US2 scenario 3, the Effect trait key entity) is **DEFERRED, not deleted**. The dedicated trait-system assessment (`.specify/assessments/trait-system/`) is **SUSPENDED** (see the suspension record in its `research.md` and the addendum in its `decision.md`): the owner accepted that the confirmed MVP (US1, Phases 1–3) does not depend on the trait system. This slice's combat is therefore completable with a **basic attack only** — the player can defeat enemies without any effect-trait/combo system. Traceability for the future re-attachment: the suspended assessment stands as the design source, and its recorded recommendation is **Option B — Primer & Compound States** (see `.specify/assessments/trait-system/decision.md`). Deferred items below are marked **[DEFERRED — trait-system]** and must be re-attached from that assessment, not redesigned from scratch, when the suspension is lifted.
 
 **Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). The requirements below are the authoritative feature-level statement; the decision record is provenance (point-in-time, see constitution Single Source of Truth principle).
 
@@ -27,17 +29,17 @@ A player on a Linux PC opens the game in a Chromium-based browser and is playing
 
 ### User Story 2 - Fight enemies with controller-driven action combat (Priority: P1)
 
-A player uses an Xbox controller to move the character through the environment, attack enemies with simple action combat — just-attack timing, positioning, and dodge/flight movement inspired by PSO2 pre-New Genesis — and defeat them. Combat includes a combo system that rewards stacking different effect traits (from characters, weapons, or attack types) within a single combo, inspired by the combo depth of Genshin Impact without copying its specific elemental reaction system.
+A player uses an Xbox controller to move the character through the environment, attack enemies with simple action combat — just-attack timing, positioning, and dodge/flight movement inspired by PSO2 pre-New Genesis — and defeat them. **Rescope (2026-12-26)**: this slice's combat is completable with a basic attack only; the combo system that rewards stacking different effect traits (from characters, weapons, or attack types) within a single combo is **[DEFERRED — trait-system]** (see the Rescope note above; future design source: the suspended trait-system assessment, Option B — Primer & Compound States).
 
 **Why this priority**: Combat feel in a browser is the slice's core open risk (input latency, camera, hit feedback). The slice exists to prove controller-driven combat is playable; without it there is no game.
 
-**Independent Test**: Can be fully tested by playing a combat encounter with an Xbox controller — moving, attacking, and defeating at least one enemy — and delivers the core "action adventure" experience.
+**Independent Test**: Can be fully tested by playing a combat encounter with an Xbox controller — moving, attacking with the basic attack, and defeating at least one enemy — and delivers the core "action adventure" experience.
 
 **Acceptance Scenarios**:
 
 1. **Given** the player is in the environment near an enemy, **When** the player moves and attacks using the Xbox controller, **Then** the character responds to input and hits register on the enemy.
 2. **Given** an enemy has taken enough damage, **When** the final hit lands, **Then** the enemy is defeated and the player receives clear feedback.
-3. **Given** the player is engaging enemies, **When** attacks applying different effect traits are chained in a single combo, **Then** the effects stack or amplify beyond what repeating a single trait produces.
+3. **[DEFERRED — trait-system]** Given the player is engaging enemies, **When** attacks applying different effect traits are chained in a single combo, **Then** the effects stack or amplify beyond what repeating a single trait produces. — Deferred with FR-005; not part of this slice's acceptance. Re-attach from the suspended trait-system assessment (Option B — Primer & Compound States) when the trait system resumes.
 
 ---
 
@@ -88,7 +90,7 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 - **FR-002**: System MUST present exactly one compact, handcrafted 3D environment with clear world bounds; no open-world streaming or additional towns.
 - **FR-003**: System MUST provide real-time single-player action combat: character movement (including dodge/flight positioning options inspired by PSO2 pre-New Genesis), attacking, enemy damage, and enemy defeat.
 - **FR-004**: System MUST support Xbox controller input for movement, camera, and combat actions.
-- **FR-005**: System MUST include a combo system that encourages stacking effects applied by different traits of characters, weapons, or attack types: chaining attacks with distinct traits in one combo MUST produce a stacked or amplified effect beyond repeating a single trait. The specific traits, effects, and stacking rules are game-design decisions deferred to the planning phase.
+- **FR-005**: **[DEFERRED — trait-system]** System MUST include a combo system that encourages stacking effects applied by different traits of characters, weapons, or attack types: chaining attacks with distinct traits in one combo MUST produce a stacked or amplified effect beyond repeating a single trait. **Deferred (2026-12-26)**: not required for this slice — combat is completable with a basic attack only. The specific traits, effects, and stacking rules are game-design decisions whose future design source is the suspended trait-system assessment (`.specify/assessments/trait-system/`; recorded recommendation: Option B — Primer & Compound States). Re-attach from that assessment when the suspension is lifted; do not redesign from scratch.
 - **FR-006**: System MUST render at 720p resolution with anti-aliasing off, targeting 45 fps on Intel Iris-class integrated graphics.
 - **FR-007**: System MUST provide a complete adventure loop: start, objective, win state, lose state, and restart.
 - **FR-008**: System MUST present a 3DS/JRPG-style art direction (Xenoblade Chronicles I, Bravely Default inspiration).
@@ -102,16 +104,16 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 - **Player character**: The player-controlled avatar; key attributes: position, health, movement state, attack state.
 - **Enemy**: Hostile entities in the environment; key attributes: health, behavior state, defeated condition; relationship: damaged by player attacks.
 - **Environment**: The single handcrafted 3D scene; key attributes: world bounds, spawn point, enemy placement.
-- **Effect trait**: A distinct effect applied by an attack, sourced from a character, weapon, or attack type; key attributes: trait type, stack count; relationship: different traits chained in one combo produce stacked or amplified outcomes on enemies.
+- **Effect trait**: **[DEFERRED — trait-system]** A distinct effect applied by an attack, sourced from a character, weapon, or attack type; key attributes: trait type, stack count; relationship: different traits chained in one combo produce stacked or amplified outcomes on enemies. Deferred with FR-005 (2026-12-26); future design source: the suspended trait-system assessment (Option B — Primer & Compound States).
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: A player on Linux can open the game in a Chromium-based browser and reach interactive gameplay with no installation step.
-- **SC-002**: On Intel Iris-class integrated graphics, gameplay sustains 45 fps at 720p with anti-aliasing off during combat.
+- **SC-002**: On Intel Iris-class integrated graphics, gameplay sustains 45 fps at 720p with anti-aliasing off during combat. **Rescope (2026-12-26)**: performance validation is measured on basic-attack combat and is **no longer gated on trait VFX** — the deferred trait system's apply/trigger/react VFX are out of this slice's performance scope and will be budgeted when the trait system resumes.
 - **SC-003**: A player using only an Xbox controller can move, attack, defeat enemies, and complete the full adventure loop (start → win/lose → restart) in a single sitting.
-- **SC-004**: The builder assesses controller-driven combat feel (input responsiveness, camera, hit feedback) as playable, resolving the slice's core open risk.
+- **SC-004**: The builder assesses controller-driven combat feel (input responsiveness, camera, hit feedback) as playable **with the basic attack**, resolving the slice's core open risk. Trait/combo depth is explicitly out of this assessment while FR-005 is deferred.
 - **SC-005**: The released slice satisfies the constitution's Apache-2.0 Clean principle and FR-011 (zero monetization), verified at release.
 
 ## Assumptions
@@ -123,5 +125,6 @@ A player can finish the slice in one sitting: start, pursue a simple objective, 
 - The full open-world ambition (3+ towns, world streaming, large content volume) is deferred beyond this slice and is not part of this specification.
 - This is a solo learning project with no timeline and no formal adoption/engagement targets; success is technical validation plus builder learning.
 - AI-toolled asset sourcing follows [research.md R8](./research.md) (resolved 2026-12-26) and the constitution's Apache-2.0 Clean principle.
-- Specific combat tuning (damage numbers, enemy counts, objective details) and the combo system's detailed rules (which traits exist, stacking math, presentation) are left to game design in the planning phase; this spec defines capabilities, not content volume.
-- The combo system's trait set is deliberately kept small in this slice (two or three distinct traits) — enough to prove the stacking concept without growing the combat design surface, which is already the slice's core risk (SC-004).
+- Specific combat tuning (damage numbers, enemy counts, objective details) is left to game design in the planning phase; this spec defines capabilities, not content volume. **Rescope (2026-12-26)**: enemy HP/damage tuning must assume **basic-attack-only output** so the slice is winnable without the deferred trait system.
+- **[DEFERRED — trait-system]** The combo system's detailed rules (which traits exist, stacking math, presentation) are deferred with FR-005; future design source: the suspended trait-system assessment (`.specify/assessments/trait-system/`, Option B — Primer & Compound States).
+- **[DEFERRED — trait-system]** The combo system's trait set was deliberately kept small (two or three distinct traits) — enough to prove the stacking concept without growing the combat design surface. This assumption is deferred with FR-005 and revisited when the trait system resumes.
