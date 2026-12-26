@@ -102,15 +102,15 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 ## R9. Performance strategy for the reference hardware target (SC-002)
 
 **Decision**:
-- Fixed internal render resolution 1280×720, CSS-upscaled to the window; `antialias: false`; pixel ratio capped at 1.
+- Fixed internal render resolution and antialiasing per spec FR-005 (authoritative home for these values); CSS-upscaled to the window; pixel ratio capped at 1.
 - Low-poly placeholder geometry, merged/instanced where trivial; no real-time shadow maps.
 - On-screen frame-time telemetry (see contracts/telemetry.md) to record evidence on the target hardware.
-- Environment note: Chromium on Linux may default to conservative/software rendering; users may need Vulkan flags (`--enable-vulkan`, ANGLE-Vulkan) for full acceleration on the reference hardware (spec FR-005). Document in quickstart; record results as evidence, not blockers (spec edge case).
+- Environment note: Chromium on Linux may default to conservative/software rendering; users may need Vulkan flags (`--enable-vulkan`, ANGLE-Vulkan) for full acceleration on the reference hardware (spec FR-005). Document in quickstart; scope and failure handling per the spec's frame-rate edge case (spec.md Edge Cases).
 
-**Rationale**: Every choice targets the fragment/draw-call budget of the reference hardware defined in spec FR-005; the spec explicitly treats below-target results on lower-end hardware as evidence, not blockers.
+**Rationale**: Every choice targets the fragment/draw-call budget of the reference hardware defined in spec FR-005; scope and failure handling for below-target results are owned by the spec's frame-rate edge case (spec.md Edge Cases).
 
 **Alternatives considered**:
-- **Dynamic resolution scaling**: adds complexity and undermines the fixed 720p evidence target; rejected for the slice.
+- **Dynamic resolution scaling**: adds complexity and undermines the fixed-resolution evidence target per spec FR-005; rejected for the slice.
 - **WebGL2 instead of WebGPU**: rejected — FR-001 mandates WebGPU.
 
 ---

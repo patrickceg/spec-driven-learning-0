@@ -35,7 +35,7 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 
 **Acceptance Scenarios**:
 
-1. **Given** the player is in the arena near the placeholder enemy, **When** the player moves and presses the attack button on the Xbox controller, **Then** the character responds to input and hits register on the enemy with the hit-react feedback defined in [data-model.md §2](./data-model.md).
+1. **Given** the player is in the arena near the placeholder enemy, **When** the player moves and presses the attack button on the Xbox controller, **Then** the character responds to input and hits register on the enemy with the hit feedback defined in [data-model.md §2](./data-model.md).
 2. **Given** the placeholder enemy has taken enough damage, **When** the final hit lands, **Then** the enemy is defeated, shows the defeat feedback defined in [data-model.md §2](./data-model.md), and stops acting.
 
 ---
@@ -45,7 +45,7 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 - What happens when the browser lacks WebGPU or is not Chromium on Linux? → A clear requirements message is shown (US1, scenario 2); other browsers and platforms are out of support scope.
 - How does the game handle a controller disconnecting mid-encounter? → A reconnect prompt is shown; the encounter cannot continue without a controller (no keyboard/mouse fallback in this slice — see Out of scope).
 - What happens when no controller is connected? → A connect-controller prompt is shown; the game still reaches the playing state so the launch path (US1) is testable without a pad.
-- What happens when the player's hardware cannot sustain the target frame rate? → The game remains usable at reduced smoothness; the target per FR-005/SC-002 applies to the stated baseline hardware, and lower-end results are recorded as evidence, not blockers.
+- What happens when the player's hardware cannot sustain the target frame rate? → The game remains usable at reduced smoothness. **Scope and failure policy (authoritative home for this topic, per constitution Principle II):** SC-002 applies only to the reference hardware defined in FR-005; hardware weaker than the reference platform is out of scope for this slice (the reference platform is already low-end by 2026 gaming standards). A below-target result on the reference hardware is flagged as an issue/defect to be worked on — it is not waived as "evidence, not blockers".
 - What happens when an AI-toolled asset's license is incompatible? → The asset is not used (constitution Apache-2.0 Clean principle; sourcing rules in [research.md](./research.md)).
 
 ## Requirements *(mandatory)*
@@ -65,7 +65,7 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 ### Key Entities *(include if feature involves data)*
 
 - **Player character**: The player-controlled avatar; key attributes: position, facing, movement state, attack state.
-- **Placeholder enemy**: A passive target in the arena; key attributes: position, health, behavior state (idle / hit-react / defeated).
+- **Placeholder enemy**: A passive target in the arena; key attributes: position, health, behavior state (see [data-model.md §2](./data-model.md)).
 - **Arena**: The minimal bounded 3D space for the encounter; key attributes: bounds, spawn point, enemy placement.
 - **Game state**: The minimal run state; key attribute: state (loading / playing).
 

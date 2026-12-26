@@ -2,8 +2,6 @@
 
 **Branch**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
 
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
-
 ## Summary
 
 Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, and architecture constraints by this plan's Technical Context — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md`; this plan does not restate it.
@@ -93,7 +91,7 @@ src/
 │   └── renderer.ts      # three.js WebGPURenderer setup per research.md R9
 ├── game/
 │   ├── player.ts        # Player entity + movement/attack state machines (data-model.md §1)
-│   ├── enemy.ts         # Placeholder enemy + hit-react/defeated states (data-model.md §2)
+│   ├── enemy.ts         # Placeholder enemy + defeated state (data-model.md §2)
 │   └── combat.ts        # Hit detection, damage application (data-model.md §1–2)
 ├── world/
 │   └── arena.ts         # Minimal placeholder arena: bounds, spawn point, enemy placement (data-model.md §3)

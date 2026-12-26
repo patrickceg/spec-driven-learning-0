@@ -1,6 +1,6 @@
 # Contract: Performance Telemetry
 
-**Feature**: `001-3d-adv-game` | **Implements**: SC-002 measurement; spec edge case (below-target hardware results recorded as evidence) | **Module**: `src/ui/telemetry.ts`
+**Feature**: `001-3d-adv-game` | **Implements**: SC-002 measurement; spec edge case (frame-rate scope and failure policy) | **Module**: `src/ui/telemetry.ts`
 
 This contract defines how frame-rate evidence is produced, displayed, and recorded, so the SC-002 target (values owned by spec FR-005/SC-002) can be validated and reported consistently.
 
@@ -19,7 +19,7 @@ Toggleable overlay (key: F3; gamepad: LS+RS click together) showing:
 | Current fps | `1000 / avg frame ms` over the rolling window |
 | 1% low fps | Fps at the 99th-percentile frame time (worst 1%) |
 | Avg frame ms | Mean frame time over the window |
-| Render resolution | Confirm `1280×720`, pixel ratio 1, AA off |
+| Render resolution / AA | Confirm values per spec FR-005; pixel ratio per research.md R9 |
 | Renderer backend | Confirm WebGPU (not a fallback) |
 | Draw calls / triangles | From `renderer.info` — budget indicators for the reference hardware (spec FR-005) |
 
@@ -36,12 +36,12 @@ Browser flags used: (e.g. --enable-vulkan / ANGLE-Vulkan, or "none")
 Scene: (e.g. "basic-attack encounter with the placeholder enemy")
 Duration sampled:
 Avg fps / 1% low fps:
-Resolution / AA: 1280x720 / off
+Resolution / AA: (values per spec FR-005)
 Notes: (free text)
 ```
 
 Contract points:
-- Results below the SC-002 target on the reference hardware are **evidence, not blockers** (spec edge case) — record them honestly in the session note.
+- Scope and failure handling for below-target results are owned by the spec's frame-rate edge case (spec.md Edge Cases; SC-002) — record all results honestly in the session note.
 - The overlay and sampling code must not alter game behavior; it is observational only.
 - Evidence records are committed under `docs/performance/` (created at implementation time) so SC-002 validation is auditable.
 

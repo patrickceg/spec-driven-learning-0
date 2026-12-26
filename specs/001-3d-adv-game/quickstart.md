@@ -45,7 +45,7 @@ Run each scenario manually in Chromium on Linux unless marked automated.
 |---|---|---|---|
 | V1 | Instant launch, no install (US1 S1; SC-001) | Open the dev/prod URL in Chromium on Linux | Interactive gameplay within moments; nothing installed |
 | V2 | Unsupported-platform message (US1 S2; FR-006) | Open the URL (a) in Firefox on Linux, (b) in Chromium on Windows, (c) in Chromium on Linux with WebGPU disabled | Clear requirements message (Chromium + Linux + WebGPU) in all three cases; no broken/blank render. Partially automated via e2e |
-| V3 | Controller basic-attack encounter (US2 S1–S2; FR-003, FR-004; SC-003) | With an Xbox controller: move near the placeholder enemy, attack with the basic attack, defeat it | Character responds to input; hits register with the hit-react feedback defined in data-model.md §2; enemy defeat shows the defeat feedback defined there and the enemy stops acting |
+| V3 | Controller basic-attack encounter (US2 S1–S2; FR-003, FR-004; SC-003) | With an Xbox controller: move near the placeholder enemy, attack with the basic attack, defeat it | Character responds to input; hits register with the hit feedback defined in data-model.md §2; enemy defeat shows the defeat feedback defined there and the enemy stops acting |
 | V4 | Controller disconnect (spec edge case; FR-004) | Mid-encounter, unplug the controller | Reconnect prompt shown; encounter cannot continue; input resumes on reconnect |
 | V5 | No controller connected (spec edge case) | Open the URL with no controller connected | Connect-controller prompt shown; game still reaches the playing state (launch path testable without a pad) |
 
@@ -57,7 +57,7 @@ Target values are owned by spec FR-005/SC-002 (see [spec.md](./spec.md)); the pr
 2. Enter the encounter; toggle the telemetry overlay (F3, or LS+RS click together) — see contracts/telemetry.md §2.
 3. Sample at least 60 seconds of active encounter play (moving and attacking); note avg fps and 1% low fps.
 4. Record the evidence record exactly per contracts/telemetry.md §3 and commit it under `docs/performance/`.
-5. Below-target results on lower-end hardware are recorded as evidence, not blockers (spec edge case); below-target on the reference hardware is a finding to drive optimization, reported honestly.
+5. Scope and failure handling for below-target results are owned by the spec's frame-rate edge case (spec.md Edge Cases; FR-005/SC-002) — follow it and record all results honestly in the evidence record.
 
 ## 6. Release checklist (SC-004)
 
