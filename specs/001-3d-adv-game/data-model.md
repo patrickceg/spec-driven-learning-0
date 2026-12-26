@@ -66,11 +66,13 @@ The single handcrafted 3D scene (spec: Key Entities; FR-002).
 
 ## 4. EffectTrait
 
+> ⚠️ **INVALID NAMES (2026-12-26)**: the trait names `ember` / `frost` / `gale` proposed below are **invalid** — rejected as too derivative of Genshin Impact. The trait identities, count, sources, effects, and stacking rules are being redesigned from a game-design perspective via the dedicated research task T019 in [tasks.md](./tasks.md). Do not implement the names below; treat this section's concrete values as provisional until that research lands.
+
 A distinct effect applied by an attack, sourced from a character, weapon, or attack type (spec: Key Entities; FR-005).
 
 | Field | Type | Notes / validation |
 |---|---|---|
-| `id` | `string` | `ember \| frost \| gale` (slice set — 3 traits, per spec assumption) |
+| `id` | `string` | ~~`ember \| frost \| gale`~~ **INVALID (2026-12-26)** — trait set TBD by research task T019 (tasks.md); spec assumption allows 2–3 distinct traits |
 | `displayName` | `string` | UI/HUD label |
 | `sourceType` | `enum` | `character \| weapon \| attackType` |
 | `baseEffect` | `enum` | `burn (DoT) \| slow \| launch` |
@@ -96,7 +98,7 @@ Tracks the player's chained attacks and computes trait stacking outcomes (FR-005
 **Stacking rules** (pure functions in `src/game/combo.ts`, unit-tested):
 1. **Distinct-trait amplification**: potency multiplier = `1 + 0.25 × (distinctTraits − 1)` — chaining different traits amplifies beyond any single-trait repeat (FR-005 MUST).
 2. **Same-trait diminishing returns**: the *n*-th stack of one trait has potency `base × 0.5^(n−1)` *(tunable)* — repeating a single trait never matches chaining distinct traits.
-3. **Resonance bonus**: at 3 distinct traits in one combo, a one-time bonus burst effect triggers per combo *(tunable; may be cut if tuning shows it overcomplicates the slice)*.
+3. **Resonance bonus**: at 3 distinct traits in one combo, a one-time bonus burst effect triggers per combo *(tunable; may be cut if tuning shows it overcomplicates the slice)* — **PROVISIONAL (2026-12-26)**: existence and shape of this rule TBD by research task T019 (tasks.md).
 4. Combo resets (all fields cleared) when `windowRemaining` reaches 0 or on player defeat/restart.
 
 ## 6. GameState (adventure loop)
@@ -106,7 +108,7 @@ The complete-loop state machine (FR-007; US4).
 | Field | Type | Notes |
 |---|---|---|
 | `state` | `enum` | `loading \| playing \| paused \| win \| lose` |
-| `objective` | `{ description: string; isComplete: boolean }` | Objective content is a game-design detail deferred to implementation; `isComplete` derived from enemy defeats / objective zone |
+| `objective` | `{ description: string; isComplete: boolean }` | **Decision (2026-12-26)**: objective = defeat all placed enemies; `isComplete` derived from enemy-defeated events (implemented in tasks.md T038). `Environment.objectiveZone` remains optional/unused unless the design changes |
 | `runStats` | `{ elapsedTime: number; enemiesDefeated: number; maxCombo: number }` | Reset on restart; surfaced on win/lose screens |
 
 **State transitions**:

@@ -97,7 +97,7 @@ src/
 │   ├── enemy.ts         # Enemy entity + behavior state machine (idle/patrol/chase/attack/stagger/defeated)
 │   ├── combat.ts        # Hit detection, damage, just-attack chain windows
 │   ├── combo.ts         # Combo tracker + trait stacking rules (pure functions, unit-tested)
-│   └── traits.ts        # Data-driven effect-trait definitions (ember/frost/gale)
+│   └── traits.ts        # Data-driven effect-trait definitions (trait set TBD by research task T019 in tasks.md; earlier ember/frost/gale names INVALID 2026-12-26)
 ├── world/
 │   └── environment.ts   # Single handcrafted scene: bounds, spawn point, enemy placements, objective zone
 ├── ui/

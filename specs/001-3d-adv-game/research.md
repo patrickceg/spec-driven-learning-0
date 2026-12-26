@@ -65,17 +65,19 @@ This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Con
 
 ## R6. Combo / effect-trait system design (resolves FR-005's deferred rules)
 
+> ⚠️ **SUPERSEDED IN PART (2026-12-26)**: the proposed trait names `ember` / `frost` / `gale` below are **invalid** — rejected as too derivative of Genshin Impact. The trait identities, count, sources, effects, and stacking rules (including the resonance bonus) are being redesigned from a game-design perspective via the dedicated research task T019 in [tasks.md](./tasks.md). The stacking-rule structure (distinct-trait amplification vs. same-trait diminishing returns) remains the proposed default but is provisional until that research lands. Do not implement the names below.
+
 **Decision**: Data-driven trait definitions plus a combo tracker with an explicit stacking rule. Proposed default ruleset (initial values, tunable during implementation):
 
-- **Trait set (3 distinct traits, per spec assumption)**:
-  - `ember` — sourced from heavy attack type; effect: burn (damage over time).
-  - `frost` — sourced from weapon; effect: slow (movement/attack speed reduction).
-  - `gale` — sourced from air attack type; effect: launch/knock-up.
+- **Trait set (3 distinct traits, per spec assumption)** — **NAMES INVALID (2026-12-26), set TBD by research task T019**:
+  - ~~`ember`~~ — sourced from heavy attack type; effect: burn (damage over time).
+  - ~~`frost`~~ — sourced from weapon; effect: slow (movement/attack speed reduction).
+  - ~~`gale`~~ — sourced from air attack type; effect: launch/knock-up.
 - **Combo tracker**: records the trait sequence of hits within a combo window (timer resets on each hit; combo ends when the window expires).
 - **Stacking rule (proposed default)**:
   - Each **distinct** trait in the current combo amplifies all trait effects: potency multiplier = `1 + 0.25 × (distinctTraits − 1)`.
   - Repeating the **same** trait adds stacks at diminishing returns: stack *n* potency = base × `0.5^(n−1)` (second stack half, third quarter, …) — repeating one trait never matches chaining distinct traits (FR-005 requirement).
-  - At 3 distinct traits, a bonus "resonance" burst effect triggers once per combo.
+  - At 3 distinct traits, a bonus "resonance" burst effect triggers once per combo. **(PROVISIONAL 2026-12-26 — existence/shape TBD by research task T019)**
 - Just-attack timing (PSO2 inspiration): attack input buffered during the active/recovery frames of the current attack chains into the next combo step if pressed within the chain window.
 
 **Rationale**: Keeps the design surface small (3 traits) while provably satisfying FR-005 ("stacked or amplified beyond repeating a single trait"); data-driven definitions let tuning happen without code changes; pure functions for the math make it unit-testable (R4).
