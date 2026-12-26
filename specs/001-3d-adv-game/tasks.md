@@ -24,11 +24,11 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 **Purpose**: Project initialization and basic structure. The repository currently has no `src/` or `package.json` — this phase creates them.
 
-- [ ] T001 Create project structure per plan.md Project Structure: `src/{core,platform,input,render,game,world,ui}/`, `tests/{unit,e2e}/`, `assets/`, `docs/performance/`
-- [ ] T002 Initialize `package.json` with TypeScript (strict mode), three.js (`WebGPURenderer` line per research.md R1), Vite, Vitest, Playwright; record the exact pins in `package.json` + lock file (authoritative home per research.md amendment log)
-- [ ] T003 [P] Configure `tsconfig.json` (strict), `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts` (Chromium channel with GPU flags per research.md R4 and plan.md Testing)
-- [ ] T004 [P] Create `index.html` entry page loading `src/main.ts`, hosting the unsupported-platform message container (plan.md Project Structure)
-- [ ] T005 Verify every dependency is license-compatible with the Apache-2.0 Clean principle (constitution Principle IV; sourcing gate per research.md R7) and record provenance
+- [X] T001 Create project structure per plan.md Project Structure: `src/{core,platform,input,render,game,world,ui}/`, `tests/{unit,e2e}/`, `assets/`, `docs/performance/`
+- [X] T002 Initialize `package.json` with TypeScript (strict mode), three.js (`WebGPURenderer` line per research.md R1), Vite, Vitest, Playwright; record the exact pins in `package.json` + lock file (authoritative home per research.md amendment log)
+- [X] T003 [P] Configure `tsconfig.json` (strict), `vite.config.ts`, `vitest.config.ts`, `playwright.config.ts` (Chromium channel with GPU flags per research.md R4 and plan.md Testing)
+- [X] T004 [P] Create `index.html` entry page loading `src/main.ts`, hosting the unsupported-platform message container (plan.md Project Structure)
+- [X] T005 Verify every dependency is license-compatible with the Apache-2.0 Clean principle (constitution Principle IV; sourcing gate per research.md R7) and record provenance
 
 ---
 
@@ -38,12 +38,12 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 [P] Write failing unit tests for GameState transitions in `tests/unit/state.test.ts` (data-model.md §4, `GameState.state`: enum `loading | playing`; only transition `loading → playing`)
-- [ ] T007 Implement the GameState module in `src/core/state.ts` per data-model.md §4 (`GameState.state`)
-- [ ] T008 [P] Write failing unit tests for the internal event bus in `tests/unit/events.test.ts` (events: hit landed, enemy defeated)
-- [ ] T009 Implement the internal event bus in `src/core/events.ts` (hit landed, enemy defeated)
-- [ ] T010 [P] Write failing unit tests for game-loop stepping in `tests/unit/loop.test.ts` (update before render; input sampled once per frame before the update step per contracts/input-mapping.md §4)
-- [ ] T011 Implement the game loop in `src/core/loop.ts` with injectable update/render functions so it is unit-testable without a GPU or DOM (plan.md Structure Decision)
+- [X] T006 [P] Write failing unit tests for GameState transitions in `tests/unit/state.test.ts` (data-model.md §4, `GameState.state`: enum `loading | playing`; only transition `loading → playing`)
+- [X] T007 Implement the GameState module in `src/core/state.ts` per data-model.md §4 (`GameState.state`)
+- [X] T008 [P] Write failing unit tests for the internal event bus in `tests/unit/events.test.ts` (events: hit landed, enemy defeated)
+- [X] T009 Implement the internal event bus in `src/core/events.ts` (hit landed, enemy defeated)
+- [X] T010 [P] Write failing unit tests for game-loop stepping in `tests/unit/loop.test.ts` (update before render; input sampled once per frame before the update step per contracts/input-mapping.md §4)
+- [X] T011 Implement the game loop in `src/core/loop.ts` with injectable update/render functions so it is unit-testable without a GPU or DOM (plan.md Structure Decision)
 
 **Checkpoint**: Foundation ready — user story implementation can now begin.
 
@@ -57,17 +57,17 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for User Story 1 ⚠️ (write FIRST, confirm FAIL before implementation)
 
-- [ ] T012 [P] [US1] Write failing unit tests for the platform detection checks in `tests/unit/platform-detect.test.ts` (mocked `navigator`; each check — WebGPU, Chromium, Linux — passing and failing independently per contracts/platform-support.md §1 and §4)
-- [ ] T013 [P] [US1] Write failing unit tests for requirements-message rendering in `tests/unit/prompts.test.ts` (safe DOM rendering: `textContent`, no HTML concatenation — plan.md ASVS checkpoint 1.2.1/3.2.2)
-- [ ] T014 [P] [US1] Write failing e2e test for the unsupported platform in `tests/e2e/unsupported-platform.spec.ts` (launch with WebGPU disabled → requirements message visible; contracts/platform-support.md §4)
-- [ ] T015 [P] [US1] Write failing e2e test for the supported launch in `tests/e2e/launch.spec.ts` (game canvas appears and `GameState` reaches `playing`; contracts/platform-support.md §2, §4)
+- [X] T012 [P] [US1] Write failing unit tests for the platform detection checks in `tests/unit/platform-detect.test.ts` (mocked `navigator`; each check — WebGPU, Chromium, Linux — passing and failing independently per contracts/platform-support.md §1 and §4)
+- [X] T013 [P] [US1] Write failing unit tests for requirements-message rendering in `tests/unit/prompts.test.ts` (safe DOM rendering: `textContent`, no HTML concatenation — plan.md ASVS checkpoint 1.2.1/3.2.2)
+- [X] T014 [P] [US1] Write failing e2e test for the unsupported platform in `tests/e2e/unsupported-platform.spec.ts` (launch with WebGPU disabled → requirements message visible; contracts/platform-support.md §4)
+- [X] T015 [P] [US1] Write failing e2e test for the supported launch in `tests/e2e/launch.spec.ts` (game canvas appears and `GameState` reaches `playing`; contracts/platform-support.md §2, §4)
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] Implement the detection gate in `src/platform/detect.ts` per contracts/platform-support.md §1 (checks in order: WebGPU `navigator.gpu` + `requestAdapter()` non-null → Chromium via `userAgentData.brands` with UA fallback → Linux via `userAgentData.platform` with UA fallback; no silent WebGL fallback — renderer only created after the gate passes) (depends on T012)
-- [ ] T017 [US1] Implement the requirements message and loading indicator in `src/ui/prompts.ts` with the exact message content per contracts/platform-support.md §3 (states all three requirements regardless of which check failed; visible without input; safe DOM rendering per plan.md ASVS checkpoint) (depends on T013)
-- [ ] T018 [US1] Implement the three.js `WebGPURenderer` setup in `src/render/renderer.ts` (WebGPURenderer + TSL node materials per research.md R1; fixed internal render resolution with anti-aliasing off and pixel ratio capped at 1 per spec FR-005 and research.md R9; CSS-upscaled to window) (depends on T015 failing first)
-- [ ] T019 [US1] Implement the bootstrap in `src/main.ts`: platform detection gate → renderer creation → game loop start → `GameState` transition `loading → playing` (data-model.md §4 `GameState.state`; contracts/platform-support.md §2; detection failures logged to console per contracts/platform-support.md §3) (depends on T016, T017, T018)
+- [X] T016 [US1] Implement the detection gate in `src/platform/detect.ts` per contracts/platform-support.md §1 (checks in order: WebGPU `navigator.gpu` + `requestAdapter()` non-null → Chromium via `userAgentData.brands` with UA fallback → Linux via `userAgentData.platform` with UA fallback; no silent WebGL fallback — renderer only created after the gate passes) (depends on T012)
+- [X] T017 [US1] Implement the requirements message and loading indicator in `src/ui/prompts.ts` with the exact message content per contracts/platform-support.md §3 (states all three requirements regardless of which check failed; visible without input; safe DOM rendering per plan.md ASVS checkpoint) (depends on T013)
+- [X] T018 [US1] Implement the three.js `WebGPURenderer` setup in `src/render/renderer.ts` (WebGPURenderer + TSL node materials per research.md R1; fixed internal render resolution with anti-aliasing off and pixel ratio capped at 1 per spec FR-005 and research.md R9; CSS-upscaled to window) (depends on T015 failing first)
+- [X] T019 [US1] Implement the bootstrap in `src/main.ts`: platform detection gate → renderer creation → game loop start → `GameState` transition `loading → playing` (data-model.md §4 `GameState.state`; contracts/platform-support.md §2; detection failures logged to console per contracts/platform-support.md §3) (depends on T016, T017, T018)
 
 **Checkpoint**: At this point, User Story 1 is fully functional and testable independently — the game launches in Chromium on Linux and shows the requirements message elsewhere (quickstart.md V1, V2; SC-001).
 
