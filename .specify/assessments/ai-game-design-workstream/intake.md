@@ -94,6 +94,42 @@ Context: given in response to the visual-handoff tension (visual format requirem
 
 Owner directives recorded 2026-12-26: (1) research extended with an objective-metrics catalog (`research.md`, objective metrics catalog); (2) the 75/25 success-weighting item deleted from this file (former clarification 6 block and the First-Glance Unknowns success-criteria line — numbering gap at 6 is intentional) and from `research.md` (prior versions recoverable in git history, commits 6a83097 and 2a794a9), with replacement validation-check possibilities proposed in `research.md` (candidate validation checks); (3) artifact handoff to the spec kit is allowed to fail completely when a license issue blocks it — an accepted outcome, not a defect.
 
+**Follow-up clarification 16 (2026-12-26, quoted):**
+
+> "The workflow is responsible to create an artifact that it knows speckit can ingest properly."
+
+Context: resolves the define-stage open question on handoff artifact responsibility — the game design workstream itself owns producing an artifact that `/speckit-specify` or `/speckit-assess-intake` can ingest. The concrete artifact format is delegated to the workstream (a solution-space decision for the shape/plan stages), so it is no longer an open problem-definition question. Recorded in `problem.md` (Goals amended; Open Questions item removed).
+
+**Follow-up clarification 17 (2026-12-26, quoted):**
+
+> "Validation of the hypothesized target segment - is invalid: we don't need anyone to consume this workstream since this is a learning project"
+
+Context: owner ruling that no external consumer segment needs to be validated or targeted — the repository author is the sole user and consumer of the workstream's outputs. The beginner-developer segment hypothesis from clarification 10 is dropped as a target (it remains recorded there as history). Recorded in `problem.md` (Users section amended; target-segment open question removed).
+
+**Follow-up clarification 18 (2026-12-26, quoted):**
+
+> "the workflow should have some component (skill, agent, tool, etc) that has a list of objective metrics it could choose to apply. If none apply, the AI judge can state it does not have enough criteria it can judge to make an assessment."
+
+Context: resolves the define-stage open question on metric sufficiency and ownership — the workflow itself owns a component holding a list of objective metrics it may choose to apply (candidate source: the research.md objective metrics catalog); the concrete component type (skill, agent, tool, etc.) is a solution-space decision for the shape/plan stages. Defined failure mode: when no listed metric applies, the AI judge abstains, stating it lacks sufficient criteria, rather than rendering an unsupported verdict. Recorded in `problem.md` (Goals amended; metrics open question removed).
+
+**Follow-up clarification 19 (2026-12-26, quoted):**
+
+> "There will be no conflict resolution. If the AI 'design studio' thinks it is a no-go, I stop and ask them for alternatives."
+
+Context: resolves the define-stage open question on conflict resolution — none exists. An AI NO GO verdict is authoritative: the author halts and requests alternatives from the AI design studio rather than overriding or negotiating the verdict. Recorded in `problem.md` (Goals amended; conflict-resolution open question removed).
+
+**Follow-up clarification 20 (2026-12-26, quoted):**
+
+> "Success basically capability - is if the workstream is able to produce clear artifacts supported by its evaluations that can then be taken into speckit to tryin the game. (Whether it is \"fun\" or not to me the author or anyone is irrelevant. I am just trying to see what will happen.) An outright failure condition would be if the workstream can't decide on anything. For example, it fails if it tells me the trait system is bad, I ask for alternatives, and it goes into a infinite loop of making up alternatives that it then judges are all bad."
+
+Context: resolves the define-stage open question on learning success vs. failure. Success (capability): the workstream produces clear artifacts, supported by its evaluations, that can be taken into the spec kit to try in the game; fun/quality to the author or anyone is irrelevant — the object is observing what happens. Failure: the workstream cannot decide on anything, e.g. an indecision loop (NO GO verdict → author requests alternatives → alternatives judged all bad → repeat indefinitely). Recorded in `problem.md` (Success Metrics amended; open question removed).
+
+**Follow-up clarification 21 (2026-12-26, quoted):**
+
+> "Close the last open question. Mark the research to mention root cause of the Steam Next Fest issue is unknown (because Steam themselves have not publicly given a clear answer), and so is the idea of future AI having game design features."
+
+Context: closes the final define-stage open question (developer-side gates vs. the platform-level Valve problem) as unknown/moot — Valve/Steam has not publicly given a clear root-cause answer for the Next Fest cancellation, and whether future AI tooling will natively include game-design quality features is likewise unknown; for a solo learning project with no external consumers, the market-facing question does not block. Recorded in `problem.md` (Open Questions: none remaining) and `research.md` (Market & Context root-cause note; Gaps & Open Questions list updated).
+
 ## First-Glance Unknowns
 
 - ~~What does "AI-driven workstream" concretely mean here~~ — **deferred to research (2026-12-26)**: implementation-agnostic; any AI-assist mechanism is acceptable as long as it matches the project's constitution (e.g. licensing). One candidate approach seen in podcasts: an "AI game design studio" with many role-specialized agents (map design agent, writer agent, etc.). Mechanism selection is a research-stage question, not an intake blocker.
