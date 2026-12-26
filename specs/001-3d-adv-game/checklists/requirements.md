@@ -31,5 +31,5 @@
 
 ## Notes
 
-- Rescoped 2026-12-26: slice reduced to US1 (launch) + US2 (basic-attack encounter); excluded scope recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md` — not restated in this spec beyond the Out of scope section's references.
+- Rescoped 2026-12-26: slice reduced to US1 (launch) + US2 (basic-attack encounter); excluded scope recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` — not restated in this spec beyond the Out of scope section's references.
 - All items pass; ready for `/speckit-plan` (plan already regenerated for the rescoped slice).

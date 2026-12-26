@@ -4,7 +4,7 @@
 
 ## Summary
 
-Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md`; this plan does not restate it.
+Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md`; this plan does not restate it.
 
 ## Technical Context
 
@@ -33,7 +33,7 @@ Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-0
 **Re-evaluation (2026-12-26, against constitution v1.0.0, post-rescope)** — supersedes all earlier passes:
 
 - **I. Spec-Driven Development**: spec, plan, research, data-model, contracts, quickstart exist for the rescoped slice; tasks.md regenerated for slice 1. Compliant.
-- **II. Single Source of Truth**: the 2026-12-26 rescope is recorded exactly once (point-in-time addendum in `.specify/assessments/3d-adv-game/decision.md`, the constitution's justified exception) and referenced — not restated — from spec.md, this plan, and `specs/roadmap.md`. This plan references authoritative homes rather than restating values. Compliant.
+- **II. Single Source of Truth**: the 2026-12-26 rescope is recorded exactly once (point-in-time addendum in `.specify/assessments/3d-adv-game/decision.md`, the constitution's justified exception) and referenced — not restated — from spec.md and this plan. This plan references authoritative homes rather than restating values. Compliant.
 - **III. Test-First**: tooling named here; test-first task ordering MUST be encoded in tasks.md (every implementation task preceded by its failing-test task). The single documented exception is manual frame-rate validation (SC-002) on reference hardware. Open action for `/speckit-tasks`.
 - **IV. Apache-2.0 Clean**: asset-sourcing gate in research.md R7; release verification in quickstart.md §6. Compliant.
 - **V. Simplicity (YAGNI)**: the rescope itself is a YAGNI application — slice 1 carries only launch + basic encounter; no complexity violations to justify. Compliant.

@@ -95,3 +95,28 @@ version home. The one-shot install script will be re-specified via
 **Procedure note**: appended under the append-only amendment permission added
 to constitution Principle II in version 1.1.0 (2026-12-26); original content
 above unchanged.
+
+---
+
+## Amendment 2026-12-26 — `specs/roadmap.md` deleted (append-only; original content above unchanged)
+
+**What changed**: The `specs/roadmap.md` file referenced above in the Addendum
+("Traceability"), the first Amendment ("Authoritative current source"), and the
+second Amendment ("Authoritative current source") has been deleted. All
+references to it are superseded.
+
+**When/why**: On 2026-12-26 the maintainer determined that `roadmap.md` was
+not a required speckit artifact (it is not in `.specify/templates/` and is not
+referenced by any speckit skill or script) and deleted it, along with all
+references to it in the living documents (`specs/001-3d-adv-game/spec.md`,
+`specs/001-3d-adv-game/plan.md`, `specs/001-3d-adv-game/tasks.md`,
+`specs/001-3d-adv-game/checklists/requirements.md`).
+
+**Authoritative current source**: The rescope decision itself (the Addendum
+above) and `.specify/memory/constitution.md` (version 2.2.0). Slice numbering
+is assigned by `/speckit-specify` at spec creation; no separate roadmap
+document is needed.
+
+**Procedure note**: appended under the append-only amendment permission added
+to constitution Principle II in version 1.1.0 (2026-12-26); original content
+above unchanged.

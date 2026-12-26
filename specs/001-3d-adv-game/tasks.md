@@ -182,4 +182,4 @@
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
 - Task prose references each value's authoritative home (spec.md, plan.md, research.md, data-model.md `Entity.field`, contracts/, quickstart.md, the constitution) instead of restating it; do not restate constraints here beyond what a task adds or narrows
-- Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and tracked in `specs/roadmap.md`; do not reintroduce it here
+- Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md`; do not reintroduce it here

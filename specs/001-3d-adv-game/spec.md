@@ -6,7 +6,7 @@
 
 **Status**: Draft — rescoped 2026-12-26 (slice 1 reduced to launch + basic-attack encounter; see Out of scope)
 
-**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). This slice's scope is defined by the 2026-12-26 rescope addendum in that decision record; slice tracking lives in [specs/roadmap.md](../../roadmap.md). The requirements below are the authoritative feature-level statement for slice 1.
+**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). This slice's scope is defined by the 2026-12-26 rescope addendum in that decision record. The requirements below are the authoritative feature-level statement for slice 1.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,7 +91,7 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 
 ## Out of scope (moved to a future slice — tentatively `specs/003-combat-system`)
 
-The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md); slice tracking lives in [specs/roadmap.md](../../roadmap.md). This slice MUST NOT include:
+The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md). This slice MUST NOT include:
 
 - The full action-combat moveset: dodge/flight positioning, just-attack chain windows, heavy/air attacks, camera control.
 - Enemy AI (chase/attack behavior), player health, and lose states.
