@@ -24,7 +24,7 @@ Deliver an idempotent, self-verifying bash install script (`install.sh` + module
 
 **Constraints**: Idempotency via check-then-install per dependency (FR-002, research R8); per-dependency verification and aggregated reporting with non-zero exit on any required failure (FR-003/FR-004, R8); OS gate (FR-005, R6); fail-fast on unmet script runtime deps (FR-009); no global `set -e` — explicit per-dependency error capture so runs continue past failures (R8); Node.js user-mode install with SHA256 verification against nodejs.org SHASUMS256.txt and current-LTS resolution at run time (FR-010, R1 amendment 2026-12-26); Apache-2.0 Clean (constitution Principle IV); no `eval`, downloads only from official sources (ASVS checkpoint below).
 
-**Scale/Scope**: ~6 dependency groups (Node.js, Vulkan stack, xvfb, Chromium, Playwright Chromium, git presence check); single distro target; solo learning project.
+**Scale/Scope**: Dependency groups (Node.js, Vulkan stack, xvfb, Chromium, Playwright Chromium, git presence check); single distro target; solo learning project.
 
 ## Constitution Check
 

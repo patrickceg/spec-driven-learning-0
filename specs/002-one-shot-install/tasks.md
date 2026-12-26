@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/, quickstart.md
 
-**Tests**: Tests are MANDATORY per constitution Principle III (Test-First, NON-NEGOTIABLE). Every implementation task is preceded by its failing-test task. Documented exceptions: (a) shellcheck/bats-core manual one-time install (README §8); (b) fresh-VM E2E run is manual validation.
+**Tests**: Tests are MANDATORY per constitution Principle III (Test-First, NON-NEGOTIABLE). Every code implementation task is preceded by its failing-test task. Documented exceptions: (a) shellcheck/bats-core manual one-time install (README §8); (b) fresh-VM E2E run is manual validation; (c) README documentation and code comment tasks (T020–T022) are not unit-testable.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 

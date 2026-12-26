@@ -4,10 +4,9 @@
 
 No persistent application data. One entity, from spec.md Key Entities:
 
-- **System Dependency** — name, installation method, verification command,
-  scriptable vs manual. Implemented as one sourced module
-  `scripts/installers/<name>.sh` defining `dep_name`, `required`,
-  `is_installed`, `install`, `verify` (interface:
+- **System Dependency** — name, installation method, verification command.
+  Implemented as one sourced module `scripts/installers/<name>.sh` defining
+  `dep_name`, `required`, `is_installed`, `install`, `verify` (interface:
   [contracts/installer-module.md](./contracts/installer-module.md)).
 
 Authoritative homes (referenced, not restated):

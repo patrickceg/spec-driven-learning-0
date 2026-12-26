@@ -3,7 +3,7 @@
 **Feature**: `002-one-shot-install` | **Date**: 2026-12-26 | **Plan**: [plan.md](./plan.md)
 
 Resolves every NEEDS CLARIFICATION from plan.md Technical Context. The installer
-modules (`scripts/lib/installers/*.sh`) are the reference for *what* the script
+modules (`scripts/installers/*.sh`) are the reference for *what* the script
 installs once implemented; this document owns only *how* each item is installed,
 verified, and tested. GPU flag choices
 remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not restated.
@@ -194,3 +194,10 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
   plan.md Project Structure / Structure Decision. Original R5/R7 text above
   is untouched per constitution Principle II (point-in-time records); their
   `scripts/lib/` paths are historical.
+- **2026-12-26** — **What changed**: this document's header path is updated
+  from `scripts/lib/installers/*.sh` to `scripts/installers/*.sh` to match
+  the third amendment above (YAGNI trim dropped the `scripts/lib/` nesting).
+  The header was previously updated for README references (second amendment)
+  but the path was not corrected. **When**: 2026-12-26. **Why**: the header
+  referenced a stale path after the directory restructure. **Authoritative
+  current source**: plan.md Project Structure / Structure Decision.
