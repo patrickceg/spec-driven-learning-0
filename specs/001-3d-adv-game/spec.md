@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-26
 
-**Status**: Draft — rescoped 2026-12-26 (slice 1 reduced to launch + basic-attack encounter; see Out of scope)
+**Status**: Implemented 2026-12-26 — slice 1 (launch + basic-attack encounter) complete, all 44 tasks done; rescoped 2026-12-26 (slice 1 reduced to launch + basic-attack encounter; see Out of scope)
 
 **Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). This slice's scope is defined by the 2026-12-26 rescope addendum in that decision record. The requirements below are the authoritative feature-level statement for slice 1.
 
