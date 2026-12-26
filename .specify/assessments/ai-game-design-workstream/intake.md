@@ -44,6 +44,30 @@ Add an AI-driven workstream to this repository that handles the non-technical, c
 
 **Repo context at intake time**: Spec Kit project for a browser 3D action-adventure game. `specs/001-3d-adv-game` (slice 1: launch + basic-attack encounter) is implemented and playable; `specs/002-one-shot-install` exists. Prior assessments: `3d-adv-game`, `trait-system` (suspended). Constitution at `.specify/memory/constitution.md`.
 
+**Follow-up clarification 7 (2026-12-26, quoted):**
+
+> "I want the AI workflow to generate as well, but the test for it right now would be if it is also smart enough to judge the trait system."
+
+Generation is in scope from the start, alongside assessment; the trait-system judgment is the current *test* of the workflow, not its sole purpose. (Corrects any assessment-only reading; consistent with the Restated section's "assessment, not just generation".)
+
+**Follow-up clarification 8 (2026-12-26, quoted):**
+
+> "risk accepted: if you check the initial initiation of this project, it is a learning project. Therefore I want to see if the AI can make a judgment and really don't care how well the game performs."
+
+Context: given in response to the research finding "The underlying problem (solo validation) will persist regardless of tooling". The author explicitly accepts the solo-validation risk: this is a learning project (authoritative record: `.specify/assessments/3d-adv-game/intake.md` Q8 "Learning project or serious product attempt? — Learning project"; `3d-adv-game/problem.md` "learning goals suffice for this learning project"), and the object of the experiment is whether the AI can make a judgment — game performance quality is not the success criterion.
+
+**Follow-up clarification 9 (2026-12-26, quoted):**
+
+> "this would be incorrect. You have to 'read between the lines' in gaming news to see that something like this is a problem. https://store.steampowered.com/news/group/4145017/view/696530069632320391 'An update on February 2027 Next Fest' - 'We're canceling this edition to give us time to make improvements for future Next Fest'. The previous next fest was flooded with low quality AI generated games, and while bad actors making spam will always exist, the games could have been made slightly better if there was a game design quality gate."
+
+Context: given in response to the research finding "No observed market demand for this specific mechanism was found". The author cites Valve's cancellation of the February 2027 Steam Next Fest (user-provided URL, host store.steampowered.com — not fetched per URL Trust Policy, host not on allowlist) as industry signal that low-quality AI-generated games are a real market problem that a game design quality gate could partially address. Corroboration via web search recorded in `research.md` amendment 3.
+
+**Follow-up clarification 10 (2026-12-26, quoted):**
+
+> "We don't care about the bad actors, but there are beginners who would want their game to be decent and have AI assist them, rather than be considered 'slop'."
+
+This refines the target user segment for the workstream: well-meaning beginner developers who use AI tools and want design assistance to reach a decent quality bar — not spammers/bad actors (who the author accepts will persist regardless). The author also supplied the contents of the Valve Next Fest announcement page (follow-up clarification 9's URL) directly in conversation, with the instruction that it should NOT be placed verbatim in the repository; a paraphrased summary and its evidence-quality implications are recorded in `research.md` amendment 4.
+
 ## First-Glance Unknowns
 
 - ~~What does "AI-driven workstream" concretely mean here~~ — **deferred to research (2026-12-26)**: implementation-agnostic; any AI-assist mechanism is acceptable as long as it matches the project's constitution (e.g. licensing). One candidate approach seen in podcasts: an "AI game design studio" with many role-specialized agents (map design agent, writer agent, etc.). Mechanism selection is a research-stage question, not an intake blocker.

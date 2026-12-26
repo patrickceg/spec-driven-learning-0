@@ -6,6 +6,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Items not to be checked in due to license
+license-encumbered/
+
 # Node.js/JavaScript/TypeScript
 node_modules/
 dist/
