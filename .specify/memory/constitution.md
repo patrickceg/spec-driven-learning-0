@@ -44,10 +44,16 @@ constitution.
 ### IV. Apache-2.0 Clean
 
 All code and assets — including AI-toolled assets — MUST be redistributable
-under the Apache 2.0 license (see `LICENSE` at the repository root). Every
-contribution passes an asset-sourcing gate: license provenance is recorded
-in the feature's research notes before the asset is committed. No copyleft,
-proprietary, or license-unknown assets may enter the repository.
+under the Apache 2.0 license (see `LICENSE` at the repository root). This
+principle applies to ANYTHING checked in to the repository, not only code
+and runtime game assets: design documents, sketches, concept art, artwork,
+sound and music, world-building notes, and any other creative or technical
+material are all in scope. No copyleft, proprietary, or license-unknown
+material may enter the repository; license-encumbered design assets,
+artwork, or sound MUST NOT be checked in. The repository MUST NOT contain
+a mix of Apache-licensed and license-encumbered material, to avoid license
+conflict; license-encumbered reference material stays outside the
+repository.
 
 ### V. Simplicity (YAGNI)
 
@@ -103,10 +109,31 @@ version is committed. All pull requests and reviews MUST verify compliance
 with the principles above; complexity must be justified. Runtime development
 guidance lives in each feature's plan and tasks documents.
 
-**Version**: 2.2.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 2.3.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
 
 **Amendment log**:
 
+- **2.3.0** (2026-12-26, MINOR — expansion of Principle IV's explicit
+  scope; removal of the mandatory provenance-recording gate):
+  Apache-2.0 Clean now states explicitly that it applies to ANYTHING
+  checked in to the repository — including design-phase material (design
+  documents, sketches, concept art, artwork, sound, world-building notes),
+  not only code and runtime game assets — and that license-encumbered
+  material MUST NOT be checked in, so the repository never mixes
+  Apache-licensed and license-encumbered material. The previously
+  mandatory asset-sourcing gate (recording license provenance in research
+  notes before every contribution) is removed: the principle is a
+  prohibition on encumbered material, not a per-contribution documentation
+  requirement. Rationale: with features 001 and 002 complete, next work is
+  game design (assessments, concept art, world building); the prior wording
+  ("all code and assets") left design-phase material's coverage implicit,
+  and the owner determined that mandatory per-step provenance recording is
+  overreach — a policy of not adding encumbered items does not require
+  documenting compliance at every step. Backward-compatible: material
+  compliant under 2.2.0 remains compliant; the change makes the existing
+  scope explicit and relaxes the process requirement. Feature-level
+  sourcing gates (e.g. feature 001's research.md R7) remain valid as
+  feature decisions stricter than this constitution's floor.
 - **2.2.0** (2026-12-26, MINOR — expansion of Principle II's point-in-time
   exception): task lists and research documents are added to the
   point-in-time records exception, which now also covers snapshotted
