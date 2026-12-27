@@ -22,15 +22,23 @@ feature's plan notes). Duplication found in review MUST be reported
 during that check, and the user MUST specify a resolution that complies
 with the rest of this section.
 
-### III. Test-First (NON-NEGOTIABLE)
+### III. Test-First (NON-NEGOTIABLE for executable code)
 
-Implementation MUST follow a test-driven workflow: automated tests are
-written before the implementation they verify, confirmed failing, then made
-to pass (Red-Green-Refactor). Exceptions require a documented justification
-in the feature's plan (for example, manual-only validation such as
-frame-rate measurement on reference hardware, or exploratory spikes). Test
-tools and frameworks are chosen per feature in the plan, not by this
-constitution.
+Implementation of executable code MUST follow a test-driven workflow:
+automated tests are written before the implementation they verify,
+confirmed failing, then made to pass (Red-Green-Refactor). Exceptions
+require a documented justification in the feature's plan (for example,
+manual-only validation such as frame-rate measurement on reference
+hardware, or exploratory spikes). Test tools and frameworks are chosen
+per feature in the plan, not by this constitution.
+
+This principle does NOT apply to features whose deliverable is static
+configuration, documentation, or other non-executable artifacts (for
+example: TOML agent profiles, JSON schemas, YAML configs, Markdown
+documents). Such features are validated by the host application loading
+them and by manual review; no automated test surface exists for
+declarative content, and writing test code for it violates Principle V
+(YAGNI).
 
 ### IV. Apache-2.0 Clean
 
@@ -102,9 +110,24 @@ reviews MUST verify compliance with the principles above; complexity must be
 justified. Runtime development guidance lives in each feature's plan and
 tasks documents.
 
-**Version**: 3.0.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-27
+**Version**: 3.1.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-27
 
 **Amendment log**:
+
+- **3.1.0** (2026-12-27, MINOR — scoping of Principle III to executable
+  code): Principle III (Test-First) is renamed to "Test-First (NON-NEGOTIABLE
+  for executable code)" and now explicitly exempts features whose deliverable
+  is static configuration, documentation, or other non-executable artifacts
+  (TOML agent profiles, JSON schemas, YAML configs, Markdown documents).
+  Such features are validated by the host application loading them and by
+  manual review; writing automated tests for declarative content violates
+  Principle V (YAGNI). Rationale: Principle III as written forced automated
+  test code onto non-code deliverables — feature 003 (AI Game Design Studio,
+  TOML agent profiles) required a Vitest structural test purely to satisfy
+  the letter of the rule, adding no value. The exception aligns with the
+  precedent of amendment 2.1.0 (softening Principle II from MUST to SHOULD).
+  Backward-compatible: features with executable code remain subject to the
+  full Test-First requirement; only non-executable deliverables are exempted.
 
 - **3.0.1** (2026-12-27, PATCH — UTC dating convention for amendment
   records): amendment dates and timestamps (the version line and amendment
