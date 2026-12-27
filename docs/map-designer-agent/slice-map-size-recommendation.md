@@ -1,108 +1,124 @@
-# Slice Map Size Recommendation — Town-Outskirts Loop Slice (Iteration 1)
+# Slice Map Size Recommendation — Town-Outskirts Loop Slice (Iteration 1) — **v2**
 
 **Role:** Map Designer (studio session, iteration 1)
-**Request:** AI Director — concrete, defensible SIZE and SCALE recommendation for the town-outskirts prove-the-loop slice.
-**Context sources:** owner's pitch `docs/concepts/concept-01.md` and concept-artist storyboard notes `docs/concept-artist-agent/loop-storyboard-notes.md` — both **non-authoritative context** per repo policy; the director's slice description in the consultation request is the governing direction. Where this note goes beyond the slice, that is my recommendation, open to correction.
-**Companion sketch:** `images/map-designer-agent/slice-map-layout.svg` (top-down layout, same numbers).
+**Request:** AI Director — re-derive the slice layout at the DECIDED game-feel numbers.
+**Status:** **v2, clean overwrite superseding v1** (owner-approved; v1 not yet consumed by `/speckit-specify`). v1 figures replaced: 160 m path → **125 m**; 3–4 m stream → **2.5 m wadeable**; 200 m N–S bowl → **160 m**; river margin 2× → **3.0×**; spawn re-placed. No amendment log — this document is the current recommendation.
+**Authoritative feel numbers:** `docs/game-feel-specialist-agent/slice-feel-targets.md` §1 and §3 (DECIDED list) — adopted here without clarification flags. Context sources `docs/concepts/concept-01.md` and `docs/concept-artist-agent/loop-storyboard-notes.md` remain **non-authoritative context**; the director's consultation requests govern.
+**Companion sketch:** `images/map-designer-agent/slice-map-layout.svg` (v2, same numbers, 4 px = 1 m).
 
 ---
 
-## 1. Assumptions (stated, so they can be corrected)
+## 1. Assumptions / adopted DECIDED numbers
 
-| Quantity | Assumed value | Basis |
+| Quantity | Value | Source |
 |---|---|---|
-| Player character height | **1.7 m** | Humanoid; caricatured proportions (oversized head ~1/3 of height per storyboard) don't change the collision capsule much |
-| Camera | **17 m behind, 8.5 m above** player | 10 and 5 character-heights × 1.7 m, per owner's camera direction |
-| Walk speed | **2.0 m/s** | Analog-stick low end; typical humanoid walk |
-| Run speed (sustainable indefinitely) | **5.0 m/s** | Owner: "slow run sustainable indefinitely"; brisk jog, not sprint |
-| Jump height (single jump only this slice) | **1.2 m** | No double-jump/dash/crouch this slice; ~0.99 s airtime, ~4.9 m horizontal at run, ~2.0 m at walk |
-| Gravity | 9.81 m/s² | Used only for the jump-arc math above |
+| Player character height | **1.7 m** | Game-feel DECIDED #1 (CONFIRM) |
+| Camera | **17 m back / 8.5 m up, pitch fixed 26.6° down, yaw-only orbit, vFOV 50°**; character reads **~69 px tall at 720p** | Game-feel DECIDED #1 |
+| Walk speed | **2.0 m/s** (director ruling: not raised) | Game-feel DECIDED #2 |
+| Run speed (sustainable indefinitely) | **5.0 m/s** | Game-feel DECIDED #2 |
+| Jump | **Fixed impulse, height 1.2 m, gravity 22 m/s²** (v₀ ≈ 7.27 m/s), **airtime ~0.66 s**, horizontal **~3.3 m at run / ~1.3 m at walk**; **air speed magnitude locked at takeoff**, direction steerable; coyote 0.12 s, buffer 0.15 s; no variable jump height | Game-feel DECIDED #3 |
+| Path length | **~125 m along path, straight-line ~105–115 m**; traversal **~25 s run / ~63 s walk** | Game-feel DECIDED #4 |
+| Stream | **2.5 m wide, wadeable anywhere at 1.0 m/s** (~0.6 m deep, banks walkable-out both sides); ford = stepping stones on path, **gaps ≤ 0.7 m, walkable at full walk speed without jumping**; run-jump clears stream as fast line | Game-feel DECIDED #5 (director ruling: wade-anywhere honors no-invisible-walls; deep-water/push-back rejected) |
+| River boundary | **10 m wide, water −2 m, steep rocky banks, blocked at visible bank edge, no swim** | Game-feel DECIDED #5 |
+| Boundary margins | **Cliff 10× jump height, ledge 5.8×, river 3.0× max jump distance**; re-verify at each future ability unlock | Game-feel DECIDED #10 |
+| Spawn orientation | Player **faces the waystation, camera behind** (panel-1 composition fires on frame 1); exact spawn point ± a few meters is Map Designer's | Game-feel DECIDED #9 / OPEN #5 |
+| Accepted limitation | **No camera collision this slice** — camera clips into south town geometry near the boundary; golden path runs north away from it | Game-feel DECIDED #1 / Concern #4 |
+| Lift ride | 1.0 m/s, 0.5 s ease-in/out both ends, **~7–8 s total**, player parented, step off anytime, **no fall damage** | Game-feel DECIDED #8 |
+| Interact | Range 2.5 m from valve center, single press, no control lock, auto-spinning valve; in-range cue = ring pulse + button glyph | Game-feel DECIDED #6 |
 
-If the game-feel specialist later tunes these, every number in §2 scales linearly — the *ratios* (margins, pacing) are the defensible part.
+All jump distances below are **exact** (air speed locked at takeoff), so every margin in §3.2 is verifiable arithmetic, not estimation.
 
-## 2. The numbers (the recommendation)
+## 2. The numbers (v2 recommendation)
 
-| Dimension | Recommendation |
-|---|---|
-| **Playable slice area** | **150 m (E–W) × 200 m (N–S) ≈ 3.0 hectares**, one connected bowl |
-| **Spawn → waystation** | **130 m straight-line; ~160 m along the walkable path** (gentle S-curve + one stream crossing) |
-| **Expected traversal time** | **~32 s at run (5 m/s), ~80 s at walk (2 m/s)** — plus a few seconds for the stream jump beat |
-| **Waystation terrace footprint** | **14 m × 12 m**, carved into the cliff base; boiler Ø 3 m × 4 m tall (caricatured/oversized), lift platform 3 m × 3 m |
-| **Valve position** | Far side of the boiler; reaching it is a **~14 m walk around the boiler (~7 s at walk, ~3 s at run)** — visible on approach, cyan signature ring, no pixel-hunting |
-| **Lift ledge height** | **+7 m above the outskirts floor**; lift travel 7 m at ~1 m/s → **~7 s ride, player keeps control** |
-| **Cliff-top boundary** | **+12 m above the floor**, cliff line along the west and north edges |
-| **River boundary** | East edge, **10 m wide, water at −2 m**, steep rocky banks, full N–S length |
-| **South boundary** | Town's outer edge: wall/hedgerow + rooftops (visible, establishes "outskirts") |
-| **Interior stream** | One ~3–4 m wide tributary (cliff → river) crossed by stepping stones on the path; jumpable at run anywhere, walkable only at the ford — a traversal beat, **not** a boundary |
-| **Content density** | **Exactly 1 interactible** (the valve/boiler) per slice; ~6–10 non-interactible set-dressing props (crates, signpost, pipe run, lift cables). Forward rule of thumb: **one POI per ~100–150 m of path** |
+| Dimension | v2 value | v1 (superseded) |
+|---|---|---|
+| **Playable slice area** | **150 m (E–W) × 160 m (N–S) ≈ 2.4 ha**, one connected bowl | 150 × 200 m ≈ 3.0 ha |
+| **Spawn → waystation** | **~106 m straight-line** (spawn (75, 132) → terrace center (67, 26); ~100 m to the near terrace edge); **~125 m along the walkable path** | 130 m / ~160 m |
+| **Expected traversal time** | **~25 s at run, ~63 s at walk** (path 125.4 m ÷ 5.0 / 2.0 m/s) | ~32 s / ~80 s |
+| **Spawn placement** | **(75, 132)**, facing north toward the waystation; camera on frame 1 sits at y ≈ 149, **just clear of the town band (y 150–160)**; ~28 m inside the south boundary | (75, 182) in a 200 m bowl |
+| **Waystation terrace footprint** | **14 m × 12 m** at cliff base (x 60–74, y 20–32) — **unchanged**; boiler Ø 3 m × 4 m tall (oversized), lift platform 3 × 3 m | same |
+| **Valve position** | Far side of boiler; **~14 m walk around (~7 s at walk)** — unchanged; cyan signature ring, interact range 2.5 m | same |
+| **Lift ledge height** | **+7 m** above floor; ride **~7–8 s** with 0.5 s ease-in/out | +7 m, ~7 s |
+| **Cliff-top boundary** | **+12 m**, west + north edges — unchanged | same |
+| **River boundary** | East edge, **10 m wide, water −2 m** — width unchanged, **margin now 3.0× max jump distance** (was 2×) | 10 m, 2× margin |
+| **South boundary** | Town wall/hedgerow + rooftops, band **y 150–160** | y 188–200 |
+| **Interior stream** | **2.5 m wide** (y 60–62.5), cliff → river; **wadeable anywhere at 1.0 m/s**; **ford on the path at x ≈ 74–76** (stones, gaps ≤ 0.7 m, full walk speed); **run-jump (3.3 m) clears it as the fast line** | 3–4 m, walkable only at ford |
+| **Content density** | **Exactly 1 interactible**; ~6–10 set-dressing props; forward rule: one POI per ~100–125 m of path | 1 per 100–150 m |
 
-## 3. Rationale, number by number
+## 3. Rationale, number by number (v2)
 
-### 3.1 Area size: 150 × 200 m — "big enough to prove the loop, small enough for YAGNI"
-- **Loop pacing.** The core loop is *see something interesting → traverse → interact → reward vista*. The traversal leg must be long enough to feel like a journey and to let the waystation visibly grow on approach (storyboard panels 1→2), but short enough that a reviewer can replay the slice in under two minutes while iterating. 160 m of path gives **32 s at run / 80 s at walk** — a real traversal, not a corridor, and not a hike.
-- **Camera readability.** At 17 m back / 8.5 m up, the player character is small on screen; the POI must read on the skyline from spawn. A waystation with a 4 m boiler and a lift tower ~10 m tall at **130 m** reads clearly as a silhouette at 720p, while still sitting *in the distance* (not looming). Much beyond ~150–180 m straight-line and the POI stops reading as a destination and starts reading as scenery; much under ~100 m and there is no traversal beat at all.
-- **One connected bowl, not a corridor.** 150 m E–W gives the player room to wander off the golden path (exploration-first pillar) without needing more content: the bowl is bounded by visible terrain on all four sides, so wandering is safe and cheap. A wider map would demand more set dressing to avoid emptiness (YAGNI violation); a narrower one would feel like a tunnel.
-- **YAGNI.** 3 hectares is roughly the smallest area that can contain: spawn vista, a winding path with one obstacle beat, a waystation terrace, a lift + ledge, and four visible boundaries — with breathing room. Every additional hectare would need content to justify itself, and this slice has exactly one interactible by directive.
+### 3.1 Area size: 150 × 160 m — re-derived, not just shortened
+- **Why the bowl shrank N–S (200 → 160 m):** in v1 the extra ~40 m of southern bowl existed only to make the path long enough. With path length DECIDED at ~125 m, that area would be empty wander-space with no content — a YAGNI violation. The re-derived bowl contains exactly what the slice needs: spawn vista, ~125 m winding path with the stream beat, waystation terrace, lift + ledge, four visible boundaries — with breathing room. E–W stays 150 m: it is the wander axis (exploration-first pillar) and sets the cliff-to-river boundary separation.
+- **Loop pacing.** ~25 s at run / ~63 s at walk per replay. This adopts the game-feel assessment (Q2): a prove-the-loop slice is replayed dozens of times by reviewers, and at a fixed 17 m drone distance with no camera collision a long traversal has zero visual variety — monotony amplifies over distance. Note this is exactly the mitigation v1 §5.3 recommended (shorten the path, don't raise walk speed); the director ruled walk speed stays 2.0 m/s.
+- **POI readability re-check against my own v1 bounds — confirmed inside both.** v1 bounds: the POI loses the traversal beat under **~100 m** straight-line and stops reading as a *destination* beyond **~150–180 m**. The DECIDED straight-line is **~105–115 m**; the re-derived layout puts the waystation center at **106.3 m** from spawn — inside both bounds. Angular check at 720p (vFOV 50° → 14.4 px/deg): the ~10 m lift tower reads **~78 px** tall and the 4 m boiler **~31 px** at 106 m — the POI reads *larger than the 69 px player character* on frame 1. **Caveat flagged in §5:** measured to the *near terrace edge* the distance is ~100.3 m, exactly at my lower bound; the traversal beat is carried by the 125 m path (25 s at run), not the straight-line, so the beat is intact — but any further shortening would breach the bound.
+- **YAGNI.** 2.4 ha is approximately the smallest bowl that contains all slice beats with wander room; every hectare must justify itself with content, and this slice has exactly one interactible by directive.
 
-### 3.2 Boundary placement and the sequence-break check (director ruling)
-Visible natural terrain only, no invisible walls — and with this slice's ability set (1.2 m jump, ~4.9 m run-jump distance), every gate must be physically unreachable:
+### 3.2 Sequence-break verification with the DECIDED jump numbers (director ruling)
+Jump: height 1.2 m, airtime 0.66 s, run-jump 3.3 m, walk-jump 1.3 m, air speed locked at takeoff (distances exact). All gates are visible natural terrain — no invisible walls:
 
-| Boundary | Height/width | Margin vs. current jump | Margin vs. a future double-jump (~2.4 m) |
-|---|---|---|---|
-| Cliff top (W + N edges) | +12 m | **10×** jump height | 5× — still safe |
-| Lift ledge | +7 m | **5.8×** jump height | 2.9× — still safe |
-| River (E edge) | 10 m wide + 2 m drop | **2×** max run-jump distance (4.9 m), and the drop makes it worse for the player | n/a (horizontal) |
-| Town edge (S) | Wall/hedgerow + buildings | Solid occluders, not jumpable surfaces | n/a |
+| Gate | Dimension | vs. jump height 1.2 m | vs. run-jump 3.3 m | vs. walk-jump 1.3 m | vs. future double-jump (~2.4 m) |
+|---|---|---|---|---|---|
+| **Cliff top** (W + N edges) | +12 m | **10.0×** | n/a (vertical) | n/a | 5.0× — still safe |
+| **Lift ledge** | +7 m | **5.8×** | n/a (vertical) | n/a | 2.9× — still safe |
+| **River** (E edge) | 10 m wide + 2 m drop, blocked at visible bank edge | n/a | **3.0×** (10 ÷ 3.3) | 7.6× | n/a (horizontal) |
+| **Stream** (interior — **not a gate**) | 2.5 m wide, wadeable | n/a | **1.3× — intentionally clearable** (fast line, ~0.8 m margin) | **0.5× — fails by >1 m** (clean separation) | n/a |
 
-The 12 m / 7 m heights are deliberate **forward-compat margin**: the owner's movement spec includes double-jump and vertical dash *later*. Margins are re-verified at each ability unlock (this is storyboard open-question #6 — the panels only *claim* the cliff reads as too high; these numbers make it true). The ledge at +7 m also cannot be reached from any terrain within the bowl: the only high ground is the cliff top itself, which is the boundary.
+- Height-based margins (cliff, ledge) are **unchanged** from v1 because jump *height* is unchanged — only horizontal distances changed, which is why the river margin *improved* (2× → 3.0×) at the same 10 m width.
+- The ledge remains unreachable from any terrain in the bowl: the only high ground is the cliff top itself, which is the boundary. Air speed locked at takeoff means no mid-air acceleration can extend a jump — the margin math cannot be silently broken by air control (game-feel Q4 pin).
+- The stream is deliberately **inside** the run-jump envelope: it is a route-choice beat, not a wall (see §3.4). It can never serve as a boundary — see §5.
+- Standing rule retained: re-verify all margins at each future ability unlock (double-jump, vertical dash).
 
-The interior stream (3–4 m) is intentionally **inside** the jump envelope at run (~4.9 m) — it is a traversal beat, not a wall — but marginal at walk (~2.0 m), so the stepping-stone ford on the path is the walkable route. This gives the slice one movement-skill moment without gating anything.
+### 3.3 Spawn placement and the accepted camera limitation
+- Spawn fixed at **(75, 132)**: bowl-centered E–W (cliff at x 15, river at x 138), facing north toward the waystation so the panel-1 composition (POI on skyline, path as leading line, town rooftops behind) **fires on frame 1** with the camera behind the player.
+- Frame-1 camera position: 17 m behind spawn → y ≈ 149, **just clear of the town band at y 150–160**. The accepted no-camera-collision limitation (camera clips into town geometry when the player walks south) is therefore minimized on frame 1 and only appears if the player deliberately walks backward toward town; the golden path runs north away from it. Documented as accepted, per game-feel Concern #4.
 
-### 3.3 Waystation footprint: 14 × 12 m terrace
-- Sized so the **interact beat reads at drone distance**: boiler Ø 3 m × 4 m tall, gauge and valve wheel caricatured oversized (valve wheel ~1.2 m diameter). This directly addresses the concept artist's open question #1 — at a strict 17 m camera distance, realistically-sized props would be a few pixels at 720p; oversized props are the map-side half of that fix (the other half — contextual camera lean-in — belongs to camera/UX).
-- The **~14 m walk around the boiler** to the far-side valve (~7 s at walk) satisfies the director's "short walk around, no pixel-hunting": the valve is visible with its cyan signature ring from the terrace entrance, but the boiler body means the player physically circles the device — a tiny spatial puzzle that proves place-making without a second interactible.
-- 14 × 12 m is also just big enough for the lift platform (3 × 3 m), pipe runs, and 2–3 set-dressing props without the terrace feeling cramped or empty.
+### 3.4 The stream beat under the DECIDED rules — route choice, not a gate
+The retuned jump (3.3 m run-jump) forced the stream retune (3–4 m → 2.5 m); at 3–4 m the beat would be dead. Under the director's wade-anywhere ruling the beat now offers **three lines**, all honoring no-invisible-walls:
+1. **Wade anywhere at 1.0 m/s** (~0.6 m deep, banks walkable-out both sides) — the slow line, always available, never an invisible wall.
+2. **Ford on the golden path** — stepping stones, flat tops ~+0.2 m above water, **gaps ≤ 0.7 m, walkable at full 2.0 m/s walk speed without jumping** — the fast *walk* line (visible on approach).
+3. **Run-jump (3.3 m) clears the 2.5 m stream** with ~0.8 m margin — the fast *line* overall (~0.7 s vs ~2.5 s wading).
 
-### 3.4 Ledge height +7 m and lift ride ~7 s
-- +7 m is high enough to be **unreachable by jump (5.8× margin)** and to give a genuine *vista* payoff (panel 5: valley, fields, airship, switchback road) — at +7 m the player sees over the immediate bowl into the backdrop.
-- Low enough that the lift ride is **~7 s at 1 m/s** — short enough to keep player control and not brush against the no-cutscenes pillar (storyboard open question #3), long enough to feel like a machine doing work.
+Design-intent change from v1 flagged honestly: the stream no longer *tests* jump skill as a gate (walk jump fails by >1 m, but wading bypasses everything); it now teaches and rewards the jump via speed. This is the director's ruling, adopted. Map-side consequence: stone placement at the path crossing (x ≈ 74–76 m) must have forgiving collision — game-feel's coyote time (0.12 s) and jump buffer (0.15 s) pins support chaining the ford.
 
-### 3.5 Performance budget (Intel Iris Xe, 720p, 45 fps, AA off)
-The whole 3 ha slice is visible at once from both the spawn vista and the ledge vista, so the budget must cover **full-slice visibility**, not streaming:
+### 3.5 Waystation, valve, ledge, lift — unchanged, re-confirmed
+Terrace 14 × 12 m at the cliff base (x 60–74, y 20–32), boiler Ø 3 m × 4 m, valve on the far side with ~14 m walk-around (~7 s at walk), interact range 2.5 m, ledge +7 m, lift 3 × 3 m. None of these derive from path length or jump distance, so the game-feel retune leaves them untouched (game-feel CONFIRM rows agree). Oversized props remain the map-side readability mitigation — contextual camera lean-in is **rejected this slice** by director ruling, so props carry the interact beat at 17 m. Lift ride is now ~7–8 s with 0.5 s ease-in/out, player parented, step-off anytime, no fall damage — terrace sizing unaffected.
 
-- **Triangles:** ≤ **120k** for the entire slice including a low-poly backdrop ring (valley/fields/airship/switchback road *outside* the boundaries, non-playable scenery for the panel-5 payoff). Playable geometry itself should be ≤ ~80k.
-- **Draw calls:** ≤ **150**; static geometry merged into ~4–8 chunked meshes by material.
-- **Draw distance / fog:** ~**260 m** fog cutoff — just past the farthest in-slice view (spawn → north cliff ≈ 200 m), hiding the backdrop seam.
-- **Shadows:** blob/projected blob shadows only (3DS-era style supports this and it is nearly free); no realtime shadow maps.
-- **Effects:** restrained steam puffs (~3 particles) at activation, per the effects rule — negligible cost.
-- **Why this size fits:** 3 ha of flat-shaded, low-poly, caricatured geometry (the chosen 3DS/Wii-era style) lands comfortably inside these budgets on Iris Xe at 720p. The style choice is itself the performance strategy (owner's pitch); the map size is chosen so that *one* un-streamed visibility set stays inside budget. If a playtest build exceeds budget, the first lever is **backdrop LOD / fog distance, not slice size** — shrinking the slice would break the pacing numbers in §3.1.
+### 3.6 Performance budget (Intel Iris Xe, 720p, 45 fps, AA off) — unchanged caps, more headroom
+- Caps **unchanged** from v1 §3.5: ≤ **120k triangles** including the low-poly backdrop ring, ≤ **150 draw calls**, static geometry merged into ~4–8 chunked meshes, fog cutoff ~**260 m**, blob shadows only, restrained diegetic effects (game-feel Q6 chain: needle sweep, 6–8 steam puffs, one 0.4 s pressure ring, lift emissive strip — ~10 particles + one ring quad, negligible).
+- **The v2 bowl is smaller (2.4 ha vs 3.0 ha) and the path shorter (125 m vs 160 m)** — playable geometry drops roughly 20%, so the same caps now carry more headroom. First lever if a build ever exceeds budget remains **backdrop LOD / fog distance, not slice size**.
+- **Fog/backdrop check from the new spawn and ledge positions:** farthest in-slice views are now *shorter* — spawn (75,132) → NW corner ≈ 145 m; ledge (61,15,+7 m) → SE corner ≈ **164 m**; ledge → town edge 145 m. All well inside the 260 m fog cutoff, so the backdrop ring seam stays hidden and the panel-5 vista payoff (valley, fields, airship, switchback road beyond the boundaries) is unaffected — only slightly less deep. No conflict.
 
-### 3.6 Content density
-One interactible per ~100–150 m of path is the forward rule of thumb this slice establishes: 160 m of path, one POI, plus light set dressing for environmental storytelling (a broken crate, an old signpost, a disconnected pipe run hinting the lift's history). No enemies (none this slice, and per the owner's lore rule any future enemies need a lore reason to be here), no audio, no NPCs.
+### 3.7 Content density
+One interactible per slice (YAGNI directive); ~6–10 non-interactible set-dressing props for environmental storytelling. Forward rule of thumb tightened to **one POI per ~100–125 m of path** (was 100–150 m), matching the DECIDED path length.
 
-## 4. What I explicitly exclude, and why
+## 4. What I explicitly exclude, and why (v2)
 
 | Excluded | Why |
 |---|---|
 | Additional interactibles / POIs | YAGNI directive: one interactible to prove the loop |
 | Combat, enemies, audio | Out of slice scope by directive |
-| Double-jump / dash / crouch affordances (ledges at 2–3 m, dash gaps, crawlspaces) | Ability set this slice is walk/run + jump only; building affordances for absent abilities is speculative work |
+| Double-jump / dash / crouch affordances | Ability set this slice is walk/run + jump only; margins re-verified at each unlock |
 | Interiors (waystation is an open-air terrace) | One exterior beat keeps geometry and camera problems minimal |
-| Water simulation on the river/stream | Flat shaded planes with a simple flow texture read fine at drone distance and cost ~nothing on Iris Xe |
-| Vegetation beyond simple low-poly clumps / billboards | Density would fight both YAGNI and the triangle budget |
-| Streaming / chunking beyond static mesh merging | Whole slice is one visibility set at 3 ha; streaming is premature |
+| Deep water / push-back current on the stream | **Rejected by director ruling** — wade-anywhere honors no-invisible-walls; push-back would feel like a wall and adds a system |
+| Swim / water simulation on the river | River is blocked at the visible steep bank edge; no swim system this slice (game-feel DECIDED #5) |
+| Variable jump height | Explicitly decided against this slice (game-feel DECIDED #3) — fixed full-height impulse keeps the one jump beat decidable |
+| Camera collision, pitch orbit, contextual lean-in | Accepted limitation / deferred / rejected this slice (game-feel OPEN #2) |
+| Death / respawn / out-of-bounds system | None this slice (game-feel DECIDED #9) — the bounded bowl with visible terrain boundaries makes it unreachable; stated so the spec writer doesn't invent one |
+| Death plane, fall damage | No damage system exists this slice — stated explicitly rather than implied |
 | Invisible walls anywhere | Owner's rule; all four boundaries are visible terrain |
 | A second route to the ledge | Would leak the reward gate (sequence-break) |
+| Stream as a boundary in future slices | Wade-anywhere ruling means water boundaries must be river-class — see §5 |
 
-## 5. Open questions and concerns for the director
+## 5. Open questions and concerns for the director (v2)
 
-1. **Interact-beat camera distance (blocker-adjacent, owned by camera/UX).** At 17 m back, gauge needles and valve spokes are a few pixels at 720p. My map-side mitigation is oversized props (§3.3); the camera-side fix (contextual lean-in near interactibles) is still an open decision from the storyboard. The waystation footprint assumes oversized props are acceptable.
-2. **Backdrop ring cost.** The panel-5 vista payoff (valley, fields, airship, switchback road) lives *outside* the playable boundaries. I budgeted it inside the 120k triangle cap as low-poly non-playable scenery, but if the art director wants a rich backdrop, that is the first place the Iris Xe budget gets squeezed — flagging it now.
-3. **Walk-speed pacing.** 80 s at walk over 160 m may feel slow in playtest. If so, my recommendation is to **shorten the path toward ~120 m, not raise walk speed** — raising walk speed shrinks the character on screen relative to the world and hurts the drone-camera readability.
-4. **Forward-compat re-verification.** The 12 m cliff / 7 m ledge margins survive a future double-jump (5× / 2.9×) but a future *vertical dash* could change the math. Boundaries must be re-checked against each new ability before it ships (storyboard open question #6).
-5. **Stream jump tuning.** The 3–4 m stream is jumpable at run (4.9 m) but not at walk (2.0 m) except at the ford. If game-feel tunes jump height or run speed, this beat's difficulty moves with it — it is the most tuning-sensitive number in the slice.
-6. **Spawn placement.** Spawn sits ~30 m inside the south (town) boundary (sketch: y = 156 m vs. town edge at y = 188 m) — close enough that the town rooftops read behind the player at spawn (panel 1 composition), far enough that the 130 m straight-line / ~160 m path figures hold. Exact spawn point is adjustable by a few meters without affecting any other number.
+1. **Readability lower bound is touched at the near terrace edge.** Straight-line to waystation *center* is 106.3 m (inside my 100–180 m bounds); to the *near terrace edge* it is ~100.3 m — exactly at the lower bound. The traversal beat is intact (125 m path, 25 s at run) and the POI reads at ~78 px tower height, but **any further path shortening would breach my readability bound** — flag if anyone proposes going below ~125 m path.
+2. **Wade-anywhere permanently disqualifies the stream as a boundary.** Future slices needing a water boundary must use river-class geometry: **≥ ~10 m wide (3.0× max jump distance) with a visible bank edge**. Noted here so no future layout repeats the v1 stream-as-obstacle framing.
+3. **Camera clipping at the south boundary is real and accepted.** Spawn is placed so the frame-1 camera (y ≈ 149) is just clear of the town band (y 150–160); walking south clips the camera into town geometry. Golden path runs north away from it. Must be documented in the spec (game-feel Concern #4).
+4. **Ford stone collision tolerance.** Gaps ≤ 0.7 m walkable at full 2.0 m/s walk speed require forgiving stone collision; game-feel's coyote (0.12 s) + buffer (0.15 s) pins support this, but the map-side stone placement (path crossing at x ≈ 74–76 m) should be playtest-validated on first playable.
+5. **Resolved since v1:** walk pacing (director adopted shorten-path-don't-raise-walk — exactly v1 §5.3's recommendation); interact-beat camera distance (lean-in rejected; oversized props carry readability); stream width (retuned to 2.5 m, forced by the gravity change); river margin (improved to 3.0× at unchanged width).
+6. **All feel numbers are pre-playtest targets.** First playable should *validate* (not reopen) walk pacing, jump-arc readability at 17 m, and activation-beat strength; exact spawn point ± a few meters remains adjustable without affecting any ratio in this document.
+7. **No conflict found in re-derivation:** terrace placement is driven by the cliff boundary (unchanged); boundary separations are 150 m E–W (unchanged) and 160 m N–S (was 200 m); backdrop ring visibility from the new spawn/ledge positions is slightly *better* (shorter distances, same fog cutoff); the smaller bowl reduces geometry against an unchanged performance cap.
 
 ---
 
-*All content original, authored for this repository (Apache-2.0). Numbers are recommendations for a prove-the-loop slice, not a final map design.*
+*All content original, authored for this repository (Apache-2.0). v2 supersedes v1 cleanly per owner approval; feel numbers adopted from `docs/game-feel-specialist-agent/slice-feel-targets.md` §1/§3 (DECIDED). This document recommends map dimensions only — anything belonging in `specs/**` must go through `/speckit-specify` run by the owner.*
