@@ -7,7 +7,6 @@
 import {
   PerspectiveCamera,
   Scene,
-  Vector3,
   WebGPURenderer,
 } from "three/webgpu";
 
@@ -44,13 +43,12 @@ export async function createRenderer(canvasHost: HTMLElement): Promise<GameRende
   const scene = new Scene();
   scene.background = null;
 
-  const camera = new PerspectiveCamera(60, RENDER_WIDTH / RENDER_HEIGHT, 0.1, 100);
-  // Framing for the 20×20 placeholder arena (data-model.md §3): an elevated
-  // third-person angle that keeps the spawn point and the enemy placement
-  // in view. Encounter meshes (floor, player, enemy) are added to the scene
-  // by the bootstrap (src/main.ts, T035 wiring).
-  camera.position.set(0, 12, 14);
-  camera.lookAt(new Vector3(0, 0, 0));
+  // Vertical FOV 50° (FR-016, game-feel DECIDED); far plane covers the
+  // backdrop ring + fog cutoff (~260 m, research.md R10). The camera is
+  // positioned every frame by the drone follow rig (src/render/camera.ts,
+  // wired in src/main.ts) — no fixed framing here.
+  const camera = new PerspectiveCamera(50, RENDER_WIDTH / RENDER_HEIGHT, 0.1, 400);
+  camera.position.set(0, 8.5, 17);
 
   return {
     renderer,

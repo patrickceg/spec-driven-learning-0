@@ -1,14 +1,9 @@
 // Game loop (src/core/loop.ts per plan.md Project Structure).
 // Per frame: input is sampled ONCE, then the update step runs, then render
-// (contracts/input-mapping.md §4 — no event-queue delay for movement/attack).
+// (contracts/input-mapping.md §4 — no event-queue delay for movement/jump).
 // Injectable sample/update/render functions keep this unit-testable without
-// a GPU or DOM (plan.md Structure Decision).
-
-export interface FrameInput {
-  moveX: number;
-  moveY: number;
-  attackPressed: boolean;
-}
+// a GPU or DOM (plan.md Structure Decision). The input type is generic;
+// the concrete frame input lives in src/input/gamepad.ts.
 
 export interface GameLoopOptions<TInput> {
   /** Sample the current input exactly once per frame, BEFORE the update step. */
