@@ -107,12 +107,12 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for User Story 3 ⚠️ (write FIRST, confirm FAIL before implementation)
 
-- [ ] T025 [P] [US3] Failing unit tests for the valve interaction in `tests/unit/valve.test.ts` (data-model.md §4 `WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`; single press triggers auto-spin with no control lock; presses out of range are no-ops; contracts/slice-state.md §2; FR-011)
-- [ ] T026 [US3] Failing unit tests for the activation chain in `tests/unit/slice-state.test.ts` (extends T004's file; data-model.md §4 `WaystationDevice.activationChain`, §6 `SliceState.activationElapsed`; contracts/slice-state.md §4: needle sweep → steam puffs → pressure-burst ring → lift start, correct order and completion; spec FR-013)
+- [X] T025 [P] [US3] Failing unit tests for the valve interaction in `tests/unit/valve.test.ts` (data-model.md §4 `WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`; single press triggers auto-spin with no control lock; presses out of range are no-ops; contracts/slice-state.md §2; FR-011)
+- [X] T026 [US3] Failing unit tests for the activation chain in `tests/unit/slice-state.test.ts` (extends T004's file; data-model.md §4 `WaystationDevice.activationChain`, §6 `SliceState.activationElapsed`; contracts/slice-state.md §4: needle sweep → steam puffs → pressure-burst ring → lift start, correct order and completion; spec FR-013)
 
 ### Implementation for User Story 3
 
-- [ ] T027 [US3] Implement the waystation device in `src/game/valve.ts` per data-model.md §4 and contracts/slice-state.md §2 (`WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`, auto-spin without control lock, publishes `valveActivated`; FR-010, FR-011) (depends on T025, T006, T007)
+- [X] T027 [US3] Implement the waystation device in `src/game/valve.ts` per data-model.md §4 and contracts/slice-state.md §2 (`WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`, auto-spin without control lock, publishes `valveActivated`; FR-010, FR-011) (depends on T025, T006, T007)
 - [ ] T028 [US3] Implement the waystation geometry in `src/world/waystation.ts` per data-model.md §4 and research.md R5 (terrace, oversized boiler/pipes/gauge props meeting the SC-008 floors, valve wheel with cyan signature ring, lift platform, ledge; code-generated primitives; FR-010, FR-015) (depends on T008)
 - [ ] T029 [US3] Implement the in-range cue in `src/game/valve.ts` per data-model.md §4 and FR-012 (signature ring pulse + one button-glyph sprite, no text; in-world sprite, not DOM — research.md R6; FR-012) (depends on T027)
 
