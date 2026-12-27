@@ -28,7 +28,8 @@ Each scenario maps to the spec's user stories and success criteria. Contract ref
 ### V1 — Launch and frame-1 composition (US1, SC-001, SC-007) — e2e + manual
 
 1. `npm run test:e2e` — the launch spec asserts: platform gate passes, canvas renders, `window.__gameState.state === "playing"`, and `window.__slice.waystationVisibleOnFrame1 === true` (the POI renders on frame 1 without input).
-2. Manual: load the slice, take no input. Expected: the camera sits behind the player facing the waystation; the lift tower and boiler are visible in the distance, larger than the player character; no south-town geometry clipping on frame 1. Pixel-size checks (~78 px tower / ~31 px boiler / ~69 px character at 720p per the spec) are **manual visual measurements** (documented Test-First exception, plan.md).
+2. Manual: load the slice, take no input. Expected: the camera sits behind the player facing the waystation; the lift tower and boiler are visible in the distance, larger than the player character; no south-town geometry clipping on frame 1. Pixel-size checks (~78 px tower / ~31 px boiler / ~69 px character at 720p per the spec) are **manual visual measurements** (documented Test-First exception, plan.md Testing (a)).
+3. Device readability (SC-008): at the reference pose (player at the valve, no look-ahead) measure a lossless 720p screenshot at 19 m camera-to-subject anywhere in the interact volume (D ≤ 21.3 m) — ring outer diameter ≥ 45 px, ring stroke ≥ 4 px, device silhouette ≥ 130 × 95 px, gauge face ≥ 30 px, needle-tip travel ≥ 15 px. Sub-part detail is out of scope for the check.
 
 ### V2 — Full scripted loop (US1–US4, SC-001–SC-004) — e2e
 
@@ -42,7 +43,8 @@ Each scenario maps to the spec's user stories and success criteria. Contract ref
 4. At the waystation: confirm the oversized boiler/pipes/gauge read at the drone camera distance; walk around the boiler (~14 m) to the valve; confirm the in-range cue (ring pulse + one button glyph, no text); press interact once and walk away mid-spin — activation still completes (no control lock).
 5. Observe the activation chain (needle sweep → steam puffs → pressure-burst ring → lift rise); ride the lift (~7–8 s) keeping control; step off at the +7 m ledge and view the vista (valley, fields, river, airship, switchback road).
 6. Jump while riding the lift (ascending boost); step off mid-ride (no fall damage); confirm the lift stays at the top with no call option; descend by walking/jumping off.
-7. Feel validation targets (pre-playtest targets per the spec's assumptions — validate, do not reopen): walk pacing, jump-arc readability at 17 m, activation-beat strength, ford-stone collision tolerance.
+7. Art direction (FR-022, manual review): confirm the look matches `docs/concept-artist-agent/loop-storyboard-notes.md` — flat vibrant colors, caricatured proportions, restrained effects, boundaries read as natural terrain rather than invisible walls.
+8. Feel validation targets (pre-playtest targets per the spec's assumptions — validate, do not reopen): walk pacing, jump-arc readability at 19 m, activation-beat strength, ford-stone collision tolerance.
 
 ### V4 — Boundary and margin checks (FR-008, SC-006) — unit + manual
 

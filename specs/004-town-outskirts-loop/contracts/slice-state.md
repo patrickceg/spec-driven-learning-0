@@ -26,7 +26,7 @@ The slice has exactly one progression axis: **valve → activation chain → lif
 | `rising` | Platform moving up (speed + ease in/out per DECIDED) | Platform moving; cyan emissive edge strip on; player parented while standing on it, keeps control, can step off anytime (FR-014) |
 | `top` | Platform arrived at the +7 m ledge | Platform at rest at the ledge; `liftArrived` event published |
 
-**Transitions**: `bottom → rising` (on `valveActivated`, after the DECIDED chain delay) · `rising → top` (automatic, on arrival). **One-shot**: `top` is terminal — no call button, no return trip (spec clarification; FR-014). The player descends from the ledge by walking or jumping off; no fall damage and no death/respawn system exist this slice (FR-023).
+**Transitions**: `bottom → rising` (on `valveActivated`, after the DECIDED chain delay) · `rising → top` (automatic, on arrival). **One-shot**: `top` is terminal — no call button, no return trip (spec clarification; FR-014). The player descends from the ledge by walking or jumping off; fall damage and death/respawn systems are Out of scope (spec.md).
 
 **Jump while riding**: normal jump physics apply; the lift's current vertical velocity is added to the jump velocity (spec clarification). Validated via **unit test only** — no e2e extension.
 
