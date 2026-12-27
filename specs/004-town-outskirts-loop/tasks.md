@@ -128,13 +128,13 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for User Story 4 ⚠️ (write FIRST, confirm FAIL before implementation)
 
-- [ ] T030 [P] [US4] Failing unit tests for the lift in `tests/unit/lift.test.ts` (data-model.md §5 `Lift.liftState`, `Lift.platformPosition` as a pure function of elapsed time, `Lift.verticalVelocity`, `Lift.riderParented`: per-frame platform delta on the player, control retained, step-off anytime, jump while riding adds lift vertical velocity — unit-test-only per spec clarification; one-shot behaviour, ease in/out; contracts/slice-state.md §3; FR-014)
-- [ ] T031 [P] [US4] Failing unit tests for the vista backdrop builder in `tests/unit/backdrop.test.ts` (research.md R10; spec FR-015: backdrop ring clear of the playable bowl, contains valley/fields/river/airship/switchback-road geometry, fog cutoff distance, merged static geometry, bounds sane, no NaN)
+- [X] T030 [P] [US4] Failing unit tests for the lift in `tests/unit/lift.test.ts` (data-model.md §5 `Lift.liftState`, `Lift.platformPosition` as a pure function of elapsed time, `Lift.verticalVelocity`, `Lift.riderParented`: per-frame platform delta on the player, control retained, step-off anytime, jump while riding adds lift vertical velocity — unit-test-only per spec clarification; one-shot behaviour, ease in/out; contracts/slice-state.md §3; FR-014)
+- [X] T031 [P] [US4] Failing unit tests for the vista backdrop builder in `tests/unit/backdrop.test.ts` (research.md R10; spec FR-015: backdrop ring clear of the playable bowl, contains valley/fields/river/airship/switchback-road geometry, fog cutoff distance, merged static geometry, bounds sane, no NaN)
 
 ### Implementation for User Story 4
 
-- [ ] T032 [US4] Implement the lift in `src/game/lift.ts` per data-model.md §5 and research.md R3 (`Lift.platformPosition` from `SliceState.activationElapsed`, `Lift.verticalVelocity` derived, `Lift.riderParented` manual parenting, one-shot `bottom → rising → top`, publishes `liftArrived`; FR-014) (depends on T030, T007, T006)
-- [ ] T033 [US4] Implement the vista backdrop in `src/world/backdrop.ts` per research.md R10 and FR-015 (valley, fields, river, airship, switchback road; fog cutoff; blob shadows only; merged static geometry) (depends on T031, T008)
+- [X] T032 [US4] Implement the lift in `src/game/lift.ts` per data-model.md §5 and research.md R3 (`Lift.platformPosition` from `SliceState.activationElapsed`, `Lift.verticalVelocity` derived, `Lift.riderParented` manual parenting, one-shot `bottom → rising → top`, publishes `liftArrived`; FR-014) (depends on T030, T007, T006)
+- [X] T033 [US4] Implement the vista backdrop in `src/world/backdrop.ts` per research.md R10 and FR-015 (valley, fields, river, airship, switchback road; fog cutoff; blob shadows only; merged static geometry) (depends on T031, T008)
 - [ ] T034 [US4] Implement the activation chain effects in `src/game/valve.ts` and `src/world/waystation.ts` per research.md R6 and contracts/slice-state.md §4 (gauge needle sweep as a rotating mesh, 6–8 steam puffs as billboard sprites, one 0.4 s cyan pressure-burst ring as an expanding quad, lift cyan emissive edge strip) (depends on T026, T027, T028)
 - [ ] T035 [US4] Wire the activation → lift → ledge chain into `src/main.ts` (`valveActivated` → start chain → lift rises; `liftArrived`; player parenting during the ride) (depends on T032, T034, T014)
 
