@@ -1,7 +1,6 @@
 # Specification Quality Checklist: Slice 1 — Launch & Basic-Attack Encounter
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-26
 **Feature**: [Link to spec.md](../spec.md)
 
 ## Content Quality
@@ -31,5 +30,4 @@
 
 ## Notes
 
-- Rescoped 2026-12-26: slice reduced to US1 (launch) + US2 (basic-attack encounter); excluded scope recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` — not restated in this spec beyond the Out of scope section's references.
-- All items pass; ready for `/speckit-plan` (plan already regenerated for the rescoped slice).
+- All items pass; ready for `/speckit-plan` (plan already generated for this slice).

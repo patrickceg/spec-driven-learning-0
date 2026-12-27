@@ -2,11 +2,9 @@
 
 **Feature Branch**: `001-3d-adv-game`
 
-**Created**: 2026-12-26
+**Status**: Implemented — slice 1 (launch + basic-attack encounter) complete, all 44 tasks done.
 
-**Status**: Implemented 2026-12-26 — slice 1 (launch + basic-attack encounter) complete, all 44 tasks done; rescoped 2026-12-26 (slice 1 reduced to launch + basic-attack encounter; see Out of scope)
-
-**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, 2026-12-26, Option A). This slice's scope is defined by the 2026-12-26 rescope addendum in that decision record. The requirements below are the authoritative feature-level statement for slice 1.
+**Input**: User description: "Use the handoff summary in .specify/assessments/3d-adv-game/decision.md to specify the approved concept" — approved concept per [decision.md](../../../.specify/assessments/3d-adv-game/decision.md) (gate verdict: **go**, Option A). The requirements below are the authoritative feature-level statement for slice 1.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,11 +89,11 @@ A player uses an Xbox controller to move a character in a minimal placeholder ar
 
 ## Out of scope (pending game design — no future slice scheduled)
 
-The authoritative record of this rescope is the 2026-12-26 addendum in [.specify/assessments/3d-adv-game/decision.md](../../../.specify/assessments/3d-adv-game/decision.md), as superseded by its 2026-12-26 amendment invalidating the future-slice plan: the excluded scope below was tentatively planned as a future slice (`specs/003-combat-system`) to be specified via `/speckit-specify`, but that plan is invalidated — with features 001 and 002 complete, the repository is an engine template without game content, and any new spec is pending further game-design work, not scheduled. This slice MUST NOT include:
+With features 001 and 002 complete, the repository is an engine template without game content, and any new spec is pending further game-design work, not scheduled. This slice MUST NOT include:
 
 - The full action-combat moveset: dodge/flight positioning, just-attack chain windows, heavy/air attacks, camera control.
 - Enemy AI (chase/attack behavior), player health, and lose states.
 - The handcrafted 3D environment and 3DS/JRPG-style art direction.
 - The adventure loop: objective, win state, lose state, restart.
-- The effect-trait/combo system (killed 2026-12-26 per `.specify/assessments/trait-system/decision.md`; design source retained at `.specify/assessments/trait-system/` — any future work starts from game design and a fresh decision record, not from this spec).
+- The effect-trait/combo system (killed per `.specify/assessments/trait-system/decision.md`; design source retained at `.specify/assessments/trait-system/` — any future work starts from game design and a fresh decision record, not from this spec).
 - Keyboard/mouse input fallback; pause on tab-focus loss.

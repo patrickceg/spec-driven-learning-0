@@ -1,14 +1,14 @@
 # Research: Browser-Based 3D Action Adventure — Slice 1
 
-**Feature**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Phase**: 0 (Outline & Research)
+**Feature**: `001-3d-adv-game` | **Phase**: 0 (Outline & Research)
 
-This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Context and records best-practice research for each dependency and integration. Format per decision: **Decision / Rationale / Alternatives considered**. Scope excluded from this slice is recorded in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md` and is not restated here.
+This document resolves every `NEEDS CLARIFICATION` from the plan's Technical Context and records best-practice research for each dependency and integration. Format per decision: **Decision / Rationale / Alternatives considered**. Scope excluded from this slice is recorded in spec.md's Out of scope section and is not restated here.
 
 ---
 
 ## R1. Rendering technology / engine
 
-**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. This document owns the line choice; the **current pinned version is authored in [README.md](../../../README.md) §3** (authoritative home for tooling versions; recorded in `package.json` + lock file at project setup). Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
+**Decision**: three.js (r18x line) with `WebGPURenderer` and TSL node materials. This document owns the line choice; the **current pinned version is authored in `package.json` + lock file** at project setup. Platform support is gated by our own detection (see R6) *before* the renderer is created, so three.js's automatic WebGL2 fallback never silently activates on unsupported platforms.
 
 **Rationale**:
 - As of late 2026, `WebGPURenderer` is production-ready (since ~r171, refined through r186+); WebGPU is baseline across major browsers.
@@ -128,23 +128,3 @@ Any check fails → render a clear requirements message ("Chromium on Linux with
 | Performance Goals | Per spec FR-005/SC-002; strategy in R9 |
 | Constraints | Constitution Apache-2.0 Clean principle; spec FR-007/FR-008; input per R5; sourcing per R7 |
 | Scale/Scope | 1 minimal placeholder arena, 1 passive placeholder enemy, basic attack only (spec FR-002/FR-003) |
-
----
-
-## Amendment log
-
-- **2026-12-26** — What changed: R1's pointer to "README.md §3
-  (authoritative home for tooling versions)" is superseded; that home was
-  removed (constitution 2.0.0 deleted the tooling-versions clause, and the
-  README section was deleted the same day). Why: constitution 2.0.0–2.2.0
-  removed the file-specific version-home clause and added research
-  documents to Principle II's point-in-time exception, so this entry
-  records the version facts as they stood at writing time. *(Superseded
-  rule: per constitution v2.5.0, research documents under `specs/` are
-  living documents and MAY be edited directly.)* Snapshot: the
-  three.js requirement was the **r18x line** (R1 decision above), with
-  `WebGPURenderer` production-readiness data points of ~r171 through r186+
-  (R1 rationale); no exact pin existed at writing time — the README row's
-  "exact pin recorded in this row" claim was never true in any revision.
-  Authoritative current source for the exact pin when chosen: `package.json`
-  + lock file, recorded at project setup.

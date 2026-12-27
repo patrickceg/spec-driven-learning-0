@@ -1,6 +1,6 @@
 # Data Model: Browser-Based 3D Action Adventure — Slice 1
 
-**Feature**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Phase**: 1 (Design & Contracts)
+**Feature**: `001-3d-adv-game` | **Phase**: 1 (Design & Contracts)
 
 Entities are extracted from the spec's *Key Entities* and requirements. All game logic entities are plain TypeScript modules (no DOM/GPU dependency) so they are unit-testable with Vitest. Numeric values marked *(tunable)* are initial defaults subject to playtest tuning during implementation; where no default exists yet, an initial default must be recorded in this document's home sections during implementation.
 
@@ -75,7 +75,7 @@ PlayerCharacter * ── 1 Enemy (damages; hit detection in combat.ts)
 GameState 1 ── 1 PlayerCharacter, 1 Enemy, 1 Arena (owns the run)
 ```
 
-## Out of scope (deliberately — recorded in the 2026-12-26 rescope addendum, `.specify/assessments/3d-adv-game/decision.md`)
+## Out of scope (deliberately — see spec.md Out of scope section)
 
 - Save/persistence entities — no storage (research.md R8).
 - Multiplayer session entities — single-player only, ever (FR-007).

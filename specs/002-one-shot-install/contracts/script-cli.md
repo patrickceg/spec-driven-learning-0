@@ -1,6 +1,6 @@
 # Contract: `install.sh` CLI
 
-**Feature**: `002-one-shot-install` | **Date**: 2026-12-26
+**Feature**: `002-one-shot-install`
 **Implements**: spec FR-001–FR-006, FR-009; scenarios in [quickstart.md](./quickstart.md)
 
 ## Invocation

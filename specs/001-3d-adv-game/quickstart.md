@@ -1,6 +1,6 @@
 # Quickstart & Validation Guide: Browser-Based 3D Action Adventure — Slice 1
 
-**Feature**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Phase**: 1 (Design & Contracts)
+**Feature**: `001-3d-adv-game` | **Phase**: 1 (Design & Contracts)
 
 This guide defines the runnable validation scenarios that prove the slice works end-to-end. It maps to the spec's acceptance scenarios (US1–US2) and success criteria (SC-001–SC-004). Details live in the referenced contracts and [data-model.md](./data-model.md) — this file is the run/validate procedure, not implementation documentation.
 

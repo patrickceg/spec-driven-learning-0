@@ -17,7 +17,7 @@
 ## Path Conventions
 
 - **Single project**: `install.sh`, `scripts/`, `tests/` at repository root
-- Paths below follow plan.md Project Structure (YAGNI-trimmed 2026-12-26)
+- Paths below follow plan.md Project Structure
 
 ---
 
@@ -102,13 +102,13 @@
 
 **Purpose**: Final validation and cross-cutting quality gates
 
-**Status**: CLOSED 2026-12-26 — T023–T025 completed; T026–T027 CANCELLED (owner decision, see task lines). No work remains in this phase.
+**Status**: CLOSED — T023–T025 completed; T026–T027 CANCELLED (owner decision, see task lines). No work remains in this phase.
 
 - [X] T023 Run `shellcheck install.sh scripts/installers/*.sh tests/install/*.bats` — zero warnings across all scripts and test files.
 - [X] T024 Run `bats tests/install/` — all test files pass (os-gate, idempotency, failure-reporting, installers).
 - [X] T025 Execute quickstart.md §2 automated validation gate — confirm every expected outcome (OS gate scenarios, idempotency, failure aggregation, per-installer behavior, fail-fast, Node.js FR-010 scenarios).
-- [C] T026 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual E2E validation on a fresh Ubuntu 26.04 VM per quickstart.md §3 (documented Test-First exception): first run all `[pass]` exit 0 in <30 min (SC-001), second run all `[skip]` exit 0 in <2 min (SC-002), post-run `npm run dev` and `npm run test:e2e` work without further system installs. **CANCELLED 2026-12-26** (owner decision; not performed).
-- [C] T027 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual failure-path validation per quickstart.md §4: OS gate on non-Ubuntu/non-26.04 system (clear message, non-zero exit, nothing installed); recovery from interrupted first run (Ctrl-C during apt, re-run converges to all-pass). **CANCELLED 2026-12-26** (owner decision; not performed).
+- [C] T026 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual E2E validation on a fresh Ubuntu 26.04 VM per quickstart.md §3 (documented Test-First exception): first run all `[pass]` exit 0 in <30 min (SC-001), second run all `[skip]` exit 0 in <2 min (SC-002), post-run `npm run dev` and `npm run test:e2e` work without further system installs. **CANCELLED** (owner decision; not performed).
+- [C] T027 (manual fresh-VM validation — documented Test-First exception, requires real Ubuntu 26.04 machine) Manual failure-path validation per quickstart.md §4: OS gate on non-Ubuntu/non-26.04 system (clear message, non-zero exit, nothing installed); recovery from interrupted first run (Ctrl-C during apt, re-run converges to all-pass). **CANCELLED** (owner decision; not performed).
 
 ---
 
@@ -189,7 +189,7 @@ With multiple developers:
    - Developer B: US2 (T020) — README manual steps
    - Developer C: US3 T021 (README script reference)
 3. After US1 modules exist: Developer A or C does T022 (script comments)
-4. Team converges for Polish (T023–T027) — **phase closed 2026-12-26**: T023–T025 completed; T026–T027 CANCELLED (see task lines)
+4. Team converges for Polish (T023–T027) — **phase closed**: T023–T025 completed; T026–T027 CANCELLED (see task lines)
 
 ---
 
@@ -203,4 +203,4 @@ With multiple developers:
 - No `eval`, no `curl | sh`, official sources only (plan ASVS L1 checkpoint)
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
-- Documented Test-First exceptions: shellcheck/bats-core manual install (T002); fresh-VM E2E manual run (T026–T027) — **T026–T027 CANCELLED 2026-12-26** (owner decision); these exceptions no longer apply to any pending work
+- Documented Test-First exceptions: shellcheck/bats-core manual install (T002); fresh-VM E2E manual run (T026–T027) — **T026–T027 CANCELLED** (owner decision); these exceptions no longer apply to any pending work

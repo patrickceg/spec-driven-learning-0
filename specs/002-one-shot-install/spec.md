@@ -2,9 +2,7 @@
 
 **Feature Branch**: `002-one-shot-install`
 
-**Created**: 2026-12-26
-
-**Status**: Implemented 2026-12-26 — all tasks complete (T026/T027 manual fresh-VM validation cancelled by owner decision; see tasks.md)
+**Status**: Implemented — all tasks complete (T026/T027 manual fresh-VM validation cancelled by owner decision; see tasks.md)
 
 **Input**: User description: "An install script to set up any dependencies that are not managed by npm or other code package managers for an Ubuntu machine, so that onboarding or resetting after a fresh install is repeatable and recorded by actual scripts rather than documents. For anything that cannot fit in the script, they can go as manual install steps in README.md."
 

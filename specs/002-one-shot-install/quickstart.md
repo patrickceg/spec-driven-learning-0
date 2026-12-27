@@ -1,6 +1,6 @@
 # Quickstart: Validating the One-Shot Install Script
 
-**Feature**: `002-one-shot-install` | **Date**: 2026-12-26
+**Feature**: `002-one-shot-install`
 **Proves**: spec SC-001–SC-004, FR-001–FR-010
 **Details referenced, not duplicated**: dependency registry in
 [data-model.md](./data-model.md); CLI/output contract in
@@ -105,5 +105,5 @@ git clone <repo-url> && cd <repo>
 ## 6. After validation
 
 Record results (dates, timings, machine specs) in the feature's task notes when
-executing tasks.md; do not rewrite this guide to match later changes — append a dated
-amendment per constitution Principle II if a decision here is superseded.
+executing tasks.md. This guide is a living document — update it in place when
+validation procedures change.

@@ -1,6 +1,6 @@
 # Data Model: One-Shot Install Script
 
-**Feature**: `002-one-shot-install` | **Date**: 2026-12-26 | **Plan**: [plan.md](./plan.md)
+**Feature**: `002-one-shot-install` | **Plan**: [plan.md](./plan.md)
 
 No persistent application data. One entity, from spec.md Key Entities:
 
@@ -14,7 +14,7 @@ Authoritative homes (referenced, not restated):
 - Which dependencies the script installs: the installer modules themselves —
   `scripts/installers/*.sh` (one module per dependency); until
   implementation, the intended set is recorded in plan.md Technical Context
-- Install methods: [research.md](./research.md) R1–R4 + 2026-12-26 amendment log
+- Install methods: [research.md](./research.md) R1–R4
 - CLI/output format: [contracts/script-cli.md](./contracts/script-cli.md)
 
 Per-run results (pass/skip/fail per dependency) are printed to stdout only;

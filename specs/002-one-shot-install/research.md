@@ -1,6 +1,6 @@
 # Research: One-Shot Install Script
 
-**Feature**: `002-one-shot-install` | **Date**: 2026-12-26 | **Plan**: [plan.md](./plan.md)
+**Feature**: `002-one-shot-install` | **Plan**: [plan.md](./plan.md)
 
 Resolves every NEEDS CLARIFICATION from plan.md Technical Context. The installer
 modules (`scripts/installers/*.sh`) are the reference for *what* the script
@@ -12,16 +12,19 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 
 ## R1. Node.js + npm install method
 
-**Decision**: Install from the **official Ubuntu 26.04 apt repository** (`sudo apt install nodejs npm`). Ubuntu 26.04 LTS (Resolute) ships Node.js 22.x in its default repo — verified December 2026 — which satisfies the project's Node 20+ requirement ([README.md](../../../README.md) §1). Idempotency check: `command -v node` plus a major-version ≥ 20 check; verify: `node --version` and `npm --version` exit 0.
+**Decision**: Install from the **official nodejs.org prebuilt Linux x64 tarball**, user-mode (no sudo). Resolve the current LTS version at run time from `https://nodejs.org/dist/index.json` (entries with `lts !== false`, newest first); download `node-v<version>-linux-x64.tar.xz` from `https://nodejs.org/dist/v<version>/`; verify its SHA256 against that release's `SHASUMS256.txt` (same HTTPS origin) before extracting; extract to `$HOME/.local/node-v<version>-linux-x64/`; symlink `node`, `npm`, `npx` into `$HOME/.local/bin` (on PATH for future login shells via Ubuntu's default `~/.profile`); `install.sh` prepends `$HOME/.local/bin` to its own PATH so later steps (`npm ci`, Playwright) use it in the same run. Skip rule: if `node` on PATH already reports a major version ≥ the resolved LTS major, skip (no downgrade, idempotent). Verify: `node --version` and `npm --version` exit 0.
 
-**Rationale**: The distro package is signed, maintained by Canonical, requires no third-party repository or GPG key management, and meets the stated requirement. Simplest path that satisfies SC-001; aligns with YAGNI.
+**Rationale**: Ubuntu 26.04's APT Node.js (22.x) is older than the current LTS available at nodejs.org. The official distribution supports user-mode installation — the tarball extracts entirely within the home directory (no sudo, no system directories) and bundles node/npm/npx. Runtime LTS resolution replaces a stale-prone pin with ~one cached HTTP fetch.
 
 **Alternatives considered**:
-- **NodeSource APT repo** (offers Node 22/24/26 on 26.04 via a `nodistro` suite): rejected — adds a third-party repo trust anchor and GPG key lifecycle for no required benefit (distro Node 22 already meets the 20+ requirement). May be revisited if a future slice needs a newer Node than the distro ships.
-- **nvm** (user-local): rejected — user-local rather than system-level, doesn't fit the spec's "system-level dependencies" framing, and complicates sudo contexts.
+- **Ubuntu 26.04 apt repository** (`sudo apt install nodejs npm`): rejected — ships Node.js 22.x, older than the current nodejs.org LTS; requires sudo.
+- **Exact version pin in the script**: rejected — goes stale and recreates the original complaint within months.
+- **NodeSource APT repo**: rejected — third-party repo, needs sudo, not "directly from nodejs.org".
+- **nvm**: rejected — user-mode but adds a version manager plus shell-integration complexity; YAGNI.
+- **Appending a PATH export line to the user's `~/.bashrc`**: rejected — symlinks into `~/.local/bin` achieve the same with no shell-rc editing, since Ubuntu's default `~/.profile` already puts `$HOME/.local/bin` on PATH.
 - **snap node**: rejected — confinement issues with native build tooling; not the standard dev experience.
 
-**Provenance**: Ubuntu archive (signed apt) — official channel, Apache-2.0 Clean gate satisfied (no third-party code committed).
+**Provenance**: nodejs.org official prebuilt binaries over HTTPS with SHA256 verification — official channel, Apache-2.0 Clean gate satisfied (Node.js is MIT-licensed; nothing is committed to the repo — the script downloads at run time).
 
 ## R2. Playwright Chromium browser binary + system libraries
 
@@ -66,12 +69,13 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 
 ## R5. Script structure and module contract
 
-**Decision**: Root-level **`install.sh`** entry point plus sourced modules under **`scripts/lib/`** (`os-detect.sh`, `report.sh`, `installers/*.sh`) — the structure already anticipated by [README.md](../../../README.md) §8. Each installer module implements a uniform function contract (detailed in [contracts/installer-module.md](./contracts/installer-module.md)): metadata (`dep_name`, required/optional), `is_installed`, `install`, `verify`. `install.sh` orchestrates: OS gate → runtime-dep fail-fast (FR-009) → for each dependency: skip-if-present → install → verify → record result → aggregated summary + exit code (FR-003/FR-004).
+**Decision**: Root-level **`install.sh`** entry point plus sourced modules under **`scripts/installers/`** (`<name>.sh`, one per dependency). The OS gate, runtime-dep fail-fast, and reporting functions (`record_pass`/`record_skip`/`record_fail`/`print_summary`) are folded into `install.sh` itself — small, single-consumer, and testable through `install.sh` runs. Each installer module implements a uniform function contract (detailed in [contracts/installer-module.md](./contracts/installer-module.md)): metadata (`dep_name`, required/optional), `is_installed`, `install`, `verify`. `install.sh` orchestrates: OS gate → runtime-dep fail-fast (FR-009) → for each dependency: skip-if-present → install → verify → record result → aggregated summary + exit code (FR-003/FR-004).
 
-**Rationale**: One discoverable entry point (US3/FR-006); per-dependency modules are independently unit-testable with bats (mocked) and lintable with shellcheck; the uniform contract makes adding a future dependency a new module, not an edit to orchestration logic.
+**Rationale**: One discoverable entry point (US3/FR-006); per-dependency modules are independently unit-testable with bats (mocked) and lintable with shellcheck; the uniform contract makes adding a future dependency a new module, not an edit to orchestration logic. The YAGNI trim dropped the `scripts/lib/` nesting level — with the framework files folded into `install.sh`, `lib/` no longer denoted anything.
 
 **Alternatives considered**:
 - **Single monolithic `install.sh`**: rejected — untestable in isolation per dependency; bats would need to mock the whole script's environment for every test.
+- **Separate `scripts/lib/` for framework modules** (`os-detect.sh`, `report.sh`): rejected — each has exactly one consumer (the orchestrator) and is testable through `install.sh` runs; separate files were excessive.
 - **A declarative manifest file (e.g. YAML/JSON) + generic engine**: rejected — over-engineering for ~6 dependencies (YAGNI); a separate manifest risks drifting from the installer code (constitution Principle II); the module itself is the registry entry.
 
 ## R6. OS detection and gate behavior
@@ -87,7 +91,7 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 
 ## R7. Test strategy (bats-core + shellcheck, installers mocked)
 
-**Decision**: Confirmed the pre-selected tools ([README.md](../../../README.md) §8): **bats-core** for unit tests, **shellcheck** for lint. Mocking approach: each bats test's `setup()` creates a stub directory inside `$BATS_TEST_TMPDIR`, writes fake `apt`/`apt-get`/`snap`/`npx`/`curl`/`vulkaninfo`/`node` etc. executables that return controlled output/exit codes, and **prepends the stub directory to `PATH`** — the script under test then runs fully isolated from the real system and network. Tests assert exit status, output (per-dep PASS/FAIL lines, summary), and skip/install/verify behavior for success, already-installed, and failure paths. shellcheck runs over `install.sh`, `scripts/lib/*.sh`, `scripts/lib/installers/*.sh`, and the `.bats` files (with `# shellcheck shell=bats` directives). Tests run in a temp dir; no real system state is touched.
+**Decision**: Confirmed the pre-selected tools ([README.md](../../../README.md) §8): **bats-core** for unit tests, **shellcheck** for lint. Mocking approach: each bats test's `setup()` creates a stub directory inside `$BATS_TEST_TMPDIR`, writes fake `apt`/`apt-get`/`snap`/`npx`/`curl`/`vulkaninfo`/`node` etc. executables that return controlled output/exit codes, and **prepends the stub directory to `PATH`** — the script under test then runs fully isolated from the real system and network. Tests assert exit status, output (per-dep PASS/FAIL lines, summary), and skip/install/verify behavior for success, already-installed, and failure paths. shellcheck runs over `install.sh`, `scripts/installers/*.sh`, and the `.bats` files (with `# shellcheck shell=bats` directives). Tests run in a temp dir; no real system state is touched.
 
 **Rationale**: PATH stubbing is the standard bats mocking pattern and requires no test framework beyond bats itself; it lets every FR scenario (idempotency, failure aggregation, OS gate) be tested deterministically on any machine — including machines that are not Ubuntu 26.04.
 
@@ -104,7 +108,7 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 - **No global `set -e`** in `install.sh`; each installer's commands are wrapped with explicit error capture so a failure in one dependency does not abort the run — FR-004 requires listing *both* what succeeded and what failed, which demands continuing past failures.
 - **Idempotency = check-then-install**: every module's `is_installed` runs first; present → skip with a "already present" record; absent → `install` → `verify`. Re-running after a partial failure therefore recovers from intermediate states (spec edge case) because each dependency independently re-checks its own state.
 - **Verification (FR-003)**: each module's `verify` runs a real check command (version query, `vulkaninfo`, `command -v`, etc.) and must exit 0; result recorded per dependency.
-- **Reporting (FR-003/FR-004)**: `report.sh` provides `record_pass` / `record_fail` / `record_skip`; at the end `install.sh` prints a summary listing every dependency with its outcome and exits 0 only if all *required* dependencies passed (skips count as pass); any required failure → non-zero exit with the failed list.
+- **Reporting (FR-003/FR-004)**: `install.sh` provides `record_pass` / `record_skip` / `record_fail` / `print_summary`; at the end it prints a summary listing every dependency with its outcome and exits 0 only if all *required* dependencies passed (skips count as pass); any required failure → non-zero exit with the failed list.
 - **Fail-fast (FR-009)**: before any install action, the script checks its own runtime deps (bash version, `apt`, `sudo`, `curl`, coreutils) and exits non-zero with a clear message if unmet.
 
 **Rationale**: This pattern satisfies FR-002/FR-003/FR-004/FR-009 directly, keeps each dependency's logic independent (R5), and makes every behavior unit-testable with stubs (R7).
@@ -119,88 +123,13 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 
 | ID | Unknown resolved | Decision |
 |----|-------------------|----------|
-| R1 | Node.js install method | Ubuntu 26.04 official apt repo (`nodejs` + `npm`, Node 22 ≥ required 20) |
+| R1 | Node.js install method | nodejs.org official prebuilt Linux x64 tarball, user-mode into `~/.local`, SHA256-verified, current LTS resolved at run time from `dist/index.json` |
 | R2 | Playwright browser + libs; npm ci orchestration | `npx playwright install --with-deps chromium` via pinned local Playwright (≥1.61 for resolute; `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64` fallback); script delegates `npm ci` when node_modules absent |
 | R3 | Chromium validation browser | `snap install chromium` (official Canonical path; apt chromium-browser is a snap transitional wrapper on 26.04) |
 | R4 | Headless WebGPU stack | apt: `libvulkan1 mesa-vulkan-drivers vulkan-tools xvfb xauth`; verify via `vulkaninfo --summary` |
-| R5 | Script structure | `install.sh` + sourced modules `scripts/lib/{os-detect,report}.sh` + `scripts/lib/installers/*.sh` with uniform function contract |
+| R5 | Script structure | `install.sh` (entry point + OS gate + reporting + orchestration) + sourced modules `scripts/installers/*.sh` with uniform function contract |
 | R6 | OS detection / gate | `/etc/os-release` ID+VERSION_ID; hard exit non-zero with clear message unless Ubuntu 26.04; no override flag |
 | R7 | Test approach | bats-core with PATH stubs in `$BATS_TEST_TMPDIR`; shellcheck over all scripts + bats files; manual one-time install of both tools (README §8 exception) |
 | R8 | Error/idempotency pattern | No global `set -e`; check-then-install per dep; per-dep verify; aggregated report; exit non-zero on any required failure; fail-fast runtime-dep check |
 
-**License provenance (constitution Principle IV)**: all scripts are original work authored in-repo under Apache-2.0 (repo `LICENSE`); no third-party code or assets are committed. Install channels are official only: Ubuntu signed apt archive (R1, R4), Canonical snap store (R3), npm lock file + Playwright CDN via pinned local Playwright (R2).
-
----
-
-## Amendment log
-
-- **2026-12-26** — **What changed**: R1 (Node.js + npm via Ubuntu 26.04 apt) is
-  superseded. **When**: 2026-12-26, maintainer decision during planning.
-  **Why**: Ubuntu 26.04's APT Node.js (22.x) is older than the current LTS
-  available at nodejs.org; the maintainer directed the script to install
-  Node.js directly from nodejs.org, user-mode if possible.
-  **Research result**: user-mode IS possible — the official nodejs.org
-  Linux x64 prebuilt tarball extracts entirely within the home directory
-  (no sudo, no system directories) and bundles node/npm/npx; the current
-  LTS is resolvable at run time from `https://nodejs.org/dist/index.json`
-  (entries with `lts !== false`, newest first); each release publishes
-  `SHASUMS256.txt` for SHA256 verification of the tarball.
-  **New decision (supersedes R1)**: resolve the current LTS version at run
-  time from `dist/index.json`; download
-  `node-v<version>-linux-x64.tar.xz` from `https://nodejs.org/dist/v<version>/`;
-  verify its SHA256 against that release's `SHASUMS256.txt` (same HTTPS
-  origin) before extracting; extract to `$HOME/.local/node-v<version>-linux-x64/`;
-  symlink `node`, `npm`, `npx` into `$HOME/.local/bin` (on PATH for future
-  login shells via Ubuntu's default `~/.profile`); `install.sh` prepends
-  `$HOME/.local/bin` to its own PATH so later steps (`npm ci`, Playwright)
-  use it in the same run. Skip rule: if `node` on PATH already reports a
-  major version ≥ the resolved LTS major, skip (no downgrade, idempotent).
-  **Alternatives considered**: exact version pin in the script (rejected —
-  goes stale and recreates the original complaint within months); NodeSource
-  APT repo (rejected — third-party repo, needs sudo, not "directly from
-  nodejs.org"); nvm (rejected — user-mode but adds a version manager plus
-  shell-integration complexity; YAGNI); appending a PATH export line to the
-  user's `~/.bashrc` (rejected — symlinks into `~/.local/bin` achieve the
-  same with no shell-rc editing, since Ubuntu's default `~/.profile` already
-  puts `$HOME/.local/bin` on PATH).
-  **Authoritative current sources**: spec.md FR-010 (requirement) and this
-  amendment (method); plan.md Technical Context and data-model.md updated to
-  reference this amendment. Original R1 text above is untouched per
-  constitution Principle II (point-in-time records; *superseded rule — per
-  constitution v2.5.0, research documents under `specs/` are living
-  documents and MAY be edited directly*).
-- **2026-12-26** — **What changed**: mentions of README.md §1–§8 as the
-  authoritative home of the dependency inventory are removed from this
-  feature's artifacts (this document's header, plan.md, data-model.md,
-  quickstart.md). **When**: 2026-12-26, maintainer direction. **Why**: the
-  script naturally becomes the main reference for the dependencies it
-  installs; citing README as the inventory home risks drift being resolved
-  in README's favor and damaging the script's usability. **New home**: the
-  installer modules (`scripts/lib/installers/*.sh`) are the reference for
-  what the script installs; README.md retains only its spec-mandated roles —
-  run instructions (FR-006) and manual steps for non-scriptable items
-  (FR-007). Citations of README inside the original R1–R8 text above are
-  historical records, not current authority. **Authoritative current
-  sources**: this amendment; plan.md "Inventory-home re-evaluation" block.
-- **2026-12-26** — **What changed**: YAGNI trim of the planned directory
-  structure. `os-detect.sh` and `report.sh` are folded into `install.sh`
-  (small, single-consumer, testable through `install.sh` runs); the
-  `scripts/lib/` nesting level is dropped — installers live at
-  `scripts/installers/*.sh` (R5's module-per-dependency contract is
-  unchanged); the committed `tests/stubs/` directory is dropped — R7
-  already specifies stubs are generated per-test inside
-  `$BATS_TEST_TMPDIR`. **When**: 2026-12-26, maintainer request to confirm
-  the structure against YAGNI and trim elements with ≥50% confidence of
-  being excessive. **Why**: fewer files and nesting levels for a small
-  install script; no behavior change. **Authoritative current source**:
-  plan.md Project Structure / Structure Decision. Original R5/R7 text above
-  is untouched per constitution Principle II (point-in-time records;
-  *superseded rule — per constitution v2.5.0 this is a living document,
-  editable directly*); their `scripts/lib/` paths are historical.
-- **2026-12-26** — **What changed**: this document's header path is updated
-  from `scripts/lib/installers/*.sh` to `scripts/installers/*.sh` to match
-  the third amendment above (YAGNI trim dropped the `scripts/lib/` nesting).
-  The header was previously updated for README references (second amendment)
-  but the path was not corrected. **When**: 2026-12-26. **Why**: the header
-  referenced a stale path after the directory restructure. **Authoritative
-  current source**: plan.md Project Structure / Structure Decision.
+**License provenance (constitution Principle IV)**: all scripts are original work authored in-repo under Apache-2.0 (repo `LICENSE`); no third-party code or assets are committed. Install channels are official only: nodejs.org dist with SHA256 verification (R1), Ubuntu signed apt archive (R4), Canonical snap store (R3), npm lock file + Playwright CDN via pinned local Playwright (R2).

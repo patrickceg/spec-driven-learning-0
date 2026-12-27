@@ -1,12 +1,12 @@
 # Implementation Plan: Browser-Based 3D Action Adventure — Slice 1: Launch & Basic-Attack Encounter
 
-**Branch**: `001-3d-adv-game` | **Date**: 2026-12-26 | **Spec**: [spec.md](./spec.md)
+**Branch**: `001-3d-adv-game` | **Spec**: [spec.md](./spec.md)
 
-> **Current status (2026-12-26)**: Implementation complete — all 44 tasks done; see [spec.md](./spec.md) Status and [tasks.md](./tasks.md). The constitution-check evaluations below are dated historical records (run against constitution v2.2.0); per constitution v2.5.0 these artifacts are living documents, and forward-looking statements inside them (e.g. "Open action for `/speckit-tasks`") are superseded.
+> **Status**: Implementation complete — all 44 tasks done; see [spec.md](./spec.md) Status and [tasks.md](./tasks.md).
 
 ## Summary
 
-Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) with exact pins in `package.json` + lock file — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded once in the 2026-12-26 addendum to `.specify/assessments/3d-adv-game/decision.md`; this plan does not restate it.
+Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-009, SC-001–SC-004): launch in Chromium on Linux with WebGPU plus one basic-attack encounter against a passive placeholder enemy, driven by an Xbox controller. Technical approach resolved in [research.md](./research.md) (decisions R1–R9). Requirement values are owned by the spec, project-wide rules by the constitution, architecture constraints by this plan's Technical Context, and current tooling versions by [README.md](../../../README.md) with exact pins in `package.json` + lock file — per the constitution's Single Source of Truth principle, this plan references those homes rather than restating them. Scope excluded from this slice is recorded in spec.md's Out of scope section.
 
 ## Technical Context
 
@@ -16,7 +16,7 @@ Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-0
 
 **Storage**: Per research.md R8 — no game-state persistence; optional `localStorage` settings deferred until requested.
 
-**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with the GPU flags listed in [README.md](../../../README.md) §4 (flag choice decided in research.md R4) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. A second documented exception (recorded 2026-12-26 after the `/speckit-analyze` finding C1): the telemetry overlay-toggle e2e test (`tests/e2e/telemetry.spec.ts`, task T038) was written after the overlay implementation (`src/ui/telemetry.ts`, task T037); only the sampling-math unit tests (task T036) were written test-first for that module. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
+**Testing**: Vitest for pure logic (hit detection, damage, state machines, input mapping/deadzone, telemetry sampling math); Playwright Chromium e2e with the GPU flags listed in [README.md](../../../README.md) §4 (flag choice decided in research.md R4) for launch/flow smoke tests. Frame-rate validation (SC-002) is manual on the reference hardware defined in spec FR-005 — see [quickstart.md](./quickstart.md) — a documented exception to Test-First per constitution Principle III. A second documented exception: the telemetry overlay-toggle e2e test (`tests/e2e/telemetry.spec.ts`, task T038) was written after the overlay implementation (`src/ui/telemetry.ts`, task T037); only the sampling-math unit tests (task T036) were written test-first for that module. Task ordering MUST encode the constitution's Test-First principle (tests written before implementation).
 
 **Target Platform**: Per spec FR-001/FR-006; detection approach in research.md R6 and [contracts/platform-support.md](./contracts/platform-support.md).
 
@@ -32,16 +32,14 @@ Implement slice 1 as specified in [spec.md](./spec.md) (US1–US2, FR-001–FR-0
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-**Re-evaluation (2026-12-26, against constitution v2.2.0, post-rescope)** — supersedes all earlier passes. *(Version citation corrected 2026-12-26 per `/speckit-analyze` finding I1: it was originally recorded as v1.0.0, but the re-evaluation's reasoning — including the Principle II point-in-time exception and SHOULD relaxation — tracks constitution v2.2.0; the conclusions are unchanged and hold under v2.2.0.)*:
-
 - **I. Spec-Driven Development**: spec, plan, research, data-model, contracts, quickstart exist for the rescoped slice; tasks.md regenerated for slice 1. Compliant.
-- **II. Single Source of Truth**: the 2026-12-26 rescope is recorded exactly once (point-in-time addendum in `.specify/assessments/3d-adv-game/decision.md`, the constitution's justified exception) and referenced — not restated — from spec.md and this plan. This plan references authoritative homes rather than restating values. Compliant.
-- **III. Test-First**: tooling named here; test-first task ordering MUST be encoded in tasks.md (every implementation task preceded by its failing-test task). The single documented exception is manual frame-rate validation (SC-002) on reference hardware. Open action for `/speckit-tasks`.
+- **II. Single Source of Truth**: scope exclusions are recorded once in spec.md's Out of scope section and referenced — not restated — from this plan. This plan references authoritative homes rather than restating values. Compliant.
+- **III. Test-First**: tooling named here; test-first task ordering encoded in tasks.md (every implementation task preceded by its failing-test task). Documented exceptions: (a) manual frame-rate validation (SC-002) on reference hardware; (b) telemetry overlay-toggle e2e test (T038) written after overlay implementation (T037) — sampling-math unit tests (T036) were written test-first. Compliant with documented exceptions.
 - **IV. Apache-2.0 Clean**: asset-sourcing gate in research.md R7; release verification in quickstart.md §6. Compliant.
-- **V. Simplicity (YAGNI)**: the rescope itself is a YAGNI application — slice 1 carries only launch + basic encounter; no complexity violations to justify. Compliant.
+- **V. Simplicity (YAGNI)**: slice 1 carries only launch + basic encounter; no complexity violations to justify. Compliant.
 - **VI. Web Security Standard**: ASVS checkpoint below. Compliant.
 
-**Result**: PASS. Open action: tasks.md must encode test-first ordering (Principle III).
+**Result**: PASS.
 
 ### ASVS L1 Checkpoint (required by constitution Principle VI)
 
@@ -112,4 +110,4 @@ assets/                  # Placeholder geometry only — every file Apache-2.0-c
 
 > **Fill ONLY if Constitution Check has violations that must be justified**
 
-No unjustified violations — see the Constitution Check re-evaluation above (2026-12-26).
+No unjustified violations — see the Constitution Check above.

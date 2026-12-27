@@ -1,6 +1,6 @@
 # Contract: Installer Module (`scripts/installers/*.sh`)
 
-**Feature**: `002-one-shot-install` | **Date**: 2026-12-26
+**Feature**: `002-one-shot-install`
 **Implements**: spec FR-002, FR-003, FR-008; structure per research.md R5; registry
 semantics per [data-model.md](./data-model.md)
 

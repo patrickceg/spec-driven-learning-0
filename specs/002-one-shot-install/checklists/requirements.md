@@ -1,7 +1,6 @@
 # Specification Quality Checklist: One-Shot Install Script
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-12-26
 **Feature**: [Link to spec.md](../spec.md)
 
 ## Content Quality
