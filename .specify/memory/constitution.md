@@ -18,12 +18,9 @@ external standard document. When producing or editing an artifact, content
 SHOULD be referenced from its authoritative source, not copied. Any
 restatement MUST be verified against the authoritative source and MUST
 record the justification for the restatement (in the artifact or the
-feature's plan notes). Duplication found in review without a documented
-justification MUST be resolved by removing the copy and pointing to the
-source, never by syncing two copies.
-Assessment and gate records under `.specify/assessments/` are a justified
-exception to this principle and are governed by the separate Point-in-Time
-Records section below.
+feature's plan notes). Duplication found in review MUST be reported
+during that check, and the user MUST specify a resolution that complies
+with the rest of this section.
 
 ### III. Test-First (NON-NEGOTIABLE)
 
@@ -66,28 +63,6 @@ tailoring document activate when their documented trigger occurs (for
 example: adding a backend, accounts, or browser-stored settings) and MUST be
 re-reviewed at that time.
 
-## Point-in-Time Records
-
-This section governs record lifecycle for assessment and gate documents, not
-fact authorship. Assessment and gate documents under
-`.specify/assessments/` (intake, research, problem, concept, and decision
-records) snapshot decisions, validations, and evidence as they stood at a
-moment in time, and MUST NOT be rewritten to match later documents once
-their governing milestone — the `/speckit-assess-decide` gate decision — has
-been reached. Before that milestone the document is a living working draft:
-it MAY be edited, consolidated, or restructured. After the milestone,
-appending a dated amendment entry IS permitted when a later decision
-supersedes or corrects a reference in it; the original content MUST remain
-untouched, and the amendment MUST state what changed, when, and why, and
-point to the authoritative current source.
-
-Spec Kit implementation artifacts — specs, plans, task lists, feature
-research documents, and checklists under `specs/` — are NOT point-in-time
-records. Per Spec Kit's living-document model they MAY be edited at any
-time and SHOULD be kept synchronized with the implementation: when intended
-behavior changes, the spec is updated first and the derived artifacts
-(plan, tasks) are revised from it.
-
 ## Additional Constraints
 
 - Technology stack and tools are chosen per feature and recorded in the
@@ -103,9 +78,9 @@ behavior changes, the spec is updated first and the derived artifacts
 - The plan's Constitution Check gate MUST pass before Phase 0 research and
   be re-checked after Phase 1 design; violations must be justified or the
   design changed.
-- Duplication check: reviews MUST flag unjustified restatements across
-  artifacts (Single Source of Truth principle); copies are removed and the
-  authoritative source referenced instead.
+- Duplication check: reviews MUST report duplication found across
+  artifacts during that check (Single Source of Truth principle); the
+  user specifies the resolution, which must comply with that principle.
 - Quality gates before merge: all automated tests (unit and end-to-end)
   pass and static type checking is clean; the specific tools are defined in
   each feature's plan.
@@ -121,13 +96,46 @@ This constitution supersedes all other project practices. Amendments require
 a documented rationale and a semantic version bump (MAJOR for backward-
 incompatible principle removals or redefinitions, MINOR for new or materially
 expanded principles, PATCH for clarifications), applied when the amended
-version is committed. All pull requests and reviews MUST verify compliance
-with the principles above; complexity must be justified. Runtime development
-guidance lives in each feature's plan and tasks documents.
+version is committed. Amendment dates and timestamps — the version line and
+amendment log entries — MUST be recorded in UTC. All pull requests and
+reviews MUST verify compliance with the principles above; complexity must be
+justified. Runtime development guidance lives in each feature's plan and
+tasks documents.
 
-**Version**: 2.5.0 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-26
+**Version**: 3.0.1 | **Ratified**: 2026-12-25 | **Last Amended**: 2026-12-27
 
 **Amendment log**:
+
+- **3.0.1** (2026-12-27, PATCH — UTC dating convention for amendment
+  records): amendment dates and timestamps (the version line and amendment
+  log entries) MUST now be recorded in UTC, and this session's constitution
+  records are corrected from local time (2026-12-26 EST) to UTC
+  (2026-12-27): the 3.0.0 entry date and the Last Amended date. Rationale:
+  bare dates recorded in local time and UTC disagreed across records of the
+  same events (the `003-trait-system-judge` archive README's Retired date of
+  2026-12-27 UTC vs local-date records of 2026-12-26), making cross-record
+  timelines ambiguous; a single UTC convention removes the ambiguity. Older
+  amendment log entries (2.5.0 and earlier) are left as recorded, per owner
+  direction. Backward-compatible: no principle or compliance rule changes;
+  only date recording is clarified (precedent: 1.0.1).
+
+- **3.0.0** (2026-12-27, MAJOR — removal of the Point-in-Time Records
+  section and redefinition of duplication resolution in Principle II):
+  the Point-in-Time Records section is removed entirely; assessment and
+  gate documents under `.specify/assessments/` are no longer frozen at
+  the `/speckit-assess-decide` gate and, like all Spec Kit artifacts,
+  are living documents that MAY be edited to stay synchronized with the
+  software they describe. The Principle II exception for assessment and
+  gate records is removed with it. Duplication found in review is no
+  longer resolved by the reviewer (previously: remove the copy and
+  point to the source); it MUST instead be reported during that check
+  and the user MUST specify a resolution that complies with the rest of
+  Principle II. Rationale: point-in-time freezing conflicts with Spec
+  Kit's model of its artifacts as a living reference for the software
+  rather than an audit log, and reviewer-imposed resolutions overrode
+  the user's authority over their own artifacts. Backward-incompatible:
+  records frozen under 2.5.0 rules may now be edited, and duplication
+  resolutions follow the new reporting rule.
 
 - **2.5.0** (2026-12-26, MINOR — narrowing of Point-in-Time Records to
   assessment and gate documents): specs, plans, task lists, feature
