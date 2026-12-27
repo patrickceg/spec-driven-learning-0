@@ -29,6 +29,15 @@ Out of scope: combat encounters and enemy AI; special movement abilities (double
 
 Constraints: maintain the performance target defined in specs/001-3d-adv-game/spec.md FR-005 (reference, do not restate) and the slice performance budget in docs/map-designer-agent/slice-map-size-recommendation.md section 3.5 (reference, do not restate); Xbox controller input per 001 FR-004; single-player only; all assets original and Apache-2.0 clean per the constitution (named existing titles are tone references only — no derived assets); art direction and visual grammar per docs/concept-artist-agent/loop-storyboard-notes.md (3DS/Wii-era cartoon JRPG style, vibrant colors, caricatured proportions, restrained effects); path length floor ~125 m (no further shortening — readability lower bound)."
 
+## Clarifications
+
+### Session 2026-12-27
+
+- Q: When the player is riding the lift (parented moving platform) and presses the jump button, what should happen? → A: Jump works normally. The lift's vertical velocity is added to the jump (player can jump higher relative to the ground when on an ascending lift). Lift influence is validated via unit test only (no end-to-end test extension).
+- Q: Does the controller disconnect/reconnect prompt requirement from 001 FR-004 carry forward to this slice? → A: Yes, inherit full FR-004 (including the reconnect prompt).
+- Q: After the valve is activated and the lift rises to the ledge, what is the lift's long-term behavior — can the player ride it back down or call it back if they miss it? → A: One-shot lift: it rises once on activation and stays at the top; the player descends from the ledge by walking or jumping off (no fall damage this slice); there is no call button or return trip.
+- Q: If the player reloads the page or restarts the session after activating the valve, should the slice's progress (valve turned, lift at the top) persist, or reset to the initial state? → A: No persistence: reloading resets all slice state — the player respawns at the spawn point with the valve unturned and the lift at the bottom.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Spawn and See the Point of Interest (Priority: P1)
@@ -96,6 +105,7 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 2. **Given** the player is on the lift, **When** it rises at 1.0 m/s with 0.5 s ease-in/ease-out, **Then** the player is parented to the platform, keeps control throughout, and can step off anytime.
 3. **Given** the lift reaches the top (~7-8 s ride), **When** the player steps off, **Then** they are on a previously unreachable ledge +7 m above the floor with a vista (valley, fields, river, airship, switchback road).
 4. **Given** the player rides the lift, **When** they are on the platform, **Then** no cutscene plays and no fall damage applies.
+5. **Given** the lift has reached the top, **When** the player wants to return down, **Then** the lift stays at the top with no call option and the player descends by walking or jumping off the ledge (no fall damage).
 
 ---
 
@@ -105,7 +115,10 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **What happens when the player tries to leave the bowl?** → All boundaries are visible natural terrain (cliff top +12 m west/north, river 10 m wide at -2 m east, town wall/rooftops south) and are unreachable with the current ability set (verified margins: cliff 10.0× jump height, ledge 5.8×, river 3.0× max jump distance). There are no invisible walls.
 - **What happens when the player falls off the lift mid-ride?** → The player can step off anytime; no fall damage this slice. There is no death/respawn/out-of-bounds system.
 - **What happens when the player tries to jump the stream at walk speed?** → The walk jump covers ~1.3 m horizontal, which does not clear the 2.5 m stream. The player wades across at 1.0 m/s instead.
+- **What happens when the player jumps while on the lift?** → Normal jump physics apply; the lift's vertical velocity is added to the jump velocity (an ascending lift boosts jump height relative to the ground). The player leaves the platform's parenting after jumping. Validated via unit test only.
 - **What happens when a future ability unlock could reach a boundary?** → Boundary margins MUST be re-verified at each future ability unlock (standing rule).
+- **What happens if the player misses the lift or wants to return from the ledge?** → The lift is one-shot: it rises once on activation and stays at the top, with no call button or return trip. The player descends from the ledge by walking or jumping off (no fall damage this slice, no death/respawn system).
+- **What happens when the player reloads the page mid-slice?** → All slice state resets: the player respawns at the spawn point with the valve unturned and the lift at the bottom. There is no save or persistence mechanism this slice.
 
 ## Requirements *(mandatory)*
 
@@ -113,7 +126,7 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 
 - **FR-001**: System MUST provide a playable area of approximately 150 m × 160 m (2.4 ha) as one connected bowl at the outskirts of a town.
 - **FR-002**: System MUST spawn the player near the town edge facing the waystation, with the frame-1 camera composition showing the waystation lift tower and boiler as the distinct point of interest.
-- **FR-003**: System MUST support Xbox controller input for movement (analog stick walk/run, camera-relative) and single jump, per specs/001-3d-adv-game FR-004.
+- **FR-003**: System MUST support Xbox controller input for movement (analog stick walk/run, camera-relative) and single jump, per specs/001-3d-adv-game FR-004. The full FR-004 requirement set is inherited, including the reconnect prompt shown if the controller disconnects mid-session.
 - **FR-004**: System MUST implement character movement at walk 2.0 m/s and run 5.0 m/s (sustainable indefinitely), with stick radial deadzone 0.15, linear mapping, full deflection = run.
 - **FR-005**: System MUST implement camera-relative movement with ground acceleration 25 m/s², deceleration 35 m/s², and instant direction reversal.
 - **FR-006**: System MUST implement a single jump with fixed full-height impulse: height 1.2 m, gravity 22 m/s², airtime ~0.66 s, horizontal distance ~3.3 m at run / ~1.3 m at walk, air speed magnitude locked at takeoff (stick steers direction only), coyote time 0.12 s, jump input buffer 0.15 s. No variable jump height this slice.
@@ -124,7 +137,7 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **FR-011**: System MUST place the valve with a cyan signature ring on the far side of the boiler, requiring a short walk around the device (~14 m), with interact range 2.5 m, single button press, no control lock (valve wheel auto-spins ~1.0 s; activation completes even if the player walks away).
 - **FR-012**: System MUST display an in-range cue as the ring pulsing plus one button glyph, with no text.
 - **FR-013**: System MUST trigger the activation chain on valve turn: gauge needle sweeps red to green, 6-8 steam puffs, one 0.4 s cyan pressure-burst ring at the boiler base, then the lift rises.
-- **FR-014**: System MUST implement the lift as a moving platform at 1.0 m/s with 0.5 s ease-in/ease-out, parenting the player to it while keeping control throughout, allowing step-off anytime, with no cutscene and no fall damage.
+- **FR-014**: System MUST implement the lift as a moving platform at 1.0 m/s with 0.5 s ease-in/ease-out, parenting the player to it while keeping control throughout, allowing step-off anytime, with no cutscene and no fall damage. When the player jumps while on the lift, normal jump physics apply and the lift's vertical velocity is added to the jump velocity (an ascending lift boosts jump height relative to the ground). Lift velocity influence on jump is validated via unit test only. The lift is one-shot: it rises once on activation and stays at the top; there is no call button or return trip, and the player descends from the ledge by walking or jumping off (no fall damage this slice).
 - **FR-015**: System MUST provide a previously unreachable ledge +7 m above the floor, reached by the lift (~7-8 s ride), with a vista (valley, fields, river, airship, switchback road as the visible way onward).
 - **FR-016**: System MUST implement a third-person drone-like follow camera: 17 m behind and 8.5 m above the player, pitch fixed ~26.6° down, yaw-only orbit via right stick (max 135 deg/s, 0.1 s input ramp), follow smoothing ~0.2 s time constant, look-ahead ≤ 1.5 m in movement direction scaled by speed, vertical FOV 50 degrees.
 - **FR-017**: System MUST have no camera collision/occlusion handling this slice (accepted limitation, including clipping into south town geometry near the boundary when walking south).
@@ -134,10 +147,11 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **FR-021**: System MUST use only original assets that are Apache-2.0 clean per the constitution; named existing titles are tone references only — no derived assets.
 - **FR-022**: System MUST follow the art direction and visual grammar per docs/concept-artist-agent/loop-storyboard-notes.md (3DS/Wii-era cartoon JRPG style, vibrant colors, caricatured proportions, restrained effects).
 - **FR-023**: System MUST have no death/respawn/out-of-bounds system this slice.
-- **FR-024**: System MUST NOT include: combat encounters and enemy AI; special movement abilities (double-jump, crouch/crawl, i-frame dodge, dash gap-closer, cooldowns) and variable jump height; character swapping; audio of any kind; cutscenes; RPG-style incremental progression; additional interactibles or POIs; interiors; water simulation and swim systems; fall damage; camera collision, pitch orbit, auto-recenter, contextual lean-in; streaming/chunking beyond static mesh merging; a second route to the ledge.
+- **FR-024**: System MUST NOT include: combat encounters and enemy AI; special movement abilities (double-jump, crouch/crawl, i-frame dodge, dash gap-closer, cooldowns) and variable jump height; character swapping; audio of any kind; cutscenes; RPG-style incremental progression; additional interactibles or POIs; interiors; water simulation and swim systems; fall damage; camera collision, pitch orbit, auto-recenter, contextual lean-in; streaming/chunking beyond static mesh merging; a second route to the ledge; save/persistence systems (slice state resets on reload per FR-028).
 - **FR-025**: System MUST enforce a path length floor of ~125 m (no further shortening — readability lower bound).
 - **FR-026**: System MUST re-verify boundary margins at each future ability unlock (standing rule).
 - **FR-027**: System MUST NOT use the interior stream as a boundary (wade-anywhere rule); any future water boundary must be river-class (≥ ~10 m wide, ≥ 3.0× max jump distance, visible bank edge).
+- **FR-028**: System MUST NOT persist slice state across page reloads or session restarts; reloading resets all state — the player respawns at the spawn point with the valve unturned and the lift at the bottom.
 
 ### Key Entities *(include if feature involves data)*
 
