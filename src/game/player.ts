@@ -267,6 +267,10 @@ export function createPlayer(
           coyoteTimer = 0;
           options.eventBus?.emit("landed", { position: { ...position } });
         }
+      } else if (groundH > position.y + STEP_UP) {
+        // Step too high to mount (wall-like): hold position. The probe
+        // rules normally prevent approaching this; this is the safety net
+        // that keeps steep terrain unclimbable (SC-006 margins hold).
       } else if (groundH >= position.y - STEP_DOWN) {
         // Snap up/down — this is what carries the player on the rising
         // lift platform (per-frame platform delta via the ground query).

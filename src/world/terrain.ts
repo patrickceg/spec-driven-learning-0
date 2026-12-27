@@ -179,7 +179,7 @@ export const PATH_WAYPOINTS: readonly { x: number; z: number }[] = [
   { x: 75, z: 58 }, // ford north exit (crosses the stream at x = 75)
   { x: 69, z: 45 },
   { x: 67, z: 32 }, // terrace south edge
-  { x: 67, z: 26 }, // terrace center
+  { x: 67, z: 30.5 }, // terrace arrival (south of the boiler)
 ];
 
 /** Length of the walkable golden path in meters (FR-025 floor: ~125 m). */
@@ -327,10 +327,12 @@ function colliderContains(c: Collider, x: number, z: number): boolean {
 
 /**
  * Walkable ground height at (x, z) for a player whose feet are at feetY.
- * Samples the point plus a ring at PLAYER_RADIUS and takes the max of the
- * terrain height and any walkable collider top within STEP_UP — the radius
- * sampling bridges ford stone gaps ≤ 0.7 m so the ford is walkable at full
- * walk speed (map-doc v2 §3.4 "forgiving, deterministic collision").
+ * Terrain is sampled at the center point only — radius sampling terrain
+ * would let the player ratchet up steep faces (the movement probe rules
+ * keep those unclimbable, SC-006). Walkable collider tops (ford stones,
+ * lift platform) are sampled over a ring at PLAYER_RADIUS, which bridges
+ * ford gaps ≤ 0.7 m so the ford is walkable at full walk speed
+ * (map-doc v2 §3.4 "forgiving, deterministic collision").
  * `extra` carries dynamic colliders (the lift platform box).
  */
 export function groundHeightAt(
@@ -339,17 +341,15 @@ export function groundHeightAt(
   feetY: number,
   extra: readonly Collider[] = [],
 ): number {
-  let best = Number.NEGATIVE_INFINITY;
+  let best = terrainHeight(x, z);
   for (const [ox, oz] of SAMPLE_OFFSETS) {
     const sx = x + ox;
     const sz = z + oz;
-    let h = terrainHeight(sx, sz);
     for (const c of [...colliders, ...extra]) {
       if (c.walkable && c.top <= feetY + STEP_UP && colliderContains(c, sx, sz)) {
-        h = Math.max(h, c.top);
+        best = Math.max(best, c.top);
       }
     }
-    best = Math.max(best, h);
   }
   return best;
 }

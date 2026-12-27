@@ -82,7 +82,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 ### Tests for User Story 2 ⚠️ (write FIRST, confirm FAIL before implementation)
 
 - [X] T015 [P] [US2] Failing unit tests for player movement and the jump arc in `tests/unit/player.test.ts` (rewrite existing; data-model.md §1: `PlayerCharacter.position`, `PlayerCharacter.velocity`, `PlayerCharacter.facing`, `PlayerCharacter.movementState` (`grounded | airborne | wading | riding`), `PlayerCharacter.coyoteTimer`, `PlayerCharacter.jumpBufferTimer`, `PlayerCharacter.airSpeedMagnitude`; walk/run speeds, accel/decel, camera-relative rotation, wade clamp, fixed full-height impulse, airtime, walk/run jump distances, air-speed lock, coyote 0.12 s, buffer 0.15 s; FR-004, FR-005, FR-006)
-- [ ] T016 [US2] Failing unit tests for boundary margin arithmetic in `tests/unit/terrain.test.ts` (extends T005's file; SC-006: cliff 10.0× jump height, ledge 5.8×, river 3.0× max jump distance against the DECIDED jump numbers; spec FR-008, FR-026)
+- [X] T016 [US2] Failing unit tests for boundary margin arithmetic in `tests/unit/terrain.test.ts` (extends T005's file; SC-006: cliff 10.0× jump height, ledge 5.8×, river 3.0× max jump distance against the DECIDED jump numbers; spec FR-008, FR-026)
 - [X] T017 [P] [US2] Failing unit tests for extended input mapping in `tests/unit/input-mapping.test.ts` (contracts/input-mapping.md §2: Move ← left stick axes 0/1, camera-relative; Camera orbit ← right stick axis 2; Jump ← button 0; Interact ← button 2; every action bound, no orphan indices)
 - [X] T018 [P] [US2] Failing unit tests for gamepad polling extensions in `tests/unit/input-deadzone.test.ts` (contracts/input-mapping.md §2, §4: right-stick orbit axis, jump/interact edge detection; 001 deadzone tests carry forward)
 - [X] T019 [P] [US2] Failing unit tests for the character pose function in `tests/unit/character-visual.test.ts` (spec FR-018; research.md R5/R6): swing phase rate linear in speed (`rate = speed / strideLength`), invariant rate/speed ratio between walk 2.0 and run 5.0, rate → 0 at rest, continuous through the walk→run accel ramp (FR-005), contact-phase foot velocity matches ground velocity (no foot-sliding), angles bounded, NaN-free
@@ -92,7 +92,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 - [X] T020 [US2] Rewrite the player entity in `src/game/player.ts` per data-model.md §1 (walk/run/jump/wade/ride movement, camera-relative input, acceleration/deceleration, jump with coyote time and input buffer, air-speed lock, wade clamp, `PlayerCharacter.movementState` machine, landing dust puff via the `landed` event; FR-004–FR-007) (depends on T015, T008, T012)
 - [X] T021 [US2] Extend the mapping tables in `src/input/mapping.ts` per contracts/input-mapping.md §2 (add `jump`, `interact`, `cameraOrbit`; reassign A from removed Attack to Jump; right stick X for orbit) (depends on T017)
 - [X] T022 [US2] Extend gamepad polling in `src/input/gamepad.ts` per contracts/input-mapping.md §2 and research.md R7 (right stick X orbit, jump/interact edge detection; deadzone and hot-plug carry forward) (depends on T018, T021)
-- [ ] T023 [US2] Implement terrain traversal and collider resolution in `src/world/terrain.ts` (stream wading via `Terrain.wadeDepth`, ford stone walkability, boundary push-out on `Terrain.colliders` — no invisible walls per FR-008; FR-007) (depends on T008, T016, T020)
+- [X] T023 [US2] Implement terrain traversal and collider resolution in `src/world/terrain.ts` (stream wading via `Terrain.wadeDepth`, ford stone walkability, boundary push-out on `Terrain.colliders` — no invisible walls per FR-008; FR-007) (depends on T008, T016, T020)
 - [X] T024 [US2] Implement `src/game/character-visual.ts` per spec FR-018/FR-022 and research.md R5/R6: 1.7 m caricatured figure from primitives, oversized head ~1/3 height, 3-color high-contrast kit, four limb pivots driven by `speed / strideLength` — no skeletal animation, no assets. Documented deferrals: faces, gear detail, jump/tuck pose, landing squash (depends on T019)
 
 **Checkpoint**: US2 functional and independently testable (quickstart.md V2, V3, V4).
@@ -114,7 +114,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 - [X] T027 [US3] Implement the waystation device in `src/game/valve.ts` per data-model.md §4 and contracts/slice-state.md §2 (`WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`, auto-spin without control lock, publishes `valveActivated`; FR-010, FR-011) (depends on T025, T006, T007)
 - [X] T028 [US3] Implement the waystation geometry in `src/world/waystation.ts` per data-model.md §4 and research.md R5 (terrace, oversized boiler/pipes/gauge props meeting the SC-008 floors, valve wheel with cyan signature ring, lift platform, ledge; code-generated primitives; FR-010, FR-015) (depends on T008)
-- [ ] T029 [US3] Implement the in-range cue in `src/game/valve.ts` per data-model.md §4 and FR-012 (signature ring pulse + one button-glyph sprite, no text; in-world sprite, not DOM — research.md R6; FR-012) (depends on T027)
+- [X] T029 [US3] Implement the in-range cue in `src/game/valve.ts` per data-model.md §4 and FR-012 (signature ring pulse + one button-glyph sprite, no text; in-world sprite, not DOM — research.md R6; FR-012) (depends on T027)
 
 **Checkpoint**: US3 functional and independently testable (quickstart.md V3).
 
@@ -135,8 +135,8 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 - [X] T032 [US4] Implement the lift in `src/game/lift.ts` per data-model.md §5 and research.md R3 (`Lift.platformPosition` from `SliceState.activationElapsed`, `Lift.verticalVelocity` derived, `Lift.riderParented` manual parenting, one-shot `bottom → rising → top`, publishes `liftArrived`; FR-014) (depends on T030, T007, T006)
 - [X] T033 [US4] Implement the vista backdrop in `src/world/backdrop.ts` per research.md R10 and FR-015 (valley, fields, river, airship, switchback road; fog cutoff; blob shadows only; merged static geometry) (depends on T031, T008)
-- [ ] T034 [US4] Implement the activation chain effects in `src/game/valve.ts` and `src/world/waystation.ts` per research.md R6 and contracts/slice-state.md §4 (gauge needle sweep as a rotating mesh, 6–8 steam puffs as billboard sprites, one 0.4 s cyan pressure-burst ring as an expanding quad, lift cyan emissive edge strip) (depends on T026, T027, T028)
-- [ ] T035 [US4] Wire the activation → lift → ledge chain into `src/main.ts` (`valveActivated` → start chain → lift rises; `liftArrived`; player parenting during the ride) (depends on T032, T034, T014)
+- [X] T034 [US4] Implement the activation chain effects in `src/game/valve.ts` and `src/world/waystation.ts` per research.md R6 and contracts/slice-state.md §4 (gauge needle sweep as a rotating mesh, 6–8 steam puffs as billboard sprites, one 0.4 s cyan pressure-burst ring as an expanding quad, lift cyan emissive edge strip) (depends on T026, T027, T028)
+- [X] T035 [US4] Wire the activation → lift → ledge chain into `src/main.ts` (`valveActivated` → start chain → lift rises; `liftArrived`; player parenting during the ride) (depends on T032, T034, T014)
 
 **Checkpoint**: US4 functional and independently testable (quickstart.md V2, V3).
 
@@ -148,7 +148,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for Polish ⚠️
 
-- [ ] T036 [P] Failing e2e test for the full scripted loop in `tests/e2e/loop.spec.ts` (research.md R8: synthetic gamepad stub via `addInitScript` overriding `navigator.getGamepads`; drives spawn → path → stream → valve → interact → lift → ledge; asserts transitions via `window.__slice`; **asserts the traversal duration matches SC-002 within tolerance**; quickstart.md V2)
+- [X] T036 [P] Failing e2e test for the full scripted loop in `tests/e2e/loop.spec.ts` (research.md R8: synthetic gamepad stub via `addInitScript` overriding `navigator.getGamepads`; drives spawn → path → stream → valve → interact → lift → ledge; asserts transitions via `window.__slice`; **asserts the traversal duration matches SC-002 within tolerance**; quickstart.md V2)
 
 ### Implementation and Validation
 

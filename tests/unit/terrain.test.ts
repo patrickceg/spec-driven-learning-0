@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  JUMP_HEIGHT,
+  RUN_JUMP_DISTANCE,
+  WALK_JUMP_DISTANCE,
+} from "../../src/game/player";
+import {
   AREA,
   BOWL,
   CLIFF_TOP_Y,
@@ -13,9 +18,12 @@ import {
   resolveCollisions,
   RIVER_BED_Y,
   RIVER_WIDTH,
+  slopeAt,
   spawnPoint,
   STREAM_BED_Y,
   STREAM_WATER_Y,
+  STREAM_WIDTH,
+  MAX_WALK_SLOPE,
   TERRACE_CENTER,
   terrainHeight,
   wadeDepth,
@@ -204,5 +212,32 @@ describe("Terrain collider inventory (data-model.md §3)", () => {
 
   it("keeps the river width at the 3.0× max-jump-distance class (FR-026)", () => {
     expect(RIVER_WIDTH).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe("boundary margins (SC-006, FR-008, FR-026)", () => {
+  it("cliff top is 10.0× the jump height", () => {
+    expect(CLIFF_TOP_Y / JUMP_HEIGHT).toBeCloseTo(10.0, 1);
+  });
+
+  it("lift ledge is 5.8× the jump height", () => {
+    expect(LEDGE_Y / JUMP_HEIGHT).toBeCloseTo(5.8, 1);
+  });
+
+  it("river is 3.0× the max jump distance (river-class water boundary)", () => {
+    expect(RIVER_WIDTH / RUN_JUMP_DISTANCE).toBeCloseTo(3.0, 1);
+  });
+
+  it("stream is intentionally clearable at run but not at walk (FR-007)", () => {
+    expect(RUN_JUMP_DISTANCE).toBeGreaterThan(STREAM_WIDTH);
+    expect(WALK_JUMP_DISTANCE).toBeLessThan(STREAM_WIDTH);
+  });
+
+  it("keeps cliff faces too steep to walk while stream banks stay walkable", () => {
+    expect(slopeAt(13, 100)).toBeGreaterThan(MAX_WALK_SLOPE); // west cliff face
+    expect(slopeAt(100, 18)).toBeGreaterThan(MAX_WALK_SLOPE); // north cliff face
+    expect(slopeAt(137.8, 100)).toBeGreaterThan(MAX_WALK_SLOPE); // river bank
+    expect(slopeAt(75, 59.5)).toBeLessThanOrEqual(MAX_WALK_SLOPE); // stream bank
+    expect(slopeAt(75, 100)).toBeLessThanOrEqual(MAX_WALK_SLOPE); // bowl floor
   });
 });

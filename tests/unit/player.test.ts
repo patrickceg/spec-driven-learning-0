@@ -311,3 +311,60 @@ describe("coyote time and jump buffer (FR-006)", () => {
     expect(player.movementState).toBe("grounded");
   });
 });
+
+describe("traversal integration (FR-007, FR-008; tasks T016/T023)", () => {
+  it("crosses the stepping-stone ford at full walk speed without jumping", () => {
+    const world = createWorldQuery();
+    const player = createPlayer({ x: 75, y: 0, z: 58 });
+    let wasAirborne = false;
+    for (let i = 0; i < 5000 && player.position.z <= 64.5; i++) {
+      // Stick-down at yaw 0 walks south (+z) across the stream via the ford.
+      player.update(input({ moveX: 0, moveY: 0.4 }), DT, world); // walk speed
+      if (player.movementState === "airborne") wasAirborne = true;
+    }
+    expect(player.position.z).toBeGreaterThan(64.5);
+    expect(wasAirborne).toBe(false);
+    expect(player.movementState).not.toBe("wading");
+  });
+
+  it("wades across the stream away from the ford at the wade speed", () => {
+    const world = createWorldQuery();
+    const player = createPlayer({ x: 100, y: STREAM_BED_Y, z: 61.25 });
+    for (let i = 0; i < 5000 && player.position.z <= 64.5; i++) {
+      player.update(input({ moveX: 0, moveY: 1 }), DT, world);
+    }
+    expect(player.position.z).toBeGreaterThan(64.5);
+  });
+
+  it("stops at the visible town wall (south boundary) without entering it", () => {
+    const world = createWorldQuery();
+    const player = createPlayer({ x: 75, y: 0, z: 145 });
+    for (let i = 0; i < 3000; i++) {
+      player.update(input({ moveX: 0, moveY: 1 }), DT, world); // run south
+    }
+    expect(player.position.z).toBeLessThanOrEqual(150 - 0.4 + 1e-6);
+    expect(player.position.z).toBeGreaterThan(148); // reached the wall
+  });
+
+  it("stops at the visible river bank edge (east boundary)", () => {
+    const world = createWorldQuery();
+    const player = createPlayer({ x: 130, y: 0, z: 100 });
+    for (let i = 0; i < 3000; i++) {
+      player.update(input({ moveX: 1, moveY: 0 }), DT, world); // run east
+    }
+    expect(player.position.x).toBeLessThanOrEqual(138 - 0.4 + 1e-6);
+    expect(player.position.x).toBeGreaterThan(136); // reached the bank
+    // Stopped at the visible bank edge — never down in the −2 m channel.
+    expect(player.position.y).toBeGreaterThan(-1);
+  });
+
+  it("cannot climb the cliff face (west boundary) — no invisible wall, just steep terrain", () => {
+    const world = createWorldQuery();
+    const player = createPlayer({ x: 20, y: 0, z: 100 });
+    for (let i = 0; i < 3000; i++) {
+      player.update(input({ moveX: -1, moveY: 0 }), DT, world); // run west
+    }
+    expect(player.position.x).toBeGreaterThan(14); // stopped at the visible face
+    expect(player.position.y).toBeLessThan(0.5); // never gained height
+  });
+});
