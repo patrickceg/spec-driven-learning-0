@@ -6,10 +6,10 @@ import {
   DEFAULT_DEADZONE,
 } from "../../src/input/gamepad";
 
-// Radial deadzone math per contracts/input-mapping.md §2 and research.md R5:
-// magnitude below/at deadzone → zero input; above → rescale
-// (magnitude − deadzone) / (1 − deadzone) so full deflection still reaches
-// maximum.
+// Radial deadzone math per contracts/input-mapping.md §2 (001 tests carry
+// forward unchanged) plus the 004 polling extensions (tasks T018/T022):
+// right-stick orbit axis, jump/interact edge detection.
+// 004 contract: contracts/input-mapping.md §2, §4.
 
 describe("radial deadzone (contracts/input-mapping.md §2)", () => {
   it("returns zero input below the deadzone threshold", () => {
@@ -70,42 +70,109 @@ function fakeGamepad(overrides: Partial<Gamepad> = {}): Gamepad {
   } as Gamepad;
 }
 
-describe("gamepad polling (contracts/input-mapping.md §1)", () => {
+function buttonsWith(...indices: number[]): Gamepad["buttons"] {
+  return Array.from({ length: 17 }, (_unused, i) =>
+    indices.includes(i)
+      ? { pressed: true, value: 1, touched: false }
+      : { pressed: false, value: 0, touched: false },
+  );
+}
+
+const ZERO_INPUT = {
+  moveX: 0,
+  moveY: 0,
+  cameraOrbitX: 0,
+  jumpPressed: false,
+  interactPressed: false,
+};
+
+describe("gamepad polling (contracts/input-mapping.md §1, §2)", () => {
   it("returns zeroed input when no gamepad is connected", () => {
     const input = createGamepadInput({ getGamepads: () => [] });
     expect(input.hasController()).toBe(false);
-    expect(input.poll()).toEqual({ moveX: 0, moveY: 0, attackPressed: false });
+    expect(input.poll()).toEqual(ZERO_INPUT);
   });
 
   it("uses the first standard-mapping pad and applies the deadzone", () => {
     const pad = fakeGamepad({ axes: [1, 0, 0, 0] });
     const input = createGamepadInput({ getGamepads: () => [null, pad] });
     expect(input.hasController()).toBe(true);
-    expect(input.poll()).toEqual({ moveX: 1, moveY: 0, attackPressed: false });
+    expect(input.poll()).toEqual({ ...ZERO_INPUT, moveX: 1 });
   });
 
   it("skips pads that are not standard-mapping", () => {
     const nonStandard = fakeGamepad({ mapping: "non-standard" as GamepadMappingType });
     const input = createGamepadInput({ getGamepads: () => [nonStandard] });
     expect(input.hasController()).toBe(false);
-    expect(input.poll()).toEqual({ moveX: 0, moveY: 0, attackPressed: false });
+    expect(input.poll()).toEqual(ZERO_INPUT);
   });
 
-  it("reads attack from the mapped basic-attack button (A, button 0)", () => {
-    const pressedButtons = Array.from({ length: 17 }, (_unused, i) =>
-      i === 0 ? { pressed: true, value: 1, touched: false } : { pressed: false, value: 0, touched: false },
-    );
-    const pad = fakeGamepad({ buttons: pressedButtons });
+  it("reads the camera orbit from right stick X (axis 2) with deadzone", () => {
+    const pad = fakeGamepad({ axes: [0, 0, 0.575, 0] });
     const input = createGamepadInput({ getGamepads: () => [pad] });
-    expect(input.poll().attackPressed).toBe(true);
+    // 0.575 → rescaled (0.575 − 0.15) / 0.85 = 0.5
+    expect(input.poll().cameraOrbitX).toBeCloseTo(0.5, 10);
+  });
+
+  it("zeroes the orbit axis inside the deadzone", () => {
+    const pad = fakeGamepad({ axes: [0, 0, 0.1, 0] });
+    const input = createGamepadInput({ getGamepads: () => [pad] });
+    expect(input.poll().cameraOrbitX).toBe(0);
   });
 
   it("reports zeroed input once the pad is removed from getGamepads()", () => {
-  const pad = fakeGamepad({ axes: [0.5, 0, 0, 0] });
+    const pad = fakeGamepad({ axes: [0.5, 0, 0, 0] });
     const input = createGamepadInput({ getGamepads: () => [pad] });
     expect(input.poll().moveX).toBeGreaterThan(0);
     const gone = createGamepadInput({ getGamepads: () => [] });
-    expect(gone.poll()).toEqual({ moveX: 0, moveY: 0, attackPressed: false });
+    expect(gone.poll()).toEqual(ZERO_INPUT);
+  });
+});
+
+describe("jump and interact edge detection (contracts/input-mapping.md §2, §4)", () => {
+  it("reads jump from A (button 0) as a single-frame edge", () => {
+    const pad = fakeGamepad({ buttons: buttonsWith(0) });
+    const input = createGamepadInput({ getGamepads: () => [pad] });
+    expect(input.poll().jumpPressed).toBe(true); // press edge
+    expect(input.poll().jumpPressed).toBe(false); // held: no repeat
+    expect(input.poll().jumpPressed).toBe(false);
+  });
+
+  it("reads interact from X (button 2) as a single-frame edge", () => {
+    const pad = fakeGamepad({ buttons: buttonsWith(2) });
+    const input = createGamepadInput({ getGamepads: () => [pad] });
+    expect(input.poll().interactPressed).toBe(true);
+    expect(input.poll().interactPressed).toBe(false);
+  });
+
+  it("fires a new edge after release and re-press", () => {
+    const held = fakeGamepad({ buttons: buttonsWith(0) });
+    const released = fakeGamepad({ buttons: buttonsWith() });
+    let current = held;
+    const input = createGamepadInput({ getGamepads: () => [current] });
+    expect(input.poll().jumpPressed).toBe(true);
+    expect(input.poll().jumpPressed).toBe(false);
+    current = released;
+    expect(input.poll().jumpPressed).toBe(false);
+    current = held;
+    expect(input.poll().jumpPressed).toBe(true); // new press edge
+  });
+
+  it("detects jump and interact edges independently", () => {
+    const pad = fakeGamepad({ buttons: buttonsWith(0, 2) });
+    const input = createGamepadInput({ getGamepads: () => [pad] });
+    const first = input.poll();
+    expect(first.jumpPressed).toBe(true);
+    expect(first.interactPressed).toBe(true);
+    const second = input.poll();
+    expect(second.jumpPressed).toBe(false);
+    expect(second.interactPressed).toBe(false);
+  });
+
+  it("reports no edges when no pad is connected", () => {
+    const input = createGamepadInput({ getGamepads: () => [] });
+    expect(input.poll().jumpPressed).toBe(false);
+    expect(input.poll().interactPressed).toBe(false);
   });
 });
 

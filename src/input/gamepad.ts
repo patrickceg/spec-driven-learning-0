@@ -1,27 +1,29 @@
-// Gamepad polling (src/input/gamepad.ts per plan.md Project Structure).
-// Polls `navigator.getGamepads()` every frame, uses the first pad with
-// `mapping === "standard"`, applies the radial deadzone with range
-// rescaling (contracts/input-mapping.md §1–§2; research.md R5), and
-// handles hot-plug via `gamepadconnected`/`gamepaddisconnected` events.
+// Gamepad input source (src/input/gamepad.ts per plan.md Project Structure).
+// 001 polling/deadzone/hot-plug carried forward; 004 extensions per
+// contracts/input-mapping.md §2 and research.md R7: right stick X camera
+// orbit, jump (A) and interact (X) with edge detection. Connection-
+// lifecycle prompts ride along as inherited wiring but are not a
+// requirement this slice (spec.md Clarifications).
 
 import {
-  ATTACK_BUTTON_INDEX,
+  INTERACT_BUTTON_INDEX,
+  JUMP_BUTTON_INDEX,
   LEFT_STICK_X_AXIS,
   LEFT_STICK_Y_AXIS,
+  RIGHT_STICK_X_AXIS,
   STANDARD_GAMEPAD_MAPPING,
 } from "./mapping";
 
-/** Radial deadzone default — *(tunable)* (contracts/input-mapping.md §2). */
+/** Stick radial deadzone *(tunable)* — DECIDED 0.15 (game-feel §1). */
 export const DEFAULT_DEADZONE = 0.15;
 
-/** A zeroed movement vector: sub-deadzone input (contracts §2). */
 export interface DeadzoneResult {
   x: number;
   y: number;
 }
 
 /**
- * Radial deadzone with range rescaling (contracts/input-mapping.md §2):
+ * Radial deadzone processing (contracts/input-mapping.md §2):
  * magnitude at or below the deadzone → zero input; above → rescale
  * (magnitude − deadzone) / (1 − deadzone) so full deflection still
  * reaches maximum, preserving direction.
@@ -39,11 +41,16 @@ export function applyRadialDeadzone(
   return { x: (x / magnitude) * rescaled, y: (y / magnitude) * rescaled };
 }
 
-/** One frame of game input (matches core/loop.ts FrameInput shape). */
+/** One frame of game input (feeds core/loop.ts and the player module). */
 export interface GamepadFrameInput {
   moveX: number;
   moveY: number;
-  attackPressed: boolean;
+  /** Right stick X after deadzone — camera yaw orbit input (−1…1). */
+  cameraOrbitX: number;
+  /** Edge-detected jump press (A) — true on one frame per press. */
+  jumpPressed: boolean;
+  /** Edge-detected interact press (X) — true on one frame per press. */
+  interactPressed: boolean;
 }
 
 export interface GamepadInputOptions {
@@ -60,12 +67,6 @@ export interface GamepadInput {
   poll(): GamepadFrameInput;
   /** Whether a standard-mapping pad is currently present. */
   hasController(): boolean;
-  /**
-   * Whether BOTH stick clicks (W3C standard buttons 10 = L3 and 11 = R3)
-   * are pressed together — the gamepad side of the telemetry overlay
-   * toggle (contracts/telemetry.md §2). Debug-only; not a game action.
-   */
-  areBothStickClicksPressed(): boolean;
   /** Remove the hot-plug event listeners. */
   dispose(): void;
 }
@@ -79,15 +80,18 @@ function findStandardPad(pads: (Gamepad | null)[]): Gamepad | undefined {
 /**
  * Create the gamepad input source. Hot-plug events are wired to the
  * supplied callbacks (connect prompt / reconnect prompt lifecycle,
- * contracts/input-mapping.md §1).
+ * contracts/input-mapping.md §1). Jump/interact are edge-detected:
+ * exactly one frame per physical press (contracts §3 — one jump per
+ * press, interact presses are single-shot).
  */
 export function createGamepadInput(options: GamepadInputOptions = {}): GamepadInput {
   const { getGamepads, onConnect, onDisconnect } = options;
   const readGamepads: () => (Gamepad | null)[] =
     getGamepads ??
-    (() => (typeof navigator !== "undefined" && navigator.getGamepads
-      ? Array.from(navigator.getGamepads())
-      : []));
+    (() =>
+      typeof navigator !== "undefined" && navigator.getGamepads
+        ? Array.from(navigator.getGamepads())
+        : []);
 
   const handleConnect = (): void => onConnect?.();
   const handleDisconnect = (): void => onDisconnect?.();
@@ -96,30 +100,45 @@ export function createGamepadInput(options: GamepadInputOptions = {}): GamepadIn
     window.addEventListener("gamepaddisconnected", handleDisconnect);
   }
 
+  let previousJump = false;
+  let previousInteract = false;
+
   return {
     poll() {
       const pad = findStandardPad(readGamepads());
       if (!pad) {
-        return { moveX: 0, moveY: 0, attackPressed: false };
+        previousJump = false;
+        previousInteract = false;
+        return {
+          moveX: 0,
+          moveY: 0,
+          cameraOrbitX: 0,
+          jumpPressed: false,
+          interactPressed: false,
+        };
       }
       const move = applyRadialDeadzone(
         pad.axes[LEFT_STICK_X_AXIS] ?? 0,
         pad.axes[LEFT_STICK_Y_AXIS] ?? 0,
       );
-      const attackPressed = pad.buttons[ATTACK_BUTTON_INDEX]?.pressed ?? false;
-      return { moveX: move.x, moveY: move.y, attackPressed };
+      // Right stick X orbit: deadzone applied to the single axis.
+      const orbit = applyRadialDeadzone(pad.axes[RIGHT_STICK_X_AXIS] ?? 0, 0);
+      const jump = pad.buttons[JUMP_BUTTON_INDEX]?.pressed ?? false;
+      const interact = pad.buttons[INTERACT_BUTTON_INDEX]?.pressed ?? false;
+      const jumpPressed = jump && !previousJump;
+      const interactPressed = interact && !previousInteract;
+      previousJump = jump;
+      previousInteract = interact;
+      return {
+        moveX: move.x,
+        moveY: move.y,
+        cameraOrbitX: orbit.x,
+        jumpPressed,
+        interactPressed,
+      };
     },
     hasController() {
       return findStandardPad(readGamepads()) !== undefined;
-    },
-    areBothStickClicksPressed() {
-      // W3C standard mapping: button 10 = left stick click (L3),
-      // button 11 = right stick click (R3).
-      const pad = findStandardPad(readGamepads());
-      if (!pad) {
-        return false;
-      }
-      return (pad.buttons[10]?.pressed ?? false) && (pad.buttons[11]?.pressed ?? false);
     },
     dispose() {
       if (typeof window !== "undefined") {

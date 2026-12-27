@@ -1,23 +1,36 @@
 import { describe, expect, it } from "vitest";
 import {
   ACTION_BINDINGS,
-  ATTACK_BUTTON_INDEX,
   GAME_ACTIONS,
   getBindingsForAction,
+  INTERACT_BUTTON_INDEX,
+  JUMP_BUTTON_INDEX,
   LEFT_STICK_X_AXIS,
   LEFT_STICK_Y_AXIS,
   MAX_AXIS_INDEX,
   MAX_BUTTON_INDEX,
+  RIGHT_STICK_X_AXIS,
   STANDARD_GAMEPAD_MAPPING,
 } from "../../src/input/mapping";
 
-// Mapping-table integrity per contracts/input-mapping.md §4: all mapping
-// tables live in src/input/mapping.ts as data, unit-tested — every action
-// has a gamepad binding; no orphan indices.
+// Mapping-table integrity per contracts/input-mapping.md §2/§4 (004
+// extension): every action has a gamepad binding; no orphan indices.
+// Actions: move (left stick), cameraOrbit (right stick X), jump (A),
+// interact (X). The 001 attack action is removed with combat (R1) and
+// A is reassigned to jump (research.md R7).
 
-describe("action mapping tables (contracts/input-mapping.md §3–§4)", () => {
+describe("action mapping tables (contracts/input-mapping.md §2)", () => {
   it("declares the W3C standard mapping as the required pad mapping", () => {
     expect(STANDARD_GAMEPAD_MAPPING).toBe("standard");
+  });
+
+  it("declares exactly the four slice actions", () => {
+    expect([...GAME_ACTIONS].sort()).toEqual([
+      "cameraOrbit",
+      "interact",
+      "jump",
+      "move",
+    ]);
   });
 
   it("gives every game action at least one gamepad binding", () => {
@@ -26,10 +39,7 @@ describe("action mapping tables (contracts/input-mapping.md §3–§4)", () => {
     }
   });
 
-  it("has no orphan indices: every declared binding is used by the readers", () => {
-    // The axis/button constants the runtime reads MUST be covered by the
-    // binding tables — otherwise a table entry would exist that nothing
-    // consumes (orphan), or the runtime would read an unmapped index.
+  it("has no orphan indices: every runtime-read index is declared", () => {
     const axisIndices = new Set(
       ACTION_BINDINGS.filter((b) => b.kind === "axis").map((b) => b.index),
     );
@@ -38,7 +48,9 @@ describe("action mapping tables (contracts/input-mapping.md §3–§4)", () => {
     );
     expect(axisIndices.has(LEFT_STICK_X_AXIS)).toBe(true);
     expect(axisIndices.has(LEFT_STICK_Y_AXIS)).toBe(true);
-    expect(buttonIndices.has(ATTACK_BUTTON_INDEX)).toBe(true);
+    expect(axisIndices.has(RIGHT_STICK_X_AXIS)).toBe(true);
+    expect(buttonIndices.has(JUMP_BUTTON_INDEX)).toBe(true);
+    expect(buttonIndices.has(INTERACT_BUTTON_INDEX)).toBe(true);
   });
 
   it("has no duplicate (kind, index) pairs", () => {
@@ -57,17 +69,33 @@ describe("action mapping tables (contracts/input-mapping.md §3–§4)", () => {
     }
   });
 
-  it("maps Move to the left stick (axes 0 X and 1 Y) per contracts §3", () => {
+  it("maps Move to the left stick (axes 0 X and 1 Y)", () => {
     const move = getBindingsForAction("move");
     expect(move).toContainEqual({ action: "move", kind: "axis", index: 0 });
     expect(move).toContainEqual({ action: "move", kind: "axis", index: 1 });
   });
 
-  it("maps Attack (basic) to A (button 0) per contracts §3", () => {
-    expect(getBindingsForAction("attack")).toContainEqual({
-      action: "attack",
+  it("maps camera orbit to right stick X (axis 2)", () => {
+    expect(getBindingsForAction("cameraOrbit")).toContainEqual({
+      action: "cameraOrbit",
+      kind: "axis",
+      index: 2,
+    });
+  });
+
+  it("maps Jump to A (button 0) — reassigned from the removed attack", () => {
+    expect(getBindingsForAction("jump")).toContainEqual({
+      action: "jump",
       kind: "button",
       index: 0,
+    });
+  });
+
+  it("maps Interact to X (button 2)", () => {
+    expect(getBindingsForAction("interact")).toContainEqual({
+      action: "interact",
+      kind: "button",
+      index: 2,
     });
   });
 
