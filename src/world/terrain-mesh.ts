@@ -57,7 +57,9 @@ const COLOR = {
   roofC: [0.54, 0.35, 0.23],
 } as const;
 
-function colorAt(x: number, z: number, h: number): readonly number[] {
+type RGB = readonly [number, number, number];
+
+function colorAt(x: number, z: number, h: number): RGB {
   if (x > RIVER.bankX - 0.5) return COLOR.riverBed;
   if (z >= TOWN.wallMinZ) return COLOR.town;
   if (x >= TERRACE.minX && x <= TERRACE.maxX && z >= TERRACE.minZ && z <= TERRACE.maxZ) {
@@ -83,14 +85,14 @@ function addBox(
   sx: number,
   sy: number,
   sz: number,
-  color: readonly number[],
+  color: RGB,
 ): void {
   const hx = sx / 2;
   const hy = sy / 2;
   const hz = sz / 2;
   const base = out.positions.length / 3;
   // 6 faces × 4 verts; each face wound CCW seen from outside.
-  const faces: number[][][] = [
+  const faces: Array<Array<[number, number, number]>> = [
     // +x
     [
       [hx, -hy, -hz],
@@ -219,7 +221,7 @@ export function buildTerrainSurface(): SurfaceData {
 
   // 5. Town wall ribbon + blocky rooftops along the south boundary.
   addBox(out, 75, 3, 150.5, 150, 6, 1, COLOR.wall);
-  const roofs: Array<[number, number, number, number, number, readonly number[]]> = [
+  const roofs: Array<[number, number, number, number, number, RGB]> = [
     [12, 2.5, 154, 10, 5, COLOR.roofA],
     [30, 3.5, 156, 12, 7, COLOR.roofB],
     [52, 2, 153, 9, 4, COLOR.roofC],

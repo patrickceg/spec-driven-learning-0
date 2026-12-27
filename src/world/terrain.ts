@@ -186,8 +186,8 @@ export const PATH_WAYPOINTS: readonly { x: number; z: number }[] = [
 export function pathLength(): number {
   let total = 0;
   for (let i = 1; i < PATH_WAYPOINTS.length; i++) {
-    const a = PATH_WAYPOINTS[i - 1];
-    const b = PATH_WAYPOINTS[i];
+    const a = PATH_WAYPOINTS[i - 1]!;
+    const b = PATH_WAYPOINTS[i]!;
     total += Math.hypot(b.x - a.x, b.z - a.z);
   }
   return total;

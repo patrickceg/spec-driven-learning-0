@@ -124,7 +124,6 @@ describe("ground movement (FR-004, FR-005)", () => {
   });
 
   it("starts grounded at the spawn point", () => {
-    const world = createWorldQuery();
     const player = createPlayer({ ...spawnPoint });
     expect(player.movementState).toBe("grounded");
     expect(player.position).toEqual(spawnPoint);
@@ -230,7 +229,7 @@ describe("jump arc (FR-006)", () => {
       player.update(input(), DT, world);
     }
     expect(landed.length).toBe(1);
-    expect(landed[0].y).toBeCloseTo(FLAT.y, 6);
+    expect(landed[0]!.y).toBeCloseTo(FLAT.y, 6);
   });
 });
 
@@ -240,10 +239,10 @@ describe("coyote time and jump buffer (FR-006)", () => {
     const base = createWorldQuery();
     return {
       ...base,
-      groundHeight: (x, z, feetY) => (z < 0 ? 5 : 0),
+      groundHeight: (_x, z, _feetY) => (z < 0 ? 5 : 0),
       wadeDepth: () => 0,
       waterSurfaceAt: () => Number.NEGATIVE_INFINITY,
-      terrainHeight: (x, z) => (z < 0 ? 5 : 0),
+      terrainHeight: (_x, z) => (z < 0 ? 5 : 0),
       resolveCollisions: () => {},
       resolveTerrainPenetration: () => {},
     };

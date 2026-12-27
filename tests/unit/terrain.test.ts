@@ -114,8 +114,8 @@ describe("Terrain walkable path (FR-025, FR-009)", () => {
     // Consecutive waypoints must straddle the stream (z 60–62.5) at the ford.
     let crosses = false;
     for (let i = 1; i < PATH_WAYPOINTS.length; i++) {
-      const a = PATH_WAYPOINTS[i - 1];
-      const b = PATH_WAYPOINTS[i];
+      const a = PATH_WAYPOINTS[i - 1]!;
+      const b = PATH_WAYPOINTS[i]!;
       const straddles =
         (a.z > 63.5 && b.z < 59) || (a.z < 59 && b.z > 63.5);
       if (straddles) {

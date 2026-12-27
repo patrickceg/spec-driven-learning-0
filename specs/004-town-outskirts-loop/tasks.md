@@ -113,7 +113,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 ### Implementation for User Story 3
 
 - [X] T027 [US3] Implement the waystation device in `src/game/valve.ts` per data-model.md §4 and contracts/slice-state.md §2 (`WaystationDevice.valvePosition`, `WaystationDevice.valveState`, `WaystationDevice.interactRange`, `WaystationDevice.inRange`, auto-spin without control lock, publishes `valveActivated`; FR-010, FR-011) (depends on T025, T006, T007)
-- [ ] T028 [US3] Implement the waystation geometry in `src/world/waystation.ts` per data-model.md §4 and research.md R5 (terrace, oversized boiler/pipes/gauge props meeting the SC-008 floors, valve wheel with cyan signature ring, lift platform, ledge; code-generated primitives; FR-010, FR-015) (depends on T008)
+- [X] T028 [US3] Implement the waystation geometry in `src/world/waystation.ts` per data-model.md §4 and research.md R5 (terrace, oversized boiler/pipes/gauge props meeting the SC-008 floors, valve wheel with cyan signature ring, lift platform, ledge; code-generated primitives; FR-010, FR-015) (depends on T008)
 - [ ] T029 [US3] Implement the in-range cue in `src/game/valve.ts` per data-model.md §4 and FR-012 (signature ring pulse + one button-glyph sprite, no text; in-world sprite, not DOM — research.md R6; FR-012) (depends on T027)
 
 **Checkpoint**: US3 functional and independently testable (quickstart.md V3).

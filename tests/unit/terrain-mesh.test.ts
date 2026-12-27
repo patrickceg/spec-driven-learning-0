@@ -36,9 +36,9 @@ describe("buildTerrainSurface (data-model.md §3, research.md R5)", () => {
     const gridVerts = GRID_COLS * GRID_ROWS;
     expect(surface.positions.length / 3).toBeGreaterThanOrEqual(gridVerts);
     for (let v = 0; v < gridVerts; v += 97) {
-      const x = surface.positions[v * 3];
-      const y = surface.positions[v * 3 + 1];
-      const z = surface.positions[v * 3 + 2];
+      const x = surface.positions[v * 3]!;
+      const y = surface.positions[v * 3 + 1]!;
+      const z = surface.positions[v * 3 + 2]!;
       expect(y).toBeCloseTo(terrainHeight(x, z), 6);
     }
   });
@@ -50,10 +50,10 @@ describe("buildTerrainSurface (data-model.md §3, research.md R5)", () => {
     let minZ = Infinity;
     let maxZ = -Infinity;
     for (let v = 0; v < gridVerts; v++) {
-      minX = Math.min(minX, surface.positions[v * 3]);
-      maxX = Math.max(maxX, surface.positions[v * 3]);
-      minZ = Math.min(minZ, surface.positions[v * 3 + 2]);
-      maxZ = Math.max(maxZ, surface.positions[v * 3 + 2]);
+      minX = Math.min(minX, surface.positions[v * 3]!);
+      maxX = Math.max(maxX, surface.positions[v * 3]!);
+      minZ = Math.min(minZ, surface.positions[v * 3 + 2]!);
+      maxZ = Math.max(maxZ, surface.positions[v * 3 + 2]!);
     }
     expect(minX).toBeCloseTo(AREA.minX, 6);
     expect(maxX).toBeCloseTo(AREA.maxX, 6);
@@ -66,7 +66,7 @@ describe("buildTerrainSurface (data-model.md §3, research.md R5)", () => {
     let maxY = -Infinity;
     let minY = Infinity;
     for (let v = 0; v < gridVerts; v++) {
-      const y = surface.positions[v * 3 + 1];
+      const y = surface.positions[v * 3 + 1]!;
       maxY = Math.max(maxY, y);
       minY = Math.min(minY, y);
     }
@@ -78,7 +78,7 @@ describe("buildTerrainSurface (data-model.md §3, research.md R5)", () => {
     const gridVerts = GRID_COLS * GRID_ROWS;
     const heights = new Set<number>();
     for (let v = 0; v < gridVerts; v++) {
-      heights.add(Math.round(surface.positions[v * 3 + 1] * 100) / 100);
+      heights.add(Math.round(surface.positions[v * 3 + 1]! * 100) / 100);
     }
     expect(heights.has(Math.round(STREAM_BED_Y * 100) / 100)).toBe(true);
     expect(heights.has(0)).toBe(true); // bowl floor / terrace
