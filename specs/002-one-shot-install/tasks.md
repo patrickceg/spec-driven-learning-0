@@ -204,3 +204,13 @@ With multiple developers:
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Documented Test-First exceptions: shellcheck/bats-core manual install (T002); fresh-VM E2E manual run (T026–T027) — **T026–T027 CANCELLED** (owner decision); these exceptions no longer apply to any pending work
+
+---
+
+## Phase 7: Convergence
+
+**Status**: T028 CANCELLED (owner decision, 2026-12-27 UTC — requirement cancelled via documentation change only; see research.md R1 cancellation note and contracts/script-cli.md); T029–T030 remain open.
+
+- [C] T028 (same-run PATH-prepend requirement cancelled by owner decision, 2026-12-27 UTC — documentation change only; see research.md R1 cancellation note and contracts/script-cli.md) Prepend `$HOME/.local/bin` to `PATH` in `install.sh` before installer-module orchestration so a same-run user-mode Node.js install (FR-010) is visible to `verify()` and to later modules (e.g. `npx` in `scripts/installers/playwright.sh`), per plan research R1 and contracts/script-cli.md "Special steps" (missing) — reproduced: on a simulated fresh machine (node/npm/npx absent from PATH) the real `install.sh` records `[fail] Node.js + npm` (verify cannot see the just-installed node) and `[fail] Playwright Chromium` (`npx: command not found`), exit 1; add a bats regression test that runs the real `install.sh` with the real modules and node absent from PATH, asserting Node.js and Playwright Chromium record pass/skip, not fail. **CANCELLED** (owner decision; not performed)
+- [ ] T029 Capture installer-module stderr detail into the per-dependency `[pass]`/`[skip]`/`[fail]` report lines in `install.sh` (e.g. `[fail] <dep> (<error tail>)`), per contracts/installer-module.md rule 4 and the contracts/script-cli.md output format (partial)
+- [ ] T030 Align the no-`package.json` branch of `scripts/installers/playwright.sh` with the contract's "skipped with a note" behavior so the orchestrator records `skip` rather than `pass`, per contracts/script-cli.md special steps and T017 (partial)

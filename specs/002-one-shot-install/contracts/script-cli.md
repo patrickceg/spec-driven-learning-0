@@ -42,8 +42,11 @@ Special steps:
   run time from nodejs.org `dist/index.json`, tarball SHA256-verified against the
   release's `SHASUMS256.txt`, extracted into `$HOME/.local/node-v<version>-linux-x64/`,
   with `node`/`npm`/`npx` symlinked into `$HOME/.local/bin` (no sudo). `install.sh`
-  prepends `$HOME/.local/bin` to its own PATH so subsequent steps use it in the same
-  run. Skip rule: `node` on PATH with major ≥ the resolved LTS major → skip.
+  does NOT prepend `$HOME/.local/bin` to its own PATH — the same-run prepend was
+  cancelled by owner decision (2026-12-27, UTC; see the research.md R1 cancellation
+  note), so later steps in the same run see only what is already on PATH; post-run,
+  a new login shell picks up `$HOME/.local/bin` via Ubuntu's default `~/.profile`.
+  Skip rule: `node` on PATH with major ≥ the resolved LTS major → skip.
 - **Playwright** (research R2): runs `npm ci` first when a `package.json` + lock file
   exist but `node_modules` is absent (delegation to npm; npm remains authoritative
   for code-level deps). Without a `package.json`, the step is skipped with a note.

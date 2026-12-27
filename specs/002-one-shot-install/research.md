@@ -12,7 +12,7 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 
 ## R1. Node.js + npm install method
 
-**Decision**: Install from the **official nodejs.org prebuilt Linux x64 tarball**, user-mode (no sudo). Resolve the current LTS version at run time from `https://nodejs.org/dist/index.json` (entries with `lts !== false`, newest first); download `node-v<version>-linux-x64.tar.xz` from `https://nodejs.org/dist/v<version>/`; verify its SHA256 against that release's `SHASUMS256.txt` (same HTTPS origin) before extracting; extract to `$HOME/.local/node-v<version>-linux-x64/`; symlink `node`, `npm`, `npx` into `$HOME/.local/bin` (on PATH for future login shells via Ubuntu's default `~/.profile`); `install.sh` prepends `$HOME/.local/bin` to its own PATH so later steps (`npm ci`, Playwright) use it in the same run. Skip rule: if `node` on PATH already reports a major version ≥ the resolved LTS major, skip (no downgrade, idempotent). Verify: `node --version` and `npm --version` exit 0.
+**Decision**: Install from the **official nodejs.org prebuilt Linux x64 tarball**, user-mode (no sudo). Resolve the current LTS version at run time from `https://nodejs.org/dist/index.json` (entries with `lts !== false`, newest first); download `node-v<version>-linux-x64.tar.xz` from `https://nodejs.org/dist/v<version>/`; verify its SHA256 against that release's `SHASUMS256.txt` (same HTTPS origin) before extracting; extract to `$HOME/.local/node-v<version>-linux-x64/`; symlink `node`, `npm`, `npx` into `$HOME/.local/bin` (on PATH for future login shells via Ubuntu's default `~/.profile`). Skip rule: if `node` on PATH already reports a major version ≥ the resolved LTS major, skip (no downgrade, idempotent). Verify: `node --version` and `npm --version` exit 0.
 
 **Rationale**: Ubuntu 26.04's APT Node.js (22.x) is older than the current LTS available at nodejs.org. The official distribution supports user-mode installation — the tarball extracts entirely within the home directory (no sudo, no system directories) and bundles node/npm/npx. Runtime LTS resolution replaces a stale-prone pin with ~one cached HTTP fetch.
 
@@ -25,6 +25,8 @@ remain owned by `specs/001-3d-adv-game/research.md` R4 and are referenced, not r
 - **snap node**: rejected — confinement issues with native build tooling; not the standard dev experience.
 
 **Provenance**: nodejs.org official prebuilt binaries over HTTPS with SHA256 verification — official channel, Apache-2.0 Clean gate satisfied (Node.js is MIT-licensed; nothing is committed to the repo — the script downloads at run time).
+
+**Cancellation (2026-12-27, UTC — owner decision)**: the same-run PATH-prepend clause is cancelled — `install.sh` does NOT prepend `$HOME/.local/bin` to its own PATH (documentation-only change; no code changed). Accepted consequence: on a machine where `$HOME/.local/bin` is not already on the invoking shell's PATH, a Node.js installed earlier in the same run is not visible to `verify()` or to later modules (`npm ci`, `npx playwright`) within that run; post-run, a new login shell picks up `$HOME/.local/bin` via Ubuntu's default `~/.profile` (quickstart.md §3). Trace: /speckit-converge finding F1; tasks.md T028 cancelled.
 
 ## R2. Playwright Chromium browser binary + system libraries
 
