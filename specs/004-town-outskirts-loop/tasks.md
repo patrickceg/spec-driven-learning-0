@@ -85,7 +85,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 - [ ] T016 [US2] Failing unit tests for boundary margin arithmetic in `tests/unit/terrain.test.ts` (extends T005's file; SC-006: cliff 10.0× jump height, ledge 5.8×, river 3.0× max jump distance against the DECIDED jump numbers; spec FR-008, FR-026)
 - [X] T017 [P] [US2] Failing unit tests for extended input mapping in `tests/unit/input-mapping.test.ts` (contracts/input-mapping.md §2: Move ← left stick axes 0/1, camera-relative; Camera orbit ← right stick axis 2; Jump ← button 0; Interact ← button 2; every action bound, no orphan indices)
 - [X] T018 [P] [US2] Failing unit tests for gamepad polling extensions in `tests/unit/input-deadzone.test.ts` (contracts/input-mapping.md §2, §4: right-stick orbit axis, jump/interact edge detection; 001 deadzone tests carry forward)
-- [ ] T019 [P] [US2] Failing unit tests for the character pose function in `tests/unit/character-visual.test.ts` (spec FR-018; research.md R5/R6): swing phase rate linear in speed (`rate = speed / strideLength`), invariant rate/speed ratio between walk 2.0 and run 5.0, rate → 0 at rest, continuous through the walk→run accel ramp (FR-005), contact-phase foot velocity matches ground velocity (no foot-sliding), angles bounded, NaN-free
+- [X] T019 [P] [US2] Failing unit tests for the character pose function in `tests/unit/character-visual.test.ts` (spec FR-018; research.md R5/R6): swing phase rate linear in speed (`rate = speed / strideLength`), invariant rate/speed ratio between walk 2.0 and run 5.0, rate → 0 at rest, continuous through the walk→run accel ramp (FR-005), contact-phase foot velocity matches ground velocity (no foot-sliding), angles bounded, NaN-free
 
 ### Implementation for User Story 2
 
@@ -93,7 +93,7 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 - [X] T021 [US2] Extend the mapping tables in `src/input/mapping.ts` per contracts/input-mapping.md §2 (add `jump`, `interact`, `cameraOrbit`; reassign A from removed Attack to Jump; right stick X for orbit) (depends on T017)
 - [X] T022 [US2] Extend gamepad polling in `src/input/gamepad.ts` per contracts/input-mapping.md §2 and research.md R7 (right stick X orbit, jump/interact edge detection; deadzone and hot-plug carry forward) (depends on T018, T021)
 - [ ] T023 [US2] Implement terrain traversal and collider resolution in `src/world/terrain.ts` (stream wading via `Terrain.wadeDepth`, ford stone walkability, boundary push-out on `Terrain.colliders` — no invisible walls per FR-008; FR-007) (depends on T008, T016, T020)
-- [ ] T024 [US2] Implement `src/game/character-visual.ts` per spec FR-018/FR-022 and research.md R5/R6: 1.7 m caricatured figure from primitives, oversized head ~1/3 height, 3-color high-contrast kit, four limb pivots driven by `speed / strideLength` — no skeletal animation, no assets. Documented deferrals: faces, gear detail, jump/tuck pose, landing squash (depends on T019)
+- [X] T024 [US2] Implement `src/game/character-visual.ts` per spec FR-018/FR-022 and research.md R5/R6: 1.7 m caricatured figure from primitives, oversized head ~1/3 height, 3-color high-contrast kit, four limb pivots driven by `speed / strideLength` — no skeletal animation, no assets. Documented deferrals: faces, gear detail, jump/tuck pose, landing squash (depends on T019)
 
 **Checkpoint**: US2 functional and independently testable (quickstart.md V2, V3, V4).
 
