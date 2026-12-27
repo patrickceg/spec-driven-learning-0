@@ -77,6 +77,10 @@ export const STEP_DOWN = 1.0;
 export const PLAYER_RADIUS = 0.4;
 /** Player height used for collider vertical overlap (m, FR-004 character). */
 export const PLAYER_HEIGHT = 1.7;
+/** Max walkable terrain slope (rise/run). Stream banks (0.6) are walkable;
+ *  cliff faces (3.0) and river banks (4.0) are not — visible boundaries,
+ *  never invisible walls (FR-008). */
+export const MAX_WALK_SLOPE = 1.0;
 
 // ---------------------------------------------------------------------------
 // Colliders (data-model.md §3)
@@ -408,12 +412,47 @@ export function resolveCollisions(
   }
 }
 
+/** Terrain slope magnitude (rise/run) at (x, z) via central differences. */
+export function slopeAt(x: number, z: number): number {
+  const d = 0.35;
+  const gx = (terrainHeight(x + d, z) - terrainHeight(x - d, z)) / (2 * d);
+  const gz = (terrainHeight(x, z + d) - terrainHeight(x, z - d)) / (2 * d);
+  return Math.hypot(gx, gz);
+}
+
+/**
+ * Safety net: push a position that has ended up inside terrain (feet below
+ * the height function) back out along the downhill gradient. The movement
+ * probe rules prevent this in normal play; this guarantees no player ever
+ * remains embedded in a cliff face.
+ */
+export function resolveTerrainPenetration(pos: Vec3): void {
+  for (let i = 0; i < 8; i++) {
+    const h = terrainHeight(pos.x, pos.z);
+    if (h <= pos.y + 0.01) {
+      break;
+    }
+    const d = 0.1;
+    const gx = (terrainHeight(pos.x + d, pos.z) - terrainHeight(pos.x - d, pos.z)) / (2 * d);
+    const gz = (terrainHeight(pos.x, pos.z + d) - terrainHeight(pos.x, pos.z - d)) / (2 * d);
+    const gl = Math.hypot(gx, gz);
+    if (gl < 1e-6) {
+      break;
+    }
+    const step = (h - pos.y) / gl + 0.05;
+    pos.x -= (gx / gl) * step;
+    pos.z -= (gz / gl) * step;
+  }
+}
+
 /** Browser-independent world query consumed by the player module. */
 export interface WorldQuery {
   groundHeight(x: number, z: number, feetY: number): number;
   wadeDepth(x: number, z: number): number;
   waterSurfaceAt(x: number, z: number): number;
+  terrainHeight(x: number, z: number): number;
   resolveCollisions(pos: Vec3, feetY: number): void;
+  resolveTerrainPenetration(pos: Vec3): void;
 }
 
 /** Compose the world query; `extra` supplies dynamic colliders (lift). */
@@ -422,6 +461,8 @@ export function createWorldQuery(extra: readonly Collider[] = []): WorldQuery {
     groundHeight: (x, z, feetY) => groundHeightAt(x, z, feetY, extra),
     wadeDepth: (x, z) => wadeDepth(x, z),
     waterSurfaceAt: (x, z) => waterSurfaceAt(x, z),
+    terrainHeight: (x, z) => terrainHeight(x, z),
     resolveCollisions: (pos, feetY) => resolveCollisions(pos, feetY, PLAYER_RADIUS, extra),
+    resolveTerrainPenetration: (pos) => resolveTerrainPenetration(pos),
   };
 }
