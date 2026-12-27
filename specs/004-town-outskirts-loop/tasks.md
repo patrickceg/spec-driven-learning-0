@@ -59,13 +59,13 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for User Story 1 ⚠️ (write FIRST, confirm FAIL before implementation)
 
-- [ ] T009 [P] [US1] Failing unit tests for the camera rig math in `tests/unit/camera.test.ts` (data-model.md §2: `CameraRig.yaw`, `CameraRig.position` spring-smoothed follow, `CameraRig.lookAheadOffset` ≤ cap scaled by speed, `CameraRig.pitch` constant; initial yaw places the camera behind the player facing the waystation; FR-016)
+- [X] T009 [P] [US1] Failing unit tests for the camera rig math in `tests/unit/camera.test.ts` (data-model.md §2: `CameraRig.yaw`, `CameraRig.position` spring-smoothed follow, `CameraRig.lookAheadOffset` ≤ cap scaled by speed, `CameraRig.pitch` constant; initial yaw places the camera behind the player facing the waystation; FR-016)
 - [ ] T010 [P] [US1] Failing unit tests for the world surface generator in `tests/unit/terrain-mesh.test.ts` (research.md R5; data-model.md §3): `buildTerrainSurface()` returns positions/indices/vertex colors; sampled vertex height equals `Terrain.terrainHeight(x,z)` within ε; bounds cover 150 × 160 m; boundary geometry reaches cliff +12 m (W/N) and river bed −2 m (E); town band present along S; indices in range, no NaN
 - [ ] T011 [P] [US1] Failing e2e test for the frame-1 composition in `tests/e2e/launch.spec.ts` (extend existing: `window.__slice.waystationVisibleOnFrame1 === true`; `window.__gameState.state === "playing"`; SC-001, SC-007)
 
 ### Implementation for User Story 1
 
-- [ ] T012 [US1] Implement the drone follow camera rig in `src/render/camera.ts` per data-model.md §2 and research.md R4 (`CameraRig.yaw`, spring-smoothed `CameraRig.position`, `CameraRig.lookAheadOffset`, fixed `CameraRig.pitch`; no collision/occlusion per FR-017; exposes `yaw` for camera-relative movement; FR-016) (depends on T009)
+- [X] T012 [US1] Implement the drone follow camera rig in `src/render/camera.ts` per data-model.md §2 and research.md R4 (`CameraRig.yaw`, spring-smoothed `CameraRig.position`, `CameraRig.lookAheadOffset`, fixed `CameraRig.pitch`; no collision/occlusion per FR-017; exposes `yaw` for camera-relative movement; FR-016) (depends on T009)
 - [ ] T013 [US1] Implement `src/world/terrain-mesh.ts` per research.md R5 and spec FR-008 — the **visible** world surface sampled from `Terrain.terrainHeight` (~2 m cells): bowl floor, cliff strata W/N to +12 m, river trough + visible ≥ 0.3 m bank lip E (−2 m), town wall ribbon + blocky rooftops S, flat per-region vertex colors; leave a sky gap behind the lift tower along the spawn sightline so the POI reads on the skyline (SC-001) (depends on T010, T008)
 - [ ] T014 [US1] Rewire the bootstrap in `src/main.ts` per research.md R1: platform gate → renderer → slice; spawn the player at `Terrain.spawnPoint`; create `CameraRig`; render `buildTerrainSurface()`; install the `window.__slice` test hook (data-model.md §8: `{ playerPosition, valveState, liftState, waystationVisibleOnFrame1 }`) — this task is the **sole owner** of that hook (depends on T012, T013, T008, T011)
 
