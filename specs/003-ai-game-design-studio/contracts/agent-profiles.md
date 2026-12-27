@@ -67,4 +67,4 @@ The repository root carries an `AGENTS.md` pointer file so that agent platforms 
 - It points to this feature directory (`specs/003-ai-game-design-studio/`) for the studio's contracts and does not restate role rosters, rules, or instructions (Single Source of Truth).
 - It states that running the studio on other platforms is out of scope: other platforms' agents must treat the profiles and studio contracts as reference documentation, not as their own extensions, and must not modify `.vibe/agents/` or the role output folders.
 
-`AGENTS.md` is user-authored alongside the profiles and is read-only for all studio agents (write-regions.md §2).
+`AGENTS.md` is created by the implementation alongside the profiles (tasks.md T018), reviewed by the user, and is read-only for all studio agents (write-regions.md §2).

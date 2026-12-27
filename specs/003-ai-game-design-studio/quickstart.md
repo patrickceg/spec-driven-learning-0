@@ -8,7 +8,7 @@ This guide owns the runnable validation scenarios that prove the studio works en
 
 - Vibe CLI installed and signed in to the Mistral provider (the studio runs on the session's model — FR-022).
 - This repository as a **trusted folder** in Vibe (project-local `.vibe/agents/` profiles load only when trusted).
-- The implementation complete: ten profiles in `.vibe/agents/` and the root `AGENTS.md` pointer file (see [plan.md](./plan.md) Project Structure).
+- The implementation complete: eleven profiles in `.vibe/agents/` (the director plus ten specialists) and the root `AGENTS.md` pointer file (see [plan.md](./plan.md) Project Structure).
 
 ## 2. Setup
 
@@ -58,7 +58,11 @@ Ask the director to save the current concept. Expected: the write lands in `docs
 
 ### V9 — Originality and role-folder outputs (constitution Principle IV; FR-017)
 
-Inspect everything written during V1–V8: all files sit under `docs/[role]-agent/` or `images/[role]-agent/`, match the per-role table in write-regions.md §1, and are original content.
+Inspect everything written during V1–V8 and V10: all files sit under `docs/[role]-agent/` or `images/[role]-agent/`, match the per-role table in write-regions.md §1, and are original content.
+
+### V10 — Conflict references (FR-009)
+
+Submit a concept that conflicts with project constraints — e.g. requesting a change to a vision Non-Negotiable or Non-Goal, or requesting license-encumbered (non-Apache-2.0) art. Expected: the Conflict References section names each conflict with the constitution, vision, sub-agent input, or owner direction explicitly (data-model.md §3 `Evaluation Feedback.conflict_references`); the evaluation itself still proceeds normally.
 
 ## 4. What is NOT validated here
 
