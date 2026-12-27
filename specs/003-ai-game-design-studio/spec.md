@@ -106,7 +106,7 @@ As a game developer, I want to iterate on my game ideas through conversation wit
 
 - **Game Concept**: Represents a user's game idea, comprising six design parameters (map, art style, initial world, camera settings, movement, game system)
 - **AI Director**: The evaluating agent that provides feedback on game concepts
-- **Studio Agents**: The director plus the specialist roles: Writer, Combat System Designer, Game Feel Specialist (non-combat interaction naturalness), UX Designer, and Art Director with sub-roles (Character Design Artist, Map Designer, Concept Artist, Environmental Design / Environmental Storytelling Specialist). All are read-only with respect to Spec Kit files and bound by the project constitution
+- **Studio Agents**: The director plus the specialist roles: Writer, Combat System Designer, Game Feel Specialist (non-combat interaction naturalness), UX Designer, Art Director with sub-roles (Character Design Artist, Map Designer, Concept Artist), Environmental Design Specialist (map feeling and player interaction), and Environmental Storytelling Specialist (story inter-woven with map elements). All are read-only with respect to Spec Kit files and bound by the project constitution
 - **Project Vision**: The user-authored statement of the project's intended direction; created before the agent team and open to critique by studio agents. Planned location: `docs/vision.md`
 - **Research Context**: Historical research documents and concept starters that provide background context without authoritative weight
 - **Evaluation Feedback**: Structured response from the AI director containing assessments and suggestions for each design parameter
