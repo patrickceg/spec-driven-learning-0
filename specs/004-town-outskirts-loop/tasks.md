@@ -24,8 +24,8 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 **Purpose**: Remove the 001 code this slice replaces (research.md R1).
 
-- [ ] T001 Remove the 001 encounter modules `src/game/enemy.ts`, `src/game/combat.ts`, `src/world/arena.ts` **and the tests that import them** — `tests/unit/enemy.test.ts`, `tests/unit/combat.test.ts`, `tests/unit/arena.test.ts`, `tests/e2e/encounter.spec.ts` — per research.md R1 and spec FR-024 (leaving the tests behind breaks the suite that T042 requires green; code is recoverable from git history)
-- [ ] T002 Remove the 001 frame-time telemetry `src/ui/telemetry.ts` **and** `tests/unit/telemetry.test.ts`, `tests/e2e/telemetry.spec.ts` — performance validation is exempt this slice (spec.md Clarifications; research.md R10), so untested sampling code is dead weight (constitution Principle V)
+- [X] T001 Remove the 001 encounter modules `src/game/enemy.ts`, `src/game/combat.ts`, `src/world/arena.ts` **and the tests that import them** — `tests/unit/enemy.test.ts`, `tests/unit/combat.test.ts`, `tests/unit/arena.test.ts`, `tests/e2e/encounter.spec.ts` — per research.md R1 and spec FR-024 (leaving the tests behind breaks the suite that T042 requires green; code is recoverable from git history)
+- [X] T002 Remove the 001 frame-time telemetry `src/ui/telemetry.ts` **and** `tests/unit/telemetry.test.ts`, `tests/e2e/telemetry.spec.ts` — performance validation is exempt this slice (spec.md Clarifications; research.md R10), so untested sampling code is dead weight (constitution Principle V)
 
 ---
 
