@@ -37,15 +37,15 @@ Single frontend project (static site, no backend — plan.md Project Structure):
 
 ### Tests for Foundational ⚠️ (write FIRST, confirm FAIL before implementation)
 
-- [ ] T003 [P] Failing unit tests for the extended event bus in `tests/unit/events.test.ts` (data-model.md §7: events `valveActivated`, `liftArrived`, `landed` with payload `{ position: Vec3 }`; the 001 events `hitLanded`/`enemyDefeated` are gone)
-- [ ] T004 [P] Failing unit tests for the slice state machine in `tests/unit/slice-state.test.ts` (data-model.md §6 `SliceState.valve`, `SliceState.lift`, `SliceState.activationElapsed`; contracts/slice-state.md §2–3 legal transitions only, illegal transitions rejected)
-- [ ] T005 [P] Failing unit tests for the analytic terrain in `tests/unit/terrain.test.ts` (data-model.md §3: `Terrain.terrainHeight` regions — bowl floor, stream channel, river channel, terrace, cliff top, lift ledge; `Terrain.wadeDepth`; `Terrain.colliders` push-out; `Terrain.spawnPoint` inside the bowl; `Terrain` path length ≥ 125 m along the walkable path; spec FR-001, FR-009, FR-025)
+- [X] T003 [P] Failing unit tests for the extended event bus in `tests/unit/events.test.ts` (data-model.md §7: events `valveActivated`, `liftArrived`, `landed` with payload `{ position: Vec3 }`; the 001 events `hitLanded`/`enemyDefeated` are gone)
+- [X] T004 [P] Failing unit tests for the slice state machine in `tests/unit/slice-state.test.ts` (data-model.md §6 `SliceState.valve`, `SliceState.lift`, `SliceState.activationElapsed`; contracts/slice-state.md §2–3 legal transitions only, illegal transitions rejected)
+- [X] T005 [P] Failing unit tests for the analytic terrain in `tests/unit/terrain.test.ts` (data-model.md §3: `Terrain.terrainHeight` regions — bowl floor, stream channel, river channel, terrace, cliff top, lift ledge; `Terrain.wadeDepth`; `Terrain.colliders` push-out; `Terrain.spawnPoint` inside the bowl; `Terrain` path length ≥ 125 m along the walkable path; spec FR-001, FR-009, FR-025)
 
 ### Implementation for Foundational
 
-- [ ] T006 [US1-US4] Extend the event bus in `src/core/events.ts` per data-model.md §7 (add `valveActivated`, `liftArrived`, `landed`; remove `hitLanded`/`enemyDefeated`) (depends on T003)
-- [ ] T007 [US1-US4] Implement the slice state machine in `src/slice/state.ts` per data-model.md §6 and contracts/slice-state.md §2–3 (`SliceState.valve`, `SliceState.lift`, `SliceState.activationElapsed`; in-memory only, no persistence per FR-024) (depends on T004)
-- [ ] T008 [US1-US4] Implement the analytic terrain module in `src/world/terrain.ts` per data-model.md §3 and research.md R2 (`Terrain.terrainHeight`, `Terrain.wadeDepth`, `Terrain.colliders`, `Terrain.spawnPoint` per map-doc v2; FR-001, FR-007, FR-009) (depends on T005)
+- [X] T006 [US1-US4] Extend the event bus in `src/core/events.ts` per data-model.md §7 (add `valveActivated`, `liftArrived`, `landed`; remove `hitLanded`/`enemyDefeated`) (depends on T003)
+- [X] T007 [US1-US4] Implement the slice state machine in `src/slice/state.ts` per data-model.md §6 and contracts/slice-state.md §2–3 (`SliceState.valve`, `SliceState.lift`, `SliceState.activationElapsed`; in-memory only, no persistence per FR-024) (depends on T004)
+- [X] T008 [US1-US4] Implement the analytic terrain module in `src/world/terrain.ts` per data-model.md §3 and research.md R2 (`Terrain.terrainHeight`, `Terrain.wadeDepth`, `Terrain.colliders`, `Terrain.spawnPoint` per map-doc v2; FR-001, FR-007, FR-009) (depends on T005)
 
 **Checkpoint**: Foundation ready — user stories can begin.
 

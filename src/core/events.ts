@@ -1,21 +1,19 @@
 // Internal event bus (src/core/events.ts per plan.md Project Structure).
-// Slice-1 events: `hitLanded`, `enemyDefeated` (the complete hit/defeat
-// feedback path per data-model.md §2).
+// Slice events per data-model.md §7: `valveActivated`, `liftArrived`,
+// `landed` — each carrying a `{ position: Vec3 }` payload. The 001 events
+// `hitLanded` / `enemyDefeated` are removed with the combat modules
+// (research.md R1; spec FR-024).
 
-export interface HitLandedEvent {
-  /** Damage applied by the landed hit (data-model.md §1 damage-per-hit). */
-  damage: number;
-  /** Optional target identifier — present when the hit names a specific enemy. */
-  enemyId?: string;
-}
+import type { Vec3 } from "../world/terrain";
 
-export interface EnemyDefeatedEvent {
-  enemyId: string;
+export interface PositionPayload {
+  position: Vec3;
 }
 
 export interface GameEvents {
-  hitLanded: HitLandedEvent;
-  enemyDefeated: EnemyDefeatedEvent;
+  valveActivated: PositionPayload;
+  liftArrived: PositionPayload;
+  landed: PositionPayload;
 }
 
 export type EventHandler<K extends keyof GameEvents> = (payload: GameEvents[K]) => void;
@@ -28,8 +26,9 @@ export interface EventBus {
 
 export function createEventBus(): EventBus {
   const handlers: { [K in keyof GameEvents]: Set<EventHandler<K>> } = {
-    hitLanded: new Set(),
-    enemyDefeated: new Set(),
+    valveActivated: new Set(),
+    liftArrived: new Set(),
+    landed: new Set(),
   };
 
   return {
