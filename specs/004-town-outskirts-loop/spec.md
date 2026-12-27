@@ -11,7 +11,7 @@
 Prove the core exploration loop in one small bounded area at the outskirts of a town: the player sees a point of interest in the distance, traverses to it, completes one challenge, and receives an immediate visible reward that opens progression.
 
 AUTHORITATIVE SOURCES (reference, do not restate their tables):
-- Dimensions, boundaries, layout, performance budget: docs/map-designer-agent/slice-map-size-recommendation.md (v2) and images/map-designer-agent/slice-map-layout.svg (v2).
+- Dimensions, boundaries, layout: docs/map-designer-agent/slice-map-size-recommendation.md (v2) and images/map-designer-agent/slice-map-layout.svg (v2). Its §3.5 performance budget remains a design reference only — performance validation is exempt this slice (see Clarifications).
 - ALL movement, camera, interaction, and feedback numbers: docs/game-feel-specialist-agent/slice-feel-targets.md sections 1 and 3 — authoritative; adopt its DECIDED list without clarification flags.
 Headline figures: playable area ~150 m x 160 m (2.4 ha, one connected bowl); spawn-to-waystation ~125 m along the path (106 m straight-line to terrace center; ~25 s at run, ~63 s at walk); waystation terrace 14 x 12 m at the cliff base; lift ledge +7 m above the floor; boundaries are visible natural terrain only (cliff top +12 m along west/north, river 10 m wide at -2 m along east, town wall and rooftops along south).
 
@@ -27,7 +27,7 @@ Camera (DECIDED per the game-feel doc): third-person drone-like follow camera, 1
 
 Out of scope: combat encounters and enemy AI; special movement abilities (double-jump, crouch/crawl, i-frame dodge, dash gap-closer, cooldowns) and variable jump height; character swapping; audio of any kind; cutscenes (story conveyed via environment placement only); RPG-style incremental progression; additional interactibles or POIs; interiors (waystation is an open-air terrace); water simulation and swim systems; fall damage; death/respawn system; camera collision, pitch orbit, auto-recenter, contextual lean-in; streaming/chunking beyond static mesh merging; invisible walls anywhere; a second route to the ledge; using the interior stream as a boundary (wade-anywhere rule — future water boundaries must be river-class).
 
-Constraints: maintain the performance target defined in specs/001-3d-adv-game/spec.md FR-005 (reference, do not restate) and the slice performance budget in docs/map-designer-agent/slice-map-size-recommendation.md section 3.5 (reference, do not restate); Xbox controller input per 001 FR-004; single-player only; all assets original and Apache-2.0 clean per the constitution (named existing titles are tone references only — no derived assets); art direction and visual grammar per docs/concept-artist-agent/loop-storyboard-notes.md (3DS/Wii-era cartoon JRPG style, vibrant colors, caricatured proportions, restrained effects); path length floor ~125 m (no further shortening — readability lower bound)."
+Constraints: Xbox controller input per 001 FR-004 (input mapping only — connection-lifecycle prompts are not inherited, see Clarifications); single-player only; all assets original and Apache-2.0 clean per the constitution (named existing titles are tone references only — no derived assets); art direction and visual grammar per docs/concept-artist-agent/loop-storyboard-notes.md (3DS/Wii-era cartoon JRPG style, vibrant colors, caricatured proportions, restrained effects); path length floor ~125 m (no further shortening — readability lower bound)."
 
 ## Clarifications
 
@@ -37,6 +37,12 @@ Constraints: maintain the performance target defined in specs/001-3d-adv-game/sp
 - Q: Does the controller disconnect/reconnect prompt requirement from 001 FR-004 carry forward to this slice? → A: Yes, inherit full FR-004 (including the reconnect prompt).
 - Q: After the valve is activated and the lift rises to the ledge, what is the lift's long-term behavior — can the player ride it back down or call it back if they miss it? → A: One-shot lift: it rises once on activation and stays at the top; the player descends from the ledge by walking or jumping off (no fall damage this slice); there is no call button or return trip.
 - Q: If the player reloads the page or restarts the session after activating the valve, should the slice's progress (valve turned, lift at the top) persist, or reset to the initial state? → A: No persistence: reloading resets all slice state — the player respawns at the spawn point with the valve unturned and the lift at the bottom.
+
+### Session 2026-12-27 (scope exemption — supersedes the connect/disconnect and reload answers above)
+
+- Q: Does 004 inherit 001 FR-004's controller connection-lifecycle behavior (no-pad connect prompt, mid-session disconnect/reconnect prompt) and its validations? → A: No. FR-003 inherits 001 FR-004 input mapping only; connection-lifecycle prompts and their validations are out of scope for this slice.
+- Q: Is reload-reset behavior a specified, validated requirement? → A: No. FR-028 is removed; reload reset is inherent to the in-memory design but is not specified or validated this slice. Save/persistence systems remain out of scope via FR-024.
+- Q: Are performance target validations required (001 FR-005 target, map-doc §3.5 budget, SC-005)? → A: No. FR-019 and SC-005 are removed; the map-doc §3.5 budget remains a design reference only (research.md R10), with no frame-rate validation this slice.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -118,7 +124,6 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **What happens when the player jumps while on the lift?** → Normal jump physics apply; the lift's vertical velocity is added to the jump velocity (an ascending lift boosts jump height relative to the ground). The player leaves the platform's parenting after jumping. Validated via unit test only.
 - **What happens when a future ability unlock could reach a boundary?** → Boundary margins MUST be re-verified at each future ability unlock (standing rule).
 - **What happens if the player misses the lift or wants to return from the ledge?** → The lift is one-shot: it rises once on activation and stays at the top, with no call button or return trip. The player descends from the ledge by walking or jumping off (no fall damage this slice, no death/respawn system).
-- **What happens when the player reloads the page mid-slice?** → All slice state resets: the player respawns at the spawn point with the valve unturned and the lift at the bottom. There is no save or persistence mechanism this slice.
 
 ## Requirements *(mandatory)*
 
@@ -126,7 +131,7 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 
 - **FR-001**: System MUST provide a playable area of approximately 150 m × 160 m (2.4 ha) as one connected bowl at the outskirts of a town.
 - **FR-002**: System MUST spawn the player near the town edge facing the waystation, with the frame-1 camera composition showing the waystation lift tower and boiler as the distinct point of interest.
-- **FR-003**: System MUST support Xbox controller input for movement (analog stick walk/run, camera-relative) and single jump, per specs/001-3d-adv-game FR-004. The full FR-004 requirement set is inherited, including the reconnect prompt shown if the controller disconnects mid-session.
+- **FR-003**: System MUST support Xbox controller input for movement (analog stick walk/run, camera-relative) and single jump, per specs/001-3d-adv-game FR-004 (input mapping only — connection-lifecycle prompts, including the reconnect prompt on mid-session disconnect, are not inherited this slice; see Clarifications).
 - **FR-004**: System MUST implement character movement at walk 2.0 m/s and run 5.0 m/s (sustainable indefinitely), with stick radial deadzone 0.15, linear mapping, full deflection = run.
 - **FR-005**: System MUST implement camera-relative movement with ground acceleration 25 m/s², deceleration 35 m/s², and instant direction reversal.
 - **FR-006**: System MUST implement a single jump with fixed full-height impulse: height 1.2 m, gravity 22 m/s², airtime ~0.66 s, horizontal distance ~3.3 m at run / ~1.3 m at walk, air speed magnitude locked at takeoff (stick steers direction only), coyote time 0.12 s, jump input buffer 0.15 s. No variable jump height this slice.
@@ -142,16 +147,14 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **FR-016**: System MUST implement a third-person drone-like follow camera: 17 m behind and 8.5 m above the player, pitch fixed ~26.6° down, yaw-only orbit via right stick (max 135 deg/s, 0.1 s input ramp), follow smoothing ~0.2 s time constant, look-ahead ≤ 1.5 m in movement direction scaled by speed, vertical FOV 50 degrees.
 - **FR-017**: System MUST have no camera collision/occlusion handling this slice (accepted limitation, including clipping into south town geometry near the boundary when walking south).
 - **FR-018**: System MUST scale walk/run animation playback with actual speed (no foot-sliding) and provide a small dust puff on landing.
-- **FR-019**: System MUST maintain the performance target defined in specs/001-3d-adv-game/spec.md FR-005 (720p, anti-aliasing off, 45 fps on Intel Iris Xe) and the slice performance budget in docs/map-designer-agent/slice-map-size-recommendation.md section 3.5.
 - **FR-020**: System MUST be single-player only.
 - **FR-021**: System MUST use only original assets that are Apache-2.0 clean per the constitution; named existing titles are tone references only — no derived assets.
 - **FR-022**: System MUST follow the art direction and visual grammar per docs/concept-artist-agent/loop-storyboard-notes.md (3DS/Wii-era cartoon JRPG style, vibrant colors, caricatured proportions, restrained effects).
 - **FR-023**: System MUST have no death/respawn/out-of-bounds system this slice.
-- **FR-024**: System MUST NOT include: combat encounters and enemy AI; special movement abilities (double-jump, crouch/crawl, i-frame dodge, dash gap-closer, cooldowns) and variable jump height; character swapping; audio of any kind; cutscenes; RPG-style incremental progression; additional interactibles or POIs; interiors; water simulation and swim systems; fall damage; camera collision, pitch orbit, auto-recenter, contextual lean-in; streaming/chunking beyond static mesh merging; a second route to the ledge; save/persistence systems (slice state resets on reload per FR-028).
+- **FR-024**: System MUST NOT include: combat encounters and enemy AI; special movement abilities (double-jump, crouch/crawl, i-frame dodge, dash gap-closer, cooldowns) and variable jump height; character swapping; audio of any kind; cutscenes; RPG-style incremental progression; additional interactibles or POIs; interiors; water simulation and swim systems; fall damage; camera collision, pitch orbit, auto-recenter, contextual lean-in; streaming/chunking beyond static mesh merging; a second route to the ledge; save/persistence systems.
 - **FR-025**: System MUST enforce a path length floor of ~125 m (no further shortening — readability lower bound).
 - **FR-026**: System MUST re-verify boundary margins at each future ability unlock (standing rule).
 - **FR-027**: System MUST NOT use the interior stream as a boundary (wade-anywhere rule); any future water boundary must be river-class (≥ ~10 m wide, ≥ 3.0× max jump distance, visible bank edge).
-- **FR-028**: System MUST NOT persist slice state across page reloads or session restarts; reloading resets all state — the player respawns at the spawn point with the valve unturned and the lift at the bottom.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -169,7 +172,6 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 - **SC-002**: The player can traverse the ~125 m path from spawn to the waystation terrace in ~25 s at run or ~63 s at walk, including crossing the stream (via ford on foot or run-jump).
 - **SC-003**: The player can find and activate the valve within interact range (2.5 m) with a single button press, with the activation chain playing immediately and visibly.
 - **SC-004**: The player can ride the lift (~7-8 s) to the +7 m ledge, keeping control throughout, and see the vista that opens progression.
-- **SC-005**: On the reference hardware defined in specs/001-3d-adv-game FR-005, the slice sustains 45 fps at 720p with anti-aliasing off.
 - **SC-006**: All boundaries remain unreachable with the current ability set (cliff 10.0× jump height, ledge 5.8×, river 3.0× max jump distance), verified arithmetically.
 - **SC-007**: The frame-1 camera composition is clear of the south town geometry (no clipping on spawn).
 - **SC-008**: The interactible device reads clearly at the drone camera distance (17 m) at 720p — the valve's cyan signature ring and the oversized props are identifiable without pixel-hunting.
@@ -177,9 +179,9 @@ Turning the valve triggers the decided activation chain (gauge needle sweeps red
 ## Assumptions
 
 - All movement, camera, interaction, and feedback numbers are DECIDED per docs/game-feel-specialist-agent/slice-feel-targets.md sections 1 and 3 — adopted without clarification flags.
-- Dimensions, boundaries, layout, and performance budget are per docs/map-designer-agent/slice-map-size-recommendation.md (v2) and images/map-designer-agent/slice-map-layout.svg (v2) — referenced, not restated.
-- The performance target is defined in specs/001-3d-adv-game/spec.md FR-005 — referenced, not restated.
-- Xbox controller input follows specs/001-3d-adv-game FR-004 — referenced, not restated.
+- Dimensions, boundaries, layout are per docs/map-designer-agent/slice-map-size-recommendation.md (v2) and images/map-designer-agent/slice-map-layout.svg (v2) — referenced, not restated. Its §3.5 performance budget remains a design reference only (validation exempt — see Clarifications).
+- Performance validation is exempt this slice (see Clarifications, session 2026-12-27): no frame-rate validation against 001 FR-005 and no map-doc §3.5 budget validation is performed; the budget remains a design reference only.
+- Xbox controller input follows specs/001-3d-adv-game FR-004 (input mapping only) — referenced, not restated.
 - Art direction follows docs/concept-artist-agent/loop-storyboard-notes.md — referenced, not restated.
 - All feel numbers are pre-playtest targets: the first playable validates (walk pacing, jump-arc readability at 17 m, activation strength, ford-stone collision tolerance) — it does not reopen decisions.
 - Camera clipping into the south town geometry near the boundary is an accepted, documented limitation this slice (no camera collision).

@@ -32,5 +32,6 @@
 ## Notes
 
 - All items pass. The feature description in the handoff document (section 3) was extremely detailed with all numbers DECIDED by the studio specialists — no [NEEDS CLARIFICATION] markers were needed.
-- FR-019 through FR-027 explicitly reference authoritative sources (001 spec FR-004/FR-005, map designer doc, game-feel doc, storyboard notes) rather than restating their tables, per constitution Principle II.
+- Remaining FRs explicitly reference authoritative sources (001 spec FR-004 input mapping, map designer doc, game-feel doc, storyboard notes) rather than restating their tables, per constitution Principle II.
+- Scope exemption (spec.md Clarifications, session 2026-12-27): FR-003's connection-lifecycle inheritance, FR-019, FR-028, and SC-005 were removed from scope — controller connect/disconnect, reload reset, and performance validations are out of scope for this slice.
 - Out-of-scope items are captured as FR-024 (negative requirements) and in the Assumptions section.
