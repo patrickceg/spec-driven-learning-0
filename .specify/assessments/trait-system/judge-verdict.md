@@ -1,7 +1,8 @@
 # Trait-System Judge Verdict
 
 - **Date**: 2026-12-26T17:00:00Z
-- **Skill**: speckit-assess-trait-system
+- **Skill**: speckit-assess-trait-system (archived at
+  `archive/003-trait-system-judge/skill/SKILL.md`)
 - **Design docs read**: intake.md | research.md | problem.md | concept.md | decision.md
 - **Verdict**: ABSTAIN
 

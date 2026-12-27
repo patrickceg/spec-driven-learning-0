@@ -4,6 +4,11 @@
 - **Created**: 2026-12-26T23:29:04Z
 - **Recommended option**: Option A — Minimal Trait-System Judge
 
+> **Status (2026-12-27)**: Option A was chosen (see `decision.md`), implemented
+> as feature `003-trait-system-judge`, and archived at
+> `archive/003-trait-system-judge/` (skill + spec) after its single run. The
+> option sketches below are the historical shaping record.
+
 ## Options
 
 ### Option A — Minimal Trait-System Judge

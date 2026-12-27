@@ -5,6 +5,14 @@
 - **Verdict**: go
 - **Artifacts reviewed**: intake.md | research.md | problem.md | concept.md
 
+> **Status (2026-12-27)**: The commissioned skill was specified and delivered as
+> feature `003-trait-system-judge`, ran once, and returned an ABSTAIN verdict
+> (`.specify/assessments/trait-system/judge-verdict.md`), which closed the
+> trait-system assessment with a kill decision
+> (`.specify/assessments/trait-system/decision.md`). The skill and its spec are
+> archived at `archive/003-trait-system-judge/`; the handoff below is completed
+> history, not a pending action.
+
 ## Scorecard
 
 | Criterion | Rating | Justification |
