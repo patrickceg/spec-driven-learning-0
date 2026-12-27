@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1030" viewBox="0 0 1100 1030" font-family="sans-serif">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a9d8f"/>
+    </marker>
+    <pattern id="cliffHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#8f8578" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="1030" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="150" y="36" font-size="22" font-weight="bold" fill="#222">Slice Map Layout — Town-Outskirts Loop Slice (top-down)</text>
+  <text x="150" y="56" font-size="13" fill="#555">Playable bowl 150 m × 200 m ≈ 3 ha · scale 4 px = 1 m · Map Designer, iteration 1 · companion to docs/map-designer-agent/slice-map-size-recommendation.md</text>
+
+  <!-- Dimension: 150 m E-W (top) -->
+  <line x1="150" y1="80" x2="750" y2="80" stroke="#888" stroke-width="1.5"/>
+  <line x1="150" y1="74" x2="150" y2="86" stroke="#888" stroke-width="1.5"/>
+  <line x1="750" y1="74" x2="750" y2="86" stroke="#888" stroke-width="1.5"/>
+  <text x="450" y="72" font-size="14" fill="#555" text-anchor="middle">150 m (E–W)</text>
+
+  <!-- Dimension: 200 m N-S (left) -->
+  <line x1="130" y1="90" x2="130" y2="890" stroke="#888" stroke-width="1.5"/>
+  <line x1="124" y1="90" x2="136" y2="90" stroke="#888" stroke-width="1.5"/>
+  <line x1="124" y1="890" x2="136" y2="890" stroke="#888" stroke-width="1.5"/>
+  <text x="112" y="490" font-size="14" fill="#555" text-anchor="middle" transform="rotate(-90 112 490)">200 m (N–S)</text>
+
+  <!-- Playable area -->
+  <rect x="150" y="90" width="600" height="800" fill="#eef5e6" stroke="#4a7a3a" stroke-width="2"/>
+
+  <!-- Cliff boundary: L-shape along west and north edges -->
+  <polygon points="150,90 702,90 702,170 210,170 210,890 150,890" fill="#b8b0a4" stroke="#6b6257" stroke-width="2"/>
+  <polygon points="150,90 702,90 702,170 210,170 210,890 150,890" fill="url(#cliffHatch)" opacity="0.45"/>
+  <text x="180" y="490" font-size="13" fill="#3d362c" text-anchor="middle" transform="rotate(-90 180 490)">CLIFF TOP +12 m — visible boundary (10× jump height)</text>
+  <text x="540" y="128" font-size="13" fill="#3d362c" text-anchor="middle">CLIFF TOP +12 m (visible boundary)</text>
+
+  <!-- River boundary: east edge -->
+  <rect x="702" y="90" width="40" height="800" fill="#a8d4f0" stroke="#3a7ca5" stroke-width="2"/>
+  <rect x="742" y="90" width="8" height="800" fill="#a89f92"/>
+  <path d="M706,200 q8,-6 16,0 t16,0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M706,350 q8,-6 16,0 t16,0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M706,550 q8,-6 16,0 t16,0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M706,700 q8,-6 16,0 t16,0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  <path d="M706,820 q8,-6 16,0 t16,0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.8"/>
+  <text x="722" y="490" font-size="13" fill="#1d4e6b" text-anchor="middle" transform="rotate(-90 722 490)">RIVER — 10 m wide, water −2 m (visible boundary)</text>
+
+  <!-- Town edge: south boundary -->
+  <rect x="150" y="842" width="552" height="48" fill="#e8dcc8" stroke="#a89a7f" stroke-width="2"/>
+  <g stroke="#7a6a4f" stroke-width="1.5">
+    <rect x="190" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="187,852 203,840 219,852" fill="#a5674f"/>
+    <rect x="270" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="267,852 283,840 299,852" fill="#a5674f"/>
+    <rect x="350" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="347,852 363,840 379,852" fill="#a5674f"/>
+    <rect x="430" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="427,852 443,840 459,852" fill="#a5674f"/>
+    <rect x="510" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="507,852 523,840 539,852" fill="#a5674f"/>
+    <rect x="590" y="852" width="26" height="16" fill="#d9c39a"/><polygon points="587,852 603,840 619,852" fill="#a5674f"/>
+  </g>
+  <line x1="150" y1="878" x2="702" y2="878" stroke="#6b8f4e" stroke-width="3" stroke-dasharray="2 7"/>
+  <text x="426" y="886" font-size="12.5" fill="#5c5240" text-anchor="middle">TOWN EDGE — wall / hedgerow + rooftops (visible boundary)</text>
+
+  <!-- Interior stream (traversal beat, not a boundary) -->
+  <rect x="210" y="402" width="492" height="16" fill="#cfe8f7" stroke="#3a7ca5" stroke-width="1.5"/>
+  <ellipse cx="444" cy="416" rx="5" ry="3.5" fill="#8a7f6d" stroke="#5f564a" stroke-width="1"/>
+  <ellipse cx="451" cy="410" rx="5" ry="3.5" fill="#8a7f6d" stroke="#5f564a" stroke-width="1"/>
+  <ellipse cx="458" cy="404" rx="5" ry="3.5" fill="#8a7f6d" stroke="#5f564a" stroke-width="1"/>
+  <text x="215" y="396" font-size="11.5" fill="#1d4e6b">stream ~3–4 m wide —</text>
+  <text x="215" y="384" font-size="11.5" fill="#1d4e6b">run-jumpable (~4.9 m),</text>
+  <text x="215" y="372" font-size="11.5" fill="#1d4e6b">not at walk (~2 m)</text>
+  <text x="480" y="396" font-size="11.5" fill="#1d4e6b">stepping-stone ford</text>
+  <text x="480" y="384" font-size="11.5" fill="#1d4e6b">on the path</text>
+
+  <!-- Straight-line reference: spawn to waystation -->
+  <line x1="450" y1="714" x2="422" y2="198" stroke="#888" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="215" y="504" font-size="12.5" fill="#555">130 m straight-line</text>
+  <text x="215" y="520" font-size="12.5" fill="#555">spawn → waystation</text>
+  <line x1="340" y1="508" x2="436" y2="508" stroke="#aaa" stroke-width="1"/>
+
+  <!-- Walkable path (~160 m) -->
+  <polyline points="450,714 402,626 498,538 410,450 466,394 410,322 418,250 418,218" fill="none" stroke="#d9b36a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="450,714 402,626 498,538 410,450 466,394 410,322 418,250 418,218" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round"/>
+  <text x="520" y="600" font-size="12.5" fill="#555">path ≈ 160 m →</text>
+  <text x="520" y="616" font-size="12.5" fill="#555">~32 s at run (5 m/s)</text>
+  <text x="520" y="632" font-size="12.5" fill="#555">~80 s at walk (2 m/s)</text>
+
+  <!-- Waystation terrace -->
+  <rect x="390" y="170" width="56" height="48" fill="#e6cfa0" stroke="#8a6d3b" stroke-width="2"/>
+  <!-- Lift platform -->
+  <rect x="390" y="170" width="12" height="12" fill="#c9a227" stroke="#6b5410" stroke-width="1.5"/>
+  <text x="385" y="176" font-size="11.5" fill="#5e4a12" text-anchor="end">lift 3×3 m</text>
+  <!-- Ledge (lift top) -->
+  <rect x="390" y="146" width="12" height="12" fill="#d8efe9" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="410" y="152" font-size="12.5" fill="#1d6b60">LEDGE +7 m — lift top (5.8× jump height, unreachable by jump)</text>
+  <!-- Boiler -->
+  <circle cx="422" cy="198" r="7" fill="#b0713c" stroke="#5e3a1e" stroke-width="1.5"/>
+  <!-- Valve with cyan signature ring, far side of boiler -->
+  <circle cx="422" cy="183" r="10" fill="none" stroke="#00b8d4" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <circle cx="422" cy="183" r="3.5" fill="#d64545" stroke="#7a1f1f" stroke-width="1"/>
+  <!-- Walk-around arrow: entrance around boiler to valve -->
+  <path d="M432,216 Q452,202 446,188 Q442,181 433,180" fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowGray)"/>
+  <text x="460" y="178" font-size="12" fill="#333">valve — cyan signature ring,</text>
+  <text x="460" y="193" font-size="12" fill="#333">far side of boiler (visible, no pixel-hunt)</text>
+  <text x="460" y="208" font-size="12" fill="#333">boiler Ø3 m × 4 m tall (oversized props)</text>
+  <text x="460" y="223" font-size="12" fill="#333">~14 m walk around boiler (~7 s at walk)</text>
+  <text x="460" y="238" font-size="12" fill="#333">terrace 14 × 12 m at cliff base</text>
+
+  <!-- Spawn -->
+  <circle cx="450" cy="714" r="9" fill="#2a9d8f" stroke="#14532d" stroke-width="2.5"/>
+  <text x="465" y="718" font-size="13" font-weight="bold" fill="#14532d">SPAWN — town outskirts</text>
+
+  <!-- Vista payoff arrow from ledge -->
+  <line x1="405" y1="150" x2="620" y2="55" stroke="#2a9d8f" stroke-width="3" marker-end="url(#arrowTeal)"/>
+  <text x="630" y="60" font-size="12.5" fill="#1d6b60">VISTA PAYOFF (from ledge):</text>
+  <text x="630" y="76" font-size="12.5" fill="#1d6b60">valley · fields · airship · switchback road →</text>
+  <text x="630" y="92" font-size="12.5" fill="#1d6b60">backdrop ring outside boundaries (non-playable)</text>
+
+  <!-- North arrow -->
+  <circle cx="1030" cy="140" r="26" fill="#ffffff" stroke="#444" stroke-width="2"/>
+  <polygon points="1030,118 1020,148 1040,148" fill="#444"/>
+  <text x="1030" y="182" font-size="16" font-weight="bold" fill="#444" text-anchor="middle">N</text>
+
+  <!-- Scale bar -->
+  <text x="150" y="936" font-size="12.5" fill="#555">Scale — 4 px = 1 m</text>
+  <rect x="150" y="944" width="100" height="12" fill="#444"/>
+  <rect x="250" y="944" width="100" height="12" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+  <rect x="150" y="944" width="200" height="12" fill="none" stroke="#444" stroke-width="1.5"/>
+  <text x="150" y="972" font-size="12" fill="#555" text-anchor="middle">0</text>
+  <text x="250" y="972" font-size="12" fill="#555" text-anchor="middle">25</text>
+  <text x="350" y="972" font-size="12" fill="#555" text-anchor="middle">50 m</text>
+
+  <!-- Legend -->
+  <rect x="780" y="895" width="305" height="115" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
+  <text x="792" y="918" font-size="14" font-weight="bold" fill="#333">Legend</text>
+  <rect x="792" y="928" width="18" height="12" fill="#eef5e6" stroke="#4a7a3a" stroke-width="1.5"/>
+  <text x="818" y="938" font-size="12" fill="#333">playable bowl 150×200 m (~3 ha)</text>
+  <circle cx="995" cy="934" r="6" fill="#2a9d8f" stroke="#14532d" stroke-width="1.5"/>
+  <text x="1008" y="938" font-size="12" fill="#333">spawn</text>
+  <rect x="792" y="950" width="18" height="12" fill="#b8b0a4" stroke="#6b6257" stroke-width="1.5"/>
+  <text x="818" y="960" font-size="12" fill="#333">cliff top +12 m — boundary</text>
+  <rect x="987" y="950" width="18" height="12" fill="#a8d4f0" stroke="#3a7ca5" stroke-width="1.5"/>
+  <text x="1013" y="960" font-size="12" fill="#333">river 10 m — boundary</text>
+  <line x1="792" y1="976" x2="810" y2="976" stroke="#d9b36a" stroke-width="5"/>
+  <text x="818" y="980" font-size="12" fill="#333">path ~160 m (32 s run / 80 s walk)</text>
+  <circle cx="995" cy="976" r="6" fill="none" stroke="#00b8d4" stroke-width="2" stroke-dasharray="3 2"/>
+  <text x="1008" y="980" font-size="12" fill="#333">valve signature ring</text>
+  <rect x="792" y="990" width="18" height="12" fill="#d8efe9" stroke="#2a9d8f" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="818" y="1000" font-size="12" fill="#333">ledge +7 m (lift top)</text>
+  <circle cx="995" cy="996" r="5" fill="#d64545" stroke="#7a1f1f" stroke-width="1"/>
+  <text x="1008" y="1000" font-size="12" fill="#333">valve wheel</text>
+
+  <!-- Bottom notes -->
+  <text x="150" y="998" font-size="12" fill="#555">Boundaries are visible terrain only — no invisible walls. Margins vs. jump (1.2 m high, 4.9 m run-jump distance):</text>
+  <text x="150" y="1014" font-size="12" fill="#555">cliff top +12 m = 10× · ledge +7 m = 5.8× · river 10 m wide = 2×. Lift: +7 m travel, ~7 s ride, player keeps control.</text>
+</svg>
