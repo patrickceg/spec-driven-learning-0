@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Verdana, sans-serif">
+  <defs>
+    <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ec8e3"/>
+      <stop offset="1" stop-color="#ffe9c4"/>
+    </linearGradient>
+    <linearGradient id="valley5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8e06a"/>
+      <stop offset="1" stop-color="#5aa02c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- WARM SKY, reward-vista mood -->
+  <rect x="0" y="0" width="800" height="400" fill="url(#sky5)"/>
+  <circle cx="180" cy="90" r="40" fill="#fff3b0"/>
+  <ellipse cx="480" cy="70" rx="70" ry="16" fill="#ffffff" opacity="0.85"/>
+  <ellipse cx="540" cy="82" rx="50" ry="12" fill="#ffffff" opacity="0.85"/>
+
+  <!-- AIRSHIP drifting in the distance (steampunk world signature) -->
+  <g transform="translate(300 128)">
+    <ellipse cx="0" cy="0" rx="34" ry="13" fill="#e4572e" stroke="#a83c1e" stroke-width="2"/>
+    <path d="M-34 0 a34 13 0 0 1 68 0" fill="#f08a5d" opacity="0.6"/>
+    <line x1="-14" y1="12" x2="-10" y2="22" stroke="#4a4a4a" stroke-width="2"/>
+    <line x1="14" y1="12" x2="10" y2="22" stroke="#4a4a4a" stroke-width="2"/>
+    <rect x="-12" y="22" width="24" height="9" rx="3" fill="#7a4e2d"/>
+    <line x1="12" y1="26" x2="22" y2="26" stroke="#4a4a4a" stroke-width="2"/>
+    <circle cx="24" cy="26" r="3" fill="#d9b36c"/>
+  </g>
+
+  <!-- FAR MOUNTAINS with a switchback road = the way onward -->
+  <path d="M0 220 L130 130 L250 220 L390 110 L540 230 L680 150 L800 220 L800 400 L0 400 Z" fill="#b9a8dc"/>
+  <path d="M0 260 L170 180 L340 270 L510 190 L690 280 L800 230 L800 400 L0 400 Z" fill="#9a86c4"/>
+  <path d="M392 114 L370 150 L404 162 L376 196 L410 208 L384 240" stroke="#fdf6e3" stroke-width="4" fill="none" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- VALLEY floor: patchwork fields and a winding river -->
+  <path d="M0 300 Q400 280 800 306 L800 400 L0 400 Z" fill="url(#valley5)"/>
+  <g opacity="0.85">
+    <path d="M60 320 L180 312 L190 344 L70 352 Z" fill="#d9d94e"/>
+    <path d="M210 310 L330 306 L338 338 L218 342 Z" fill="#7fc94e"/>
+    <path d="M360 306 L470 304 L476 336 L366 338 Z" fill="#d9d94e"/>
+    <path d="M120 360 L260 352 L268 386 L128 392 Z" fill="#7fc94e"/>
+    <path d="M300 352 L430 348 L436 382 L306 386 Z" fill="#e8c95e"/>
+  </g>
+  <path d="M0 400 Q140 360 260 366 Q420 374 520 340 Q620 312 700 318" stroke="#5db8e8" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M0 400 Q140 360 260 366 Q420 374 520 340 Q620 312 700 318" stroke="#aee3ff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- distant town rooftops in the valley -->
+  <g>
+    <rect x="540" y="292" width="26" height="16" fill="#e8d8b0"/>
+    <path d="M536 292 L553 278 L570 292 Z" fill="#c0504d"/>
+    <rect x="574" y="296" width="20" height="13" fill="#e8d8b0"/>
+    <path d="M570 296 L584 286 L598 296 Z" fill="#c0504d"/>
+  </g>
+
+  <!-- FOREGROUND LEDGE (right): newly reached, lift arrived -->
+  <path d="M520 400 L800 400 L800 224 L742 246 L642 296 L562 356 Z" fill="#8a6f4d"/>
+  <path d="M520 400 L562 356 L642 296 L742 246 L800 224 L800 244 L746 266 L648 314 L570 372 L536 400 Z" fill="#6f5638"/>
+  <path d="M562 356 L642 296 L742 246 L800 224 L800 238 L744 260 L646 310 L568 368 Z" fill="#93d94e"/>
+  <!-- lift platform arrived at ledge level, cable running up out of frame -->
+  <line x1="756" y1="238" x2="756" y2="150" stroke="#4a4a4a" stroke-width="3"/>
+  <line x1="792" y1="230" x2="792" y2="150" stroke="#4a4a4a" stroke-width="3"/>
+  <rect x="748" y="238" width="52" height="10" rx="3" fill="#b0893f" stroke="#8a6f4d" stroke-width="2"/>
+  <ellipse cx="774" cy="252" rx="34" ry="7" fill="#7ef0ff" opacity="0.25"/>
+
+  <!-- PLAYER on the ledge edge, from behind, looking out over the vista -->
+  <g transform="translate(638 296)">
+    <ellipse cx="0" cy="46" rx="24" ry="6" fill="#000000" opacity="0.22"/>
+    <path d="M-8 4 q-28 4 -38 20 q20 -6 40 -8 Z" fill="#e4572e"/>
+    <rect x="-12" y="26" width="9" height="18" rx="4" fill="#4a3b2a"/>
+    <rect x="5" y="26" width="9" height="18" rx="4" fill="#4a3b2a"/>
+    <path d="M-15 -6 q15 -8 30 0 l4 34 q-19 6 -38 0 Z" fill="#24607a"/>
+    <rect x="-24" y="-2" width="8" height="22" rx="4" fill="#24607a" transform="rotate(12 -20 -2)"/>
+    <rect x="17" y="-2" width="8" height="22" rx="4" fill="#24607a" transform="rotate(-12 21 -2)"/>
+    <circle cx="0" cy="-24" r="19" fill="#6b4a2f"/>
+    <rect x="-20" y="-29" width="40" height="6" rx="3" fill="#3a3a3a"/>
+    <circle cx="-15" cy="-26" r="4.5" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="2"/>
+    <circle cx="15" cy="-26" r="4.5" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="2"/>
+  </g>
+
+  <!-- CAPTION -->
+  <rect x="0" y="400" width="800" height="50" fill="#262636"/>
+  <text x="20" y="422" fill="#ffd966" font-size="15" font-weight="bold">PANEL 5 — REWARD: THE VISTA</text>
+  <text x="20" y="440" fill="#ffffff" font-size="12.5">The previously unreachable ledge: a valley, an airship, and a switchback road — immediate, visible reward that opens the way onward.</text>
+</svg>

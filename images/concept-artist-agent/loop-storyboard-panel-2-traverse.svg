@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Verdana, sans-serif">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ec1e4"/>
+      <stop offset="1" stop-color="#fdf3d0"/>
+    </linearGradient>
+    <linearGradient id="grass2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93d94e"/>
+      <stop offset="1" stop-color="#4e9a2f"/>
+    </linearGradient>
+    <linearGradient id="water2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5db8e8"/>
+      <stop offset="1" stop-color="#2e7fc4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- SKY -->
+  <rect x="0" y="0" width="800" height="400" fill="url(#sky2)"/>
+
+  <!-- FAR PEAKS -->
+  <path d="M0 230 L140 140 L260 230 L400 120 L540 240 L700 160 L800 230 L800 400 L0 400 Z" fill="#b9a8dc"/>
+
+  <!-- CLIFF (right) with WAYSTATION, closer than panel 1 -->
+  <path d="M620 400 L625 300 L670 250 L740 238 L800 252 L800 400 Z" fill="#8a6f4d"/>
+  <path d="M625 300 L670 250 L740 238 L800 252 L800 274 L742 262 L672 274 L632 322 Z" fill="#6f5638"/>
+  <rect x="696" y="206" width="60" height="36" fill="#caa876"/>
+  <path d="M688 206 L726 182 L764 206 Z" fill="#7a4e2d"/>
+  <rect x="716" y="220" width="14" height="22" fill="#5d4026"/>
+  <!-- lift, still broken -->
+  <line x1="648" y1="180" x2="716" y2="180" stroke="#4a4a4a" stroke-width="4"/>
+  <line x1="652" y1="180" x2="652" y2="238" stroke="#4a4a4a" stroke-width="3"/>
+  <line x1="652" y1="238" x2="648" y2="250" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="4 4"/>
+  <g transform="rotate(14 640 254)">
+    <rect x="620" y="248" width="44" height="10" rx="3" fill="#b0893f"/>
+  </g>
+
+  <!-- GROUND -->
+  <path d="M0 300 Q400 278 800 312 L800 400 L0 400 Z" fill="url(#grass2)"/>
+
+  <!-- CLIFF WALL left = visible natural boundary -->
+  <path d="M0 400 L0 210 L38 236 L60 292 L84 400 Z" fill="#8a6f4d"/>
+  <path d="M0 210 L38 236 L60 292 L84 400 L52 400 L34 300 L16 262 L0 250 Z" fill="#6f5638"/>
+
+  <!-- RIVER right = visible natural boundary -->
+  <path d="M800 400 L800 320 Q700 330 660 400 Z" fill="url(#water2)"/>
+  <path d="M800 336 Q716 344 682 400" stroke="#aee3ff" stroke-width="4" fill="none" opacity="0.7"/>
+
+  <!-- STREAM crossing the path = jump obstacle -->
+  <path d="M120 400 Q300 352 520 356 Q640 358 700 400 L640 400 Q560 372 420 372 Q260 372 180 400 Z" fill="url(#water2)"/>
+  <path d="M160 392 Q320 356 500 360" stroke="#aee3ff" stroke-width="4" fill="none" opacity="0.7"/>
+
+  <!-- JUMP ARC and landing shadow -->
+  <path d="M330 386 Q390 292 462 352" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 7" fill="none" opacity="0.8"/>
+  <ellipse cx="402" cy="384" rx="20" ry="5" fill="#000000" opacity="0.2"/>
+
+  <!-- PLAYER mid-jump, from behind -->
+  <g transform="translate(398 316) rotate(-8)">
+    <path d="M-8 -22 q-30 -2 -44 10 q22 -2 44 -2 Z" fill="#e4572e"/>
+    <rect x="-14" y="8" width="9" height="16" rx="4" fill="#4a3b2a" transform="rotate(24 -10 8)"/>
+    <rect x="6" y="10" width="9" height="16" rx="4" fill="#4a3b2a" transform="rotate(-30 10 10)"/>
+    <path d="M-14 -22 q14 -8 28 0 l4 32 q-18 6 -36 0 Z" fill="#24607a"/>
+    <rect x="-24" y="-18" width="7" height="20" rx="3" fill="#24607a" transform="rotate(35 -20 -18)"/>
+    <rect x="17" y="-18" width="7" height="20" rx="3" fill="#24607a" transform="rotate(-35 20 -18)"/>
+    <circle cx="0" cy="-40" r="17" fill="#6b4a2f"/>
+    <rect x="-18" y="-44" width="36" height="5" rx="2" fill="#3a3a3a"/>
+    <circle cx="-14" cy="-41" r="4" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="1.5"/>
+    <circle cx="14" cy="-41" r="4" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="1.5"/>
+  </g>
+
+  <!-- restrained speed lines -->
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <line x1="330" y1="330" x2="352" y2="326"/>
+    <line x1="322" y1="346" x2="348" y2="342"/>
+  </g>
+
+  <!-- CAPTION -->
+  <rect x="0" y="400" width="800" height="50" fill="#262636"/>
+  <text x="20" y="422" fill="#ffd966" font-size="15" font-weight="bold">PANEL 2 — TRAVERSE</text>
+  <text x="20" y="440" fill="#ffffff" font-size="12.5">Readable terrain at a run and a jump; cliff line and river are the visible boundaries — no invisible walls.</text>
+</svg>

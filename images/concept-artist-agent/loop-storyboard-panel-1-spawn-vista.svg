@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="Verdana, sans-serif">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ec1e4"/>
+      <stop offset="1" stop-color="#fdf3d0"/>
+    </linearGradient>
+    <linearGradient id="grass1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93d94e"/>
+      <stop offset="1" stop-color="#4e9a2f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- SKY -->
+  <rect x="0" y="0" width="800" height="400" fill="url(#sky1)"/>
+  <circle cx="640" cy="80" r="34" fill="#fff3b0"/>
+  <ellipse cx="180" cy="90" rx="60" ry="16" fill="#ffffff" opacity="0.85"/>
+  <ellipse cx="230" cy="100" rx="45" ry="12" fill="#ffffff" opacity="0.85"/>
+
+  <!-- FAR MOUNTAINS -->
+  <path d="M0 250 L110 160 L210 240 L330 130 L450 250 L560 180 L700 260 L800 200 L800 400 L0 400 Z" fill="#b9a8dc"/>
+  <path d="M0 290 L160 210 L310 300 L470 220 L640 310 L800 250 L800 400 L0 400 Z" fill="#9a86c4"/>
+
+  <!-- GROUND -->
+  <path d="M0 330 Q400 300 800 340 L800 400 L0 400 Z" fill="url(#grass1)"/>
+
+  <!-- TOWN ROOFTOPS behind the player, left -->
+  <g>
+    <rect x="60" y="300" width="70" height="45" fill="#e8d8b0"/>
+    <path d="M50 300 L95 265 L140 300 Z" fill="#c0504d"/>
+    <rect x="150" y="312" width="55" height="35" fill="#e8d8b0"/>
+    <path d="M142 312 L177 285 L212 312 Z" fill="#c0504d"/>
+    <rect x="88" y="290" width="10" height="26" fill="#8a6f4d"/>
+    <path d="M93 290 q-6 -14 4 -22 q2 12 8 14 q-8 2 -12 8" fill="#e8e8e8" opacity="0.8"/>
+  </g>
+
+  <!-- DIRT PATH winding toward the cliff -->
+  <path d="M380 400 Q370 362 430 344 Q510 322 575 306" stroke="#d9b36c" stroke-width="24" fill="none" stroke-linecap="round"/>
+
+  <!-- CLIFF (right) with WAYSTATION and BROKEN LIFT -->
+  <path d="M560 400 L565 318 L610 272 L680 258 L745 278 L800 268 L800 400 Z" fill="#8a6f4d"/>
+  <path d="M565 318 L610 272 L680 258 L745 278 L800 268 L800 292 L745 300 L680 282 L612 296 L572 340 Z" fill="#6f5638"/>
+  <!-- waystation hut -->
+  <rect x="640" y="222" width="66" height="40" fill="#caa876"/>
+  <path d="M632 222 L673 196 L714 222 Z" fill="#7a4e2d"/>
+  <rect x="664" y="238" width="16" height="24" fill="#5d4026"/>
+  <rect x="692" y="204" width="10" height="18" fill="#5d4026"/>
+  <path d="M697 204 q-5 -12 3 -18 q1 10 7 12 q-7 1 -10 6" fill="#e8e8e8" opacity="0.9"/>
+  <!-- broken lift: gantry, snapped cable, tilted platform -->
+  <line x1="560" y1="200" x2="640" y2="200" stroke="#4a4a4a" stroke-width="4"/>
+  <line x1="560" y1="200" x2="560" y2="252" stroke="#4a4a4a" stroke-width="3"/>
+  <line x1="600" y1="200" x2="600" y2="250" stroke="#4a4a4a" stroke-width="3"/>
+  <line x1="600" y1="250" x2="596" y2="264" stroke="#4a4a4a" stroke-width="3" stroke-dasharray="4 4"/>
+  <g transform="rotate(14 588 272)">
+    <rect x="566" y="266" width="46" height="10" rx="3" fill="#b0893f"/>
+    <rect x="566" y="266" width="46" height="4" rx="2" fill="#d9b36c"/>
+  </g>
+  <!-- intriguing glint drawing the eye to the lift -->
+  <circle cx="588" cy="242" r="11" fill="#7ef0ff" opacity="0.25"/>
+  <g stroke="#7ef0ff" stroke-width="2" stroke-linecap="round">
+    <line x1="588" y1="235" x2="588" y2="249"/>
+    <line x1="581" y1="242" x2="595" y2="242"/>
+  </g>
+
+  <!-- PLAYER, seen from behind at drone-camera distance -->
+  <g>
+    <ellipse cx="380" cy="394" rx="24" ry="6" fill="#000000" opacity="0.22"/>
+    <path d="M372 352 q-26 4 -34 18 q18 -6 36 -8 Z" fill="#e4572e"/>
+    <rect x="370" y="376" width="8" height="16" rx="3" fill="#4a3b2a"/>
+    <rect x="384" y="376" width="8" height="16" rx="3" fill="#4a3b2a"/>
+    <path d="M366 348 q14 -8 28 0 l4 30 q-18 6 -36 0 Z" fill="#24607a"/>
+    <rect x="360" y="352" width="7" height="20" rx="3" fill="#24607a" transform="rotate(12 363 352)"/>
+    <rect x="393" y="352" width="7" height="20" rx="3" fill="#24607a" transform="rotate(-12 396 352)"/>
+    <!-- oversized head, back view: hair, goggle strap, lenses -->
+    <circle cx="380" cy="332" r="17" fill="#6b4a2f"/>
+    <rect x="362" y="328" width="36" height="5" rx="2" fill="#3a3a3a"/>
+    <circle cx="366" cy="330" r="4" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="1.5"/>
+    <circle cx="394" cy="330" r="4" fill="#9fd8e8" stroke="#3a3a3a" stroke-width="1.5"/>
+  </g>
+
+  <!-- CAPTION -->
+  <rect x="0" y="400" width="800" height="50" fill="#262636"/>
+  <text x="20" y="422" fill="#ffd966" font-size="15" font-weight="bold">PANEL 1 — SPAWN / VISTA</text>
+  <text x="20" y="440" fill="#ffffff" font-size="12.5">One intriguing point of interest on the skyline: the broken steam lift at the cliffside waystation.</text>
+</svg>
